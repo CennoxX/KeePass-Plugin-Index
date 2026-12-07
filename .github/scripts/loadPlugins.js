@@ -31,6 +31,9 @@ function extractPlugins(doc) {
     shortdesc = shortdesc.trim();
     var authors = extMeta?.innerText.match(/Authors?:(.*?)\. Language/s)?.[1]?.replace("\n"," ").trim();
     authors = (authors?.match(/\([^,]*\)/) ? authors.match(/\(and /) ? authors.split(/ \(and |\)/) : authors.split(/, /) : authors?.split(/ \(|\)|, /))?.filter(i => i);
+    var originalAuthor = getOriginalAuthor(i.querySelector("td"));
+    if (originalAuthor && authors)
+      authors = [originalAuthor];
     var language = (extMeta ? [...extMeta?.innerHTML.matchAll(/<img[^>]+alt="([^"]+)"/g)] : [])?.map(match => match?.[1]);
     var similar = [...i.querySelectorAll("td")].find(i => i.innerHTML.includes("<em>Similar plugin") || i.innerHTML.includes("<em>See also"));
     similar = similar ? [...similar.querySelectorAll("a")].map(i => i.getAttribute("href").split("#").pop()) : [];
@@ -43,18 +46,20 @@ function extractPlugins(doc) {
 const formatUrl = (url) => url && !url.startsWith("http") ? "https://keepass.info/" + url : url;
 
 /**
- * Collects the links of a plugin cell in document order (up to a "Fork"
- * label), each with the text label in front of it, e.g.
+ * Collects the links of a plugin cell in document order, each with the text
+ * label in front of it, e.g.
  * "Download 2.x plugin: <a>[v1.2 for KeePass 2.62 and higher]</a>".
+ * A "Fork" section belongs to the fork (see getForks) and is skipped up to an
+ * "Original" label, which keepass.info uses when the fork is listed first.
  * URLs in HTML comments are returned as hints (often the source repository).
  */
 function getCellLinks(cell) {
-  var links = [], comments = [], label = "";
+  var links = [], comments = [], label = "", inFork = false;
   var walk = (node) => {
     for (var c of node.childNodes) {
       if (c.nodeType == 8) {
         var u = c.textContent.trim();
-        if (/^https?:\/\/\S+$/.test(u))
+        if (!inFork && /^https?:\/\/\S+$/.test(u))
           comments.push(u);
         continue;
       }
@@ -65,24 +70,39 @@ function getCellLinks(cell) {
       }
       if (c.nodeType != 1)
         continue;
-      if (c.tagName == "B" && /Fork/.test(c.textContent))
-        return true;
+      if (c.tagName == "B" && /Fork/.test(c.textContent)) {
+        inFork = true;
+        continue;
+      }
+      if (c.tagName == "B" && /Original/.test(c.textContent)) {
+        inFork = false;
+        label = "";
+        continue;
+      }
       if (c.getAttribute("class") == "extmeta")
         continue;
       if (c.tagName == "A") {
         var href = c.getAttribute("href");
-        if (href && !href.startsWith("#"))
+        if (!inFork && href && !href.startsWith("#"))
           links.push({ href: formatUrl(href), text: c.textContent.replace(/\s+/g, " ").trim(), label });
         label = "";
         continue;
       }
-      if (walk(c))
-        return true;
+      walk(c);
     }
-    return false;
   };
   walk(cell);
   return { links, comments };
+}
+
+/**
+ * Author of the original plugin from an "Original by X:" label (used when
+ * keepass.info lists a fork first; the author line then names both), or null.
+ */
+function getOriginalAuthor(cell) {
+  var b = [...cell.querySelectorAll("b")].find(b => /^\s*Original\s*$/.test(b.textContent));
+  var author = b?.nextSibling?.textContent?.replace(/\s+/g, " ").trim().replace(/^by\s+/, "").replace(/:$/, "").trim();
+  return author || null;
 }
 
 const isPluginFileUrl = (u) => /\.(zip|plgx|dll)([?#]|\/download$|$)/i.test(u);
