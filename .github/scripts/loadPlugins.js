@@ -6,6 +6,7 @@ async function main() {
   var doc = new DOMParser().parseFromString(sourceText, "text/html");
   var plugins = extractPlugins(doc);
   plugins = await enrichPluginData(plugins);
+  plugins = await keepUnreachable(plugins, "plugins.json");
   if (!plugins.length)
     throw new Error("No plugins found.");
   await Deno.writeTextFile("plugins.json", JSON.stringify(plugins, null, 2));
@@ -226,6 +227,41 @@ function getVariants(cell, plugin) {
       sourceCode, download, website, hints};
     return [entry, ...forkEntries(forks, entry)];
   });
+}
+
+/**
+ * A website that is temporarily unreachable (timeout, connection error, 5xx)
+ * must not drop a plugin's download: then the previous entry's download data
+ * is kept. A website that answers (even with 404) is trusted.
+ */
+async function keepUnreachable(plugins, previousFile) {
+  var previous;
+  try {
+    previous = JSON.parse(await Deno.readTextFile(previousFile));
+  } catch {
+    return plugins;
+  }
+  var byId = new Map(previous.map(p => [p.id, p]));
+  return await Promise.all(plugins.map(async plugin => {
+    var old = byId.get(plugin.id);
+    if (plugin.download || !old?.download || old.website != plugin.website || await isReachable(plugin.website ?? old.download))
+      return plugin;
+    console.warn(`unreachable ${plugin.id}: keeping ${old.download}`);
+    for (var key of ["download", "version", "sha256", "pluginName", "updateUrl"])
+      if (old[key] != null && plugin[key] == null)
+        plugin[key] = old[key];
+    return plugin;
+  }));
+}
+
+async function isReachable(url) {
+  try {
+    var resp = await fetch(url, { headers: { "User-Agent": "KeePass_plugins catalog" }, signal: AbortSignal.timeout(30000) });
+    await resp.body?.cancel();
+    return resp.status < 500;
+  } catch {
+    return false;
+  }
 }
 
 async function enrichPluginData(plugins) {
@@ -709,7 +745,7 @@ async function getNameFromUpdateUrl(plugin) {
   return pickCandidate(names.map(name => ({ name, isPlugin: true })), plugin);
 }
 
-export { pluginsInFile, pickCandidate, resolveDownloadUrl, enrichPluginName, getForks, extractPlugins };
+export { pluginsInFile, pickCandidate, resolveDownloadUrl, enrichPluginName, getForks, extractPlugins, keepUnreachable };
 
 if (import.meta.main)
   main();

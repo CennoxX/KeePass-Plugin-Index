@@ -24,8 +24,9 @@ jobs:
 
       - name: run deno script
         # --allow-net without a list: plugin files are downloaded from changing mirror
-        # hosts (GitHub release CDN, SourceForge mirrors) to read their plugin names
-        run: deno run --allow-net --allow-write --allow-env .github/scripts/loadPlugins.js
+        # hosts (GitHub release CDN, SourceForge mirrors) to read their plugin names.
+        # plugins.json is read to keep the data of temporarily unreachable websites.
+        run: deno run --allow-net --allow-write --allow-env --allow-read=plugins.json .github/scripts/loadPlugins.js
         env:
           GITHUB_PAT: ${{secrets.PAT}}
 
