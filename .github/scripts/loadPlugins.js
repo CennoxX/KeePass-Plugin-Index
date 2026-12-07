@@ -29,7 +29,7 @@ function extractPlugins(doc) {
     var shortdesc = "";
     while((shortdescNode = shortdescNode?.nextSibling) && shortdescNode.nodeName != "BR") {shortdesc += shortdescNode.textContent.trim() + (shortdescNode.nodeType == 3 ?  " " : "")};
     shortdesc = shortdesc.trim();
-    var authors = extMeta?.innerText.match(/Authors?:(.*?)\. Language/s)?.[1]?.replace("\n"," ").trim();
+    var authors = extMeta?.innerText.match(/Authors?:(.*?)\. Language/s)?.[1]?.replace(/\s+/g, " ").trim();
     authors = (authors?.match(/\([^,]*\)/) ? authors.match(/\(and /) ? authors.split(/ \(and |\)/) : authors.split(/, /) : authors?.split(/ \(|\)|, /))?.filter(i => i);
     var originalAuthor = getOriginalAuthor(i.querySelector("td"));
     if (originalAuthor && authors)
@@ -39,8 +39,11 @@ function extractPlugins(doc) {
     similar = similar ? [...similar.querySelectorAll("a")].map(i => i.getAttribute("href").split("#").pop()) : [];
     var note = [...i.querySelectorAll("td")].find(i => i.innerHTML.includes("<em>Note") || i.innerHTML.includes(`<em><span style="color: #BB0000;">Warning:`))?.innerText.replace("Note:", "").replace(" Warning: ", "").trim();
     var { sourceCode, download, website, hints } = classifyLinks(i.querySelector("td"));
-    var forks = getForks(i, id, title, language, description, note, similar, group, sourceCode, download);
-    return [{id, title, shortdesc, authors, language, description, note, similar, group, sourceCode, download, website, hints}, ...forks]}).filter(i => i.authors);
+    var plugin = {id, title, shortdesc, authors, language, description, note, similar, group, sourceCode, download, website, hints};
+    var variants = getVariants(i.querySelector("td"), plugin);
+    if (variants)
+      return variants;
+    return [plugin, ...getForks(i, id, title, language, description, note, similar, group, sourceCode, download)]}).filter(i => i.authors);
 }
 
 const formatUrl = (url) => url && !url.startsWith("http") ? "https://keepass.info/" + url : url;
@@ -64,8 +67,12 @@ function getCellLinks(cell) {
         continue;
       }
       if (c.nodeType == 3) {
-        if (c.textContent.trim())
+        if (c.textContent.trim()) {
           label = c.textContent.replace(/\s+/g, " ").trim();
+          // A fork introduced as plain text ("Fork by X:") instead of <b>Fork</b>
+          if (/^Fork by\b/.test(label))
+            inFork = true;
+        }
         continue;
       }
       if (c.nodeType != 1)
@@ -128,7 +135,7 @@ function getPluginLists(node, id, description, group){
       var title = li.querySelector("b,strong")?.innerText.trim();
       var listId = id + title.toLowerCase().replace(/\W/g, "");
       var extMeta = li.querySelector(".extmeta");
-      var authors = extMeta?.innerText.match(/Authors?:(.*?)\. Language/s)?.[1]?.replace("\n", " ").trim();
+      var authors = extMeta?.innerText.match(/Authors?:(.*?)\. Language/s)?.[1]?.replace(/\s+/g, " ").trim();
       authors = (authors?.match(/\([^,]*\)/) ? authors.match(/\(and /) ? authors.split(/ \(and |\)/) : authors.split(/, /) : authors?.split(/ \(|\)|, /))?.filter(i => i);
       var language = [...(extMeta?.innerHTML.matchAll(/<img[^>]+alt="([^"]+)"/g) || [])].map(match => match?.[1]);
       var website = [...li.childNodes].find(c => c.textContent?.includes("[Website") || c.textContent?.includes("Website]"))?.getAttribute("href");
@@ -142,20 +149,82 @@ function getPluginLists(node, id, description, group){
 }
 
 function getForks(node, id, title, language, description, note, similar, group, sourceCode, download){
-  return [...node.querySelectorAll("td b")].filter(b => b.innerText.includes("Fork")).map(b => {
-    var forkInfo = b.nextSibling?.textContent?.trim().replace("by", "").replace(":", "").trim().split(" (");
-    var authors = [forkInfo[0]];
-    description += forkInfo[1] ? "\n" + forkInfo[1].replace(")","") : "";
-    id += "_fork";
-    title += " (fork)"
-    // The fork's link is the first <a> after the "Fork" label (not the first
-    // link of the cell, which belongs to the original plugin or its author).
-    var link = b.nextElementSibling;
-    while (link && link.tagName != "A")
-      link = link.nextElementSibling;
-    var website = link?.getAttribute("href") ?? null;
-    // A fork is a separate project: don't inherit the original's files.
-    return {id, title, authors, language, description, note, similar, group, sourceCode: null, download: null, website};
+  return forkEntries(findForks(node.querySelector("td")), {id, title, language, description, note, similar, group});
+}
+
+/**
+ * Fork labels in a cell, "<b>Fork</b> by X (details):" or plain text
+ * "Fork by X:", each with the first link after it (the fork's website; not
+ * the first link of the cell, which belongs to the original plugin).
+ */
+function findForks(container) {
+  var forks = [];
+  var walk = (node) => {
+    for (var c of node.childNodes) {
+      var label = null;
+      if (c.nodeType == 1 && c.tagName == "B" && /Fork/.test(c.textContent))
+        label = c.textContent + " " + (c.nextSibling?.nodeType == 3 ? c.nextSibling.textContent : "");
+      else if (c.nodeType == 3 && /^\s*Fork by\b/.test(c.textContent))
+        label = c.textContent;
+      else if (c.nodeType == 1 && c.tagName != "A" && c.getAttribute("class") != "extmeta")
+        walk(c);
+      if (!label)
+        continue;
+      var info = label.replace(/\s+/g, " ").trim().replace(/^Fork\s*/, "").replace(/^by\s+/, "").replace(/:$/, "").trim().split(" (");
+      var link = c.nextSibling;
+      while (link && !(link.nodeType == 1 && link.tagName == "A"))
+        link = link.nextSibling;
+      forks.push({ name: info[0].trim(), extra: info[1]?.replace(")", "") ?? null, website: link?.getAttribute("href") ?? null });
+    }
+  };
+  walk(container);
+  return forks;
+}
+
+/** Entries for forks of a plugin; several forks are told apart by name. */
+function forkEntries(forks, p) {
+  var several = forks.length > 1;
+  // A fork is a separate project: don't inherit the original's files.
+  return forks.map(f => ({
+    id: p.id + "_fork" + (several ? "_" + f.name.toLowerCase().replace(/\W/g, "") : ""),
+    title: p.title + (several ? ` (fork by ${f.name})` : " (fork)"),
+    authors: [f.name], language: p.language,
+    description: p.description + (f.extra ? "\n" + f.extra : ""),
+    note: p.note, similar: p.similar, group: p.group, sourceCode: null, download: null, website: f.website
+  }));
+}
+
+/**
+ * Several plugins in one entry, listed as "<li>For X: links</li>" (e.g. a
+ * TrueCrypt and a VeraCrypt variant): one entry per item, with the item's
+ * links, the authors whose note names X, and "A/B" in title and texts reduced
+ * to X. The first item keeps the entry's id. Forks inside an item ("Fork by
+ * Y:") get entries of their own. Returns null for an ordinary entry.
+ */
+function getVariants(cell, plugin) {
+  var isVariant = li => /^For\b[^:\n]*:/.test(li.textContent.trim());
+  var ul = [...cell.querySelectorAll("ul")].find(u => !u.classList.contains("withspc") && u.children.length > 1 && [...u.children].every(isVariant));
+  if (!ul)
+    return null;
+  // "Name (note)" -> name and note, e.g. "Frédéric Bourqui (fork for VeraCrypt)"
+  var people = (plugin.authors ?? []).map(a => { var m = a.match(/^(.*?)\s*\((.*)\)$/); return { name: (m ? m[1] : a).trim(), note: m ? m[2] : "" }; });
+  return [...ul.children].flatMap((li, idx) => {
+    var label = li.textContent.trim().match(/^For\s+([^:\n]*):/)[1].trim();
+    var labelRe = new RegExp("\\b" + label.replace(/[.*+?^$|()[\]{}\\]/g, "\\$&") + "\\b", "i");
+    var relabel = text => text && text.replace(/[^\s\/]+\/[^\s\/]+/g, pair => pair.split("/").some(part => labelRe.test(part)) ? label : pair);
+    var forks = findForks(li);
+    var forkNames = forks.map(f => f.name);
+    var own = people.filter(p => !forkNames.includes(p.name));
+    var authors = own.filter(p => labelRe.test(p.note)).map(p => p.name);
+    var title = relabel(plugin.title);
+    if (title == plugin.title)
+      title += ` (${label})`;
+    var description = relabel(plugin.description.split("\n").filter(l => !/^For\b[^:]*:$/.test(l.trim())).join("\n").trim());
+    var { sourceCode, download, website, hints } = classifyLinks(li);
+    var entry = {...plugin, id: idx == 0 ? plugin.id : plugin.id + "_" + label.toLowerCase().replace(/\W/g, ""),
+      title, shortdesc: relabel(plugin.shortdesc), authors: authors.length ? authors : own.map(p => p.name), description,
+      sourceCode, download, website, hints};
+    return [entry, ...forkEntries(forks, entry)];
   });
 }
 
