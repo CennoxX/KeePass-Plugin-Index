@@ -331,7 +331,8 @@
     "title": "KPGoogleSync",
     "shortdesc": "Synchronize using Google Drive.",
     "authors": [
-      "Danyal"
+      "Danyal",
+      "WalterPG"
     ],
     "language": [
       "English"
@@ -340,11 +341,8 @@
     "similar": [],
     "group": "I/O & Synchronization",
     "sourceCode": null,
-    "download": "https://sourceforge.net/projects/kp-googlesync/files/GoogleSyncPlugin-3.x/GoogleSyncPlugin-{major}.{minor}.{patch}.zip/download",
-    "website": "https://sourceforge.net/projects/kp-googlesync/",
-    "version": "3.0.1",
-    "sha256": "84fddee0aae5cab564b3561081006947b0cae31cd91fd9f0c198b9b24129bb82",
-    "pluginName": "Google Sync Plugin"
+    "download": null,
+    "website": null
   },
   {
     "id": "kpgsync_fork",
@@ -406,8 +404,8 @@
     "download": "https://github.com/KeeLiveSync/KeeLiveSync/releases/latest/download/KeeLiveSync.dll",
     "website": "https://github.com/KeeLiveSync/KeeLiveSync",
     "updateUrl": "https://raw.githubusercontent.com/KeeLiveSync/KeeLiveSync/main/version.txt",
-    "version": "0.4.1",
-    "sha256": "8181cfc43b0c46132f7ca9f13a9b3aadc94696beae551c47398c39a57c77b285",
+    "version": "0.6.0",
+    "sha256": "665e2d2a7773f973c321ff0dee13386db6b60d0f7b256d159395c6296e613e43",
     "pluginName": "KeeLiveSync"
   },
   {
@@ -765,8 +763,8 @@
     "download": "https://github.com/KeePassFerry/KeePassFerry/releases/latest/download/KeePassFerry-Plugin-{major}.{minor}.{patch}.zip",
     "website": "https://github.com/KeePassFerry/KeePassFerry",
     "updateUrl": "https://raw.githubusercontent.com/KeePassFerry/KeePassFerry/main/version.txt",
-    "version": "1.0.47",
-    "sha256": "a07319acb3265e4a6875d4931e648424ff6fe6d067b4aa53623c766d9df9bf7f",
+    "version": "1.0.48",
+    "sha256": "d5005b8bb0f81470b7af990a2f1ee59f26dd3e619a27912f8fa81eb9ca3c5e46",
     "pluginName": "KeePassFerry"
   },
   {
@@ -2421,8 +2419,8 @@
     "download": "https://github.com/WestMc002/KeePass-Fluent-Theme/releases/latest/download/FluentTheme.dll",
     "website": "https://github.com/WestMc002/KeePass-Fluent-Theme",
     "updateUrl": "https://raw.githubusercontent.com/WestMc002/KeePass-Fluent-Theme/main/keepass.version",
-    "version": "1.46.2026.1202",
-    "sha256": "4222940dedf8eb3a6e34ddd2ccc90ed65ba44dd7dc7ed58bc72b98a52d2ec17e",
+    "version": "1.51",
+    "sha256": "d06d91f5a070f8c84b18ff14d509d57f38bd233a1199d926605c66fa9d3cb581",
     "pluginName": "Fluent Theme"
   },
   {
