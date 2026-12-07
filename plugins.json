@@ -1547,16 +1547,15 @@
   },
   {
     "id": "tcmount",
-    "title": "TrueCrypt/VeraCrypt Mount",
-    "shortdesc": "Mounts TrueCrypt/VeraCrypt volumes.",
+    "title": "TrueCrypt Mount",
+    "shortdesc": "Mounts TrueCrypt volumes.",
     "authors": [
-      "Patrick Schaller (TrueCrypt)",
-      "Frédéric Bourqui (fork for VeraCrypt),\nNicholas Bissell (fork for VeraCrypt),\nF2NA50OC1 (fork for VeraCrypt)"
+      "Patrick Schaller"
     ],
     "language": [
       "English"
     ],
-    "description": "Plugins to mount TrueCrypt/VeraCrypt volumes conveniently.\nFor TrueCrypt:",
+    "description": "Plugins to mount TrueCrypt volumes conveniently.",
     "similar": [],
     "group": "Utilities",
     "sourceCode": null,
@@ -1564,17 +1563,72 @@
     "website": "https://bitbucket.org/schalpat/keepasstruecryptmount"
   },
   {
-    "id": "tcauto",
-    "title": "TrueCrypt/VeraCrypt AutoDismount",
-    "shortdesc": "Automatically dismounts TrueCrypt/VeraCrypt volumes.",
+    "id": "tcmount_veracrypt",
+    "title": "VeraCrypt Mount",
+    "shortdesc": "Mounts VeraCrypt volumes.",
     "authors": [
-      "Alexandre Gravel (TrueCrypt)",
-      "Frédéric Bourqui (fork for VeraCrypt)"
+      "Frédéric Bourqui"
     ],
     "language": [
       "English"
     ],
-    "description": "Plugins to automatically dismount selected or all TrueCrypt/VeraCrypt mounted volumes when all KeePass databases are locked/closed or when KeePass is exited. The plugins dismount TrueCrypt/VeraCrypt volumes after a file is locked/closed but make sure it's the last file that was unlocked/opened.",
+    "description": "Plugins to mount VeraCrypt volumes conveniently.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://bitbucket.org/fbourqui/keepassveracryptmount"
+  },
+  {
+    "id": "tcmount_veracrypt_fork_nicholasbissell",
+    "title": "VeraCrypt Mount (fork by Nicholas Bissell)",
+    "authors": [
+      "Nicholas Bissell"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Plugins to mount VeraCrypt volumes conveniently.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/TheFreeman193/KeePassVeraCryptMount/releases/latest/download/KeePassVeraCryptMount.plgx",
+    "website": "https://github.com/TheFreeman193/KeePassVeraCryptMount",
+    "updateUrl": "https://raw.githubusercontent.com/TheFreeman193/KeePassVeraCryptMount/main/version_manifest.txt",
+    "version": "1.1.0",
+    "sha256": "6beff0fea245dd913b66a748b6ffe5a00319b70d04eadf961a6cb5a507bef2b8",
+    "pluginName": "KeePassVeraCryptMount"
+  },
+  {
+    "id": "tcmount_veracrypt_fork_f2na50oc1",
+    "title": "VeraCrypt Mount (fork by F2NA50OC1)",
+    "authors": [
+      "F2NA50OC1"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Plugins to mount VeraCrypt volumes conveniently.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/F2NA50OC1/KeePassVeraCryptMount/releases/latest/download/KeePassVeraCryptMount.plgx",
+    "website": "https://github.com/F2NA50OC1/KeePassVeraCryptMount",
+    "version": "2.0.0",
+    "sha256": "924ac5590f1c76736ab77b0fa3b7d33364d3043c49a4275c613fbc2a559efbcd",
+    "pluginName": "KeePassVeraCryptMount"
+  },
+  {
+    "id": "tcauto",
+    "title": "TrueCrypt AutoDismount",
+    "shortdesc": "Automatically dismounts TrueCrypt volumes.",
+    "authors": [
+      "Alexandre Gravel"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Plugins to automatically dismount selected or all TrueCrypt mounted volumes when all KeePass databases are locked/closed or when KeePass is exited. The plugins dismount TrueCrypt volumes after a file is locked/closed but make sure it's the last file that was unlocked/opened.",
     "similar": [],
     "group": "Utilities",
     "sourceCode": null,
@@ -1583,6 +1637,23 @@
     "version": "1.0.0.1",
     "sha256": "0fa6651eb82c1efaabe496f505e4cecc00fa7be219d6dee9db1eca28c0b3c5ff",
     "pluginName": "TrueCrypt AutoDismount"
+  },
+  {
+    "id": "tcauto_veracrypt",
+    "title": "VeraCrypt AutoDismount",
+    "shortdesc": "Automatically dismounts VeraCrypt volumes.",
+    "authors": [
+      "Frédéric Bourqui"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Plugins to automatically dismount selected or all VeraCrypt mounted volumes when all KeePass databases are locked/closed or when KeePass is exited. The plugins dismount VeraCrypt volumes after a file is locked/closed but make sure it's the last file that was unlocked/opened.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://bitbucket.org/fbourqui/veracryptautodismount"
   },
   {
     "id": "certkeyprov",
@@ -3576,7 +3647,7 @@
     "language": [
       "English"
     ],
-    "description": "This plugin adds support for loading/saving files from/to servers via SFTP and SCP.\nwith updated SSH.NET library, configurable\nconnection timeout, etc.",
+    "description": "This plugin adds support for loading/saving files from/to servers via SFTP and SCP.\nwith updated SSH.NET library, configurable connection timeout, etc.",
     "note": "The IOProtocolExt plugin also adds\nsupport for SFTP/SCP and additionally supports FTPS, but it only works\non Windows (in contrast to the SftpSync plugin).",
     "similar": [],
     "group": "I/O & Synchronization",
