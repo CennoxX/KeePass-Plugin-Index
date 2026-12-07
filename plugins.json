@@ -331,8 +331,7 @@
     "title": "KPGoogleSync",
     "shortdesc": "Synchronize using Google Drive.",
     "authors": [
-      "Danyal",
-      "WalterPG"
+      "Danyal"
     ],
     "language": [
       "English"
@@ -341,8 +340,11 @@
     "similar": [],
     "group": "I/O & Synchronization",
     "sourceCode": null,
-    "download": null,
-    "website": null
+    "download": "https://sourceforge.net/projects/kp-googlesync/files/GoogleSyncPlugin-3.x/GoogleSyncPlugin-{major}.{minor}.{patch}.zip/download",
+    "website": "https://sourceforge.net/projects/kp-googlesync/",
+    "version": "3.0.1",
+    "sha256": "84fddee0aae5cab564b3561081006947b0cae31cd91fd9f0c198b9b24129bb82",
+    "pluginName": "Google Sync Plugin"
   },
   {
     "id": "kpgsync_fork",
