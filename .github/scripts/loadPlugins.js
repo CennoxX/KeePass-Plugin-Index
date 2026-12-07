@@ -256,7 +256,7 @@ async function keepUnreachable(plugins, previousFile) {
 
 async function isReachable(url) {
   try {
-    var resp = await fetch(url, { headers: { "User-Agent": "KeePass_plugins catalog" }, signal: AbortSignal.timeout(30000) });
+    var resp = await fetch(url, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(30000) });
     await resp.body?.cancel();
     return resp.status < 500;
   } catch {
@@ -332,7 +332,7 @@ async function enrichFromOtherSources(plugin) {
 
 async function getLinksFromWebsite(website) {
   try {
-    var resp = await fetch(website, { headers: { "User-Agent": "KeePass_plugins catalog" }, signal: AbortSignal.timeout(20000) });
+    var resp = await fetch(website, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(20000) });
     if (!resp.ok || !/html/i.test(resp.headers.get("content-type") ?? ""))
       return [];
     var doc = new DOMParser().parseFromString(await resp.text(), "text/html");
@@ -390,7 +390,7 @@ async function getRepoDownloadPriv(repoUrl) {
 /** GET with a few retries on server errors (GitHub's CDN returns sporadic 5xx). */
 async function fetchWithRetry(url, attempts = 3) {
   for (var i = 1; ; i++) {
-    var resp = await fetch(url, { headers: { "User-Agent": "KeePass_plugins catalog" }, signal: AbortSignal.timeout(60000) });
+    var resp = await fetch(url, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(60000) });
     if (resp.status < 500 || i >= attempts)
       return resp;
     await resp.body?.cancel();
@@ -400,7 +400,7 @@ async function fetchWithRetry(url, attempts = 3) {
 
 async function isPluginDownload(url) {
   try {
-    var resp = await fetch(url, { headers: { "User-Agent": "KeePass_plugins catalog" }, signal: AbortSignal.timeout(60000) });
+    var resp = await fetch(url, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(60000) });
     if (!resp.ok)
       return false;
     return pluginsInFile(new Uint8Array(await resp.arrayBuffer()), url).some(c => c.isPlugin);

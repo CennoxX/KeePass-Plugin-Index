@@ -1,4 +1,4 @@
-# KeePass Plugins
+# KeePass Plugin Index
 This repository provides a continuously updated, structured catalog of the KeePass plugins.
 
 It collects the plugin information from the official [KeePass plugin page](https://keepass.info/plugins.html) and enriches it with additional metadata such as download links and versions from GitHub and SourceForge.
@@ -6,7 +6,7 @@ It collects the plugin information from the official [KeePass plugin page](https
 ---
 
 ## Output
-The result is a single file, [plugins.json](https://raw.githubusercontent.com/CennoxX/KeePass_plugins/refs/heads/main/plugins.json), containing all plugins in a normalized, machine-readable format.
+The result is a single file, [plugins.json](https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/plugins.json), containing all plugins in a normalized, machine-readable format.
 
 ---
 
