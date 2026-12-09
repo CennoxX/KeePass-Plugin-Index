@@ -2,7 +2,7 @@ name: Update plugins.json
 
 on:
   schedule:
-    - cron: "10 11 * * 2"
+    - cron: "10 11 * * *"
   workflow_dispatch:
   push:
 
@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: clone repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         
       - name: install deno
         uses: denoland/setup-deno@v2
@@ -23,9 +23,6 @@ jobs:
           deno-version: v2.x
 
       - name: run deno script
-        # --allow-net without a list: plugin files are downloaded from changing mirror
-        # hosts (GitHub release CDN, SourceForge mirrors) to read their plugin names.
-        # plugins.json is read to keep the data of temporarily unreachable websites.
         run: deno run --allow-net --allow-write --allow-env --allow-read=plugins.json .github/scripts/loadPlugins.js
         env:
           GITHUB_PAT: ${{secrets.PAT}}

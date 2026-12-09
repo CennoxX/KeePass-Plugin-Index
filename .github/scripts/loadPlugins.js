@@ -233,17 +233,32 @@ function getVariants(cell, plugin) {
  * A website that is temporarily unreachable (timeout, connection error, 5xx)
  * must not drop a plugin's download: then the previous entry's download data
  * is kept. A website that answers (even with 404) is trusted.
+ * If the GitHub API gave no data (noData, e.g. rate limit), all previous
+ * values are kept that are missing now.
  */
 async function keepUnreachable(plugins, previousFile) {
   var previous;
   try {
     previous = JSON.parse(await Deno.readTextFile(previousFile));
   } catch {
-    return plugins;
+    previous = [];
   }
   var byId = new Map(previous.map(p => [p.id, p]));
   return await Promise.all(plugins.map(async plugin => {
     var old = byId.get(plugin.id);
+    if (plugin.noData) {
+      delete plugin.noData;
+      // the file data only belongs to the previous download
+      var keys = ["website", "sourceCode", "updateUrl"];
+      if (!plugin.download || plugin.download == old?.download)
+        keys.push("download", "version", "sha256", "pluginName");
+      for (var key of keys)
+        if (old?.[key] != null && plugin[key] == null)
+          plugin[key] = old[key];
+      if (old?.download && plugin.download == old.download)
+        console.warn(`no GitHub data for ${plugin.id}: keeping previous values`);
+      return plugin;
+    }
     if (plugin.download || !old?.download || old.website != plugin.website || await isReachable(plugin.website ?? old.download))
       return plugin;
     console.warn(`unreachable ${plugin.id}: keeping ${old.download}`);
@@ -267,8 +282,16 @@ async function isReachable(url) {
 async function enrichPluginData(plugins) {
   return await Promise.all(plugins.map(async (plugin) => {
     if (plugin.website?.includes("github") || plugin.sourceCode?.includes("github")) {
-      plugin = await enrichGitHubData(plugin);
-    } 
+      try {
+        plugin = await enrichGitHubData(plugin);
+      } catch (e) {
+        if (!(e instanceof GitHubApiError))
+          throw e;
+        // e.g. API rate limit: keep the previous data (see keepUnreachable)
+        console.warn(`github ${plugin.id}: ${e.message}`);
+        plugin.noData = true;
+      }
+    }
     else if (plugin.website?.includes("sourceforge.net/projects")) {
       plugin = await enrichSourceForgeData(plugin);
     }
@@ -409,13 +432,26 @@ async function isPluginDownload(url) {
   }
 }
 
+/** The GitHub API gave no answer (rate limit, server error): no data, not a dead link. */
+class GitHubApiError extends Error {}
+
+/** JSON of a GitHub API request; 404 is an answer, other errors throw GitHubApiError. */
+async function fetchGitHubApi(url) {
+  var pat = Deno.env.get("GITHUB_PAT");
+  var resp = await fetch(url, { headers: pat ? { Authorization: `Bearer ${pat}` } : {} });
+  if (!resp.ok && resp.status != 404) {
+    await resp.body?.cancel();
+    throw new GitHubApiError(`GitHub API ${resp.status} for ${url}`);
+  }
+  return await resp.json();
+}
+
 async function enrichGitHubData(plugin) {
   var githubRepo = plugin.website?.includes("github") ? plugin.website : plugin.sourceCode?.includes("github") ? plugin.sourceCode : undefined;
   if (githubRepo) {
     var repo = githubRepo.replace(/^https:\/\/(?:www\.)?github\.com\/([^/]+\/[^/#]+).*$/, "$1");
     repo = repo.includes("github.io") ? repo.replace(/^https:\/\/([^.]+)\.github\.io\/([^/]+)\/?$/, "$1/$2") : repo;
-    var headers = { Authorization: `Bearer ${Deno.env.get("GITHUB_PAT")}` };
-    var { default_branch } = await fetch(`https://api.github.com/repos/${repo}`, { headers }).then(r => r.json());
+    var { default_branch } = await fetchGitHubApi(`https://api.github.com/repos/${repo}`);
     if (!default_branch)
     {
       // Only a missing repository is a dead link; a GitHub Pages site
@@ -426,14 +462,14 @@ async function enrichGitHubData(plugin) {
         plugin.sourceCode = null;
       return plugin;
     }
-    var { object: { sha } } = await fetch(`https://api.github.com/repos/${repo}/git/refs/heads/${default_branch}`, { headers }).then(r => r.json());
-    var { tree } = await fetch(`https://api.github.com/repos/${repo}/git/trees/${sha}?recursive=1`, { headers }).then(r => r.json());
+    var { object: { sha } } = await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/refs/heads/${default_branch}`);
+    var { tree } = await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/trees/${sha}?recursive=1`);
     var updateUrlPath = tree.find(i => i.path.match(/^(.*\.ver|(.*\.)?version|.*version.*\.(txt|info))$/i) || i.path.match(/Version$/))?.path;
     if (updateUrlPath) {
-      plugin.updateUrl = await fetch(`https://api.github.com/repos/${repo}/contents/${updateUrlPath}`, { headers }).then(r => r.json()).then(d => d.download_url);
+      plugin.updateUrl = (await fetchGitHubApi(`https://api.github.com/repos/${repo}/contents/${updateUrlPath}`)).download_url;
     }
     if (!plugin.download) {
-      var release = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers }).then(r => r.json());
+      var release = await fetchGitHubApi(`https://api.github.com/repos/${repo}/releases/latest`);
       var browserDownloadUrls = release.assets?.map(i => i.browser_download_url);
       var zips = browserDownloadUrls?.filter(i => i.endsWith(".zip") && !/source|[-_.]src\b|extension/i.test(i.split("/").pop()));
       plugin.download = browserDownloadUrls?.find(i => i.endsWith(".plgx")) ?? browserDownloadUrls?.find(i => i.endsWith(".dll"))
@@ -441,7 +477,7 @@ async function enrichGitHubData(plugin) {
       if (!plugin.download) {
         var filePath = tree.find(i => i.path.endsWith(".plgx"))?.path ?? tree.find(i => i.path.endsWith(".dll") && !i.path.match(/(^|\/)(References|KeePass|libs?|packages|artifacts|obj)\//i) && !i.path.match(/(^|\/)(KeePass|api-ms-win)[^/]*\.dll$/i))?.path;
         if (filePath) {
-          plugin.download = await fetch(`https://api.github.com/repos/${repo}/contents/${filePath}`, { headers }).then(r => r.json()).then(d => d.download_url);
+          plugin.download = (await fetchGitHubApi(`https://api.github.com/repos/${repo}/contents/${filePath}`)).download_url;
         }
       }
     }
@@ -745,7 +781,7 @@ async function getNameFromUpdateUrl(plugin) {
   return pickCandidate(names.map(name => ({ name, isPlugin: true })), plugin);
 }
 
-export { pluginsInFile, pickCandidate, resolveDownloadUrl, enrichPluginName, getForks, extractPlugins, keepUnreachable };
+export { pluginsInFile, pickCandidate, resolveDownloadUrl, enrichPluginName, enrichPluginData, getForks, extractPlugins, keepUnreachable };
 
 if (import.meta.main)
   main();
