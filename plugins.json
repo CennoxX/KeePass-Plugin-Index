@@ -406,8 +406,8 @@
     "download": "https://github.com/KeeLiveSync/KeeLiveSync/releases/latest/download/KeeLiveSync.dll",
     "website": "https://github.com/KeeLiveSync/KeeLiveSync",
     "updateUrl": "https://raw.githubusercontent.com/KeeLiveSync/KeeLiveSync/main/version.txt",
-    "version": "0.6.0",
-    "sha256": "665e2d2a7773f973c321ff0dee13386db6b60d0f7b256d159395c6296e613e43",
+    "version": "0.6.1",
+    "sha256": "788dbd6dd7d072c6425259b3cf701618ed3d4e58fd369c254136625b74de18b4",
     "pluginName": "KeeLiveSync"
   },
   {
