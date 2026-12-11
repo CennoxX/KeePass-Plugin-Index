@@ -2492,8 +2492,8 @@
     "download": "https://github.com/WestMc002/KeePass-Fluent-Theme/releases/latest/download/FluentTheme.dll",
     "website": "https://github.com/WestMc002/KeePass-Fluent-Theme",
     "updateUrl": "https://raw.githubusercontent.com/WestMc002/KeePass-Fluent-Theme/main/keepass.version",
-    "version": "1.51",
-    "sha256": "d06d91f5a070f8c84b18ff14d509d57f38bd233a1199d926605c66fa9d3cb581",
+    "version": "1.52",
+    "sha256": "a422a32453ea2f0bd257e234280baeb37f71a31e6739bc610c103bb62e0af17e",
     "pluginName": "Fluent Theme"
   },
   {
