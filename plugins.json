@@ -279,8 +279,8 @@
     "download": "https://github.com/Kyrodan/KeeAnywhere/releases/latest/download/KeeAnywhere-{major}.{minor}.{patch}.plgx",
     "website": "https://keeanywhere.de/",
     "updateUrl": "https://raw.githubusercontent.com/Kyrodan/KeeAnywhere/master/version_manifest.txt",
-    "version": "2.3.0",
-    "sha256": "485bf8b86406e45851946c0b621f42cb6e25235da2ca1e929a27ad07de7aee26",
+    "version": "2.4.0",
+    "sha256": "95f84b138bdcb11b20de639078cb25e97e43bedd16c667bc67c05bbdece1766c",
     "pluginName": "KeeAnywhere"
   },
   {
