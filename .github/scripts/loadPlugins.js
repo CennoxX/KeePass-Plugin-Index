@@ -126,7 +126,9 @@ function classifyLinks(cell) {
   var candidates = links.filter(l => !isSource(l) && !isOld(l));
   var download = candidates.find(l => /download\b[^:]*plugin|^download:?$|\[download\]/i.test(l.label) || /\[download\]/i.test(l.text))?.href
     ?? candidates.find(l => isPluginFileUrl(l.href) && !/help\/|\.html/i.test(l.href))?.href ?? null;
-  var website = links.find(l => /\[[^\]]*website[^\]]*\]/i.test(l.text))?.href ?? null;
+  // No [Website]: the [About] page (e.g. a vendor's page about the plugin)
+  var website = links.find(l => /\[[^\]]*website[^\]]*\]/i.test(l.text))?.href
+    ?? links.find(l => /^\[about\]$/i.test(l.text))?.href ?? null;
   return { sourceCode, download, website, hints: comments };
 }
 
@@ -139,7 +141,8 @@ function getPluginLists(node, id, description, group){
       var authors = extMeta?.innerText.match(/Authors?:(.*?)\. Language/s)?.[1]?.replace(/\s+/g, " ").trim();
       authors = (authors?.match(/\([^,]*\)/) ? authors.match(/\(and /) ? authors.split(/ \(and |\)/) : authors.split(/, /) : authors?.split(/ \(|\)|, /))?.filter(i => i);
       var language = [...(extMeta?.innerHTML.matchAll(/<img[^>]+alt="([^"]+)"/g) || [])].map(match => match?.[1]);
-      var website = [...li.childNodes].find(c => c.textContent?.includes("[Website") || c.textContent?.includes("Website]"))?.getAttribute("href");
+      var website = [...li.childNodes].find(c => c.textContent?.includes("[Website") || c.textContent?.includes("Website]"))?.getAttribute("href")
+        ?? [...li.childNodes].find(c => c.nodeType == 1 && c.tagName == "A" && /^\s*\[About\]\s*$/i.test(c.textContent))?.getAttribute("href");
       var desc = li.innerText.replace(extMeta?.innerText, "").split("\n");
       var idx = desc.findIndex(str => str.includes('['));
       desc = desc.slice(2, idx - 1).join("\n");
