@@ -406,8 +406,8 @@
     "download": "https://github.com/KeeLiveSync/KeeLiveSync/releases/latest/download/KeeLiveSync.dll",
     "website": "https://github.com/KeeLiveSync/KeeLiveSync",
     "updateUrl": "https://raw.githubusercontent.com/KeeLiveSync/KeeLiveSync/main/version.txt",
-    "version": "0.6.1",
-    "sha256": "788dbd6dd7d072c6425259b3cf701618ed3d4e58fd369c254136625b74de18b4",
+    "version": "0.6.2",
+    "sha256": "b2a8ff07c15997e78b6aa43b1061170f5f7d177be597437970cc68942835d894",
     "pluginName": "KeeLiveSync"
   },
   {
@@ -765,8 +765,8 @@
     "download": "https://github.com/KeePassFerry/KeePassFerry/releases/latest/download/KeePassFerry-Plugin-{major}.{minor}.{patch}.zip",
     "website": "https://github.com/KeePassFerry/KeePassFerry",
     "updateUrl": "https://raw.githubusercontent.com/KeePassFerry/KeePassFerry/main/version.txt",
-    "version": "1.0.48",
-    "sha256": "d5005b8bb0f81470b7af990a2f1ee59f26dd3e619a27912f8fa81eb9ca3c5e46",
+    "version": "1.0.49",
+    "sha256": "8b53239d01f32735417a5ade1fcf16f71f50ba9e07b2349e6c5183f1e0a4c495",
     "pluginName": "KeePassFerry"
   },
   {
@@ -1979,8 +1979,8 @@
     "download": "https://github.com/elebree/KeePass2Trezor/releases/latest/download/KeePass2Trezor.zip",
     "website": "https://github.com/elebree/KeePass2Trezor",
     "updateUrl": "https://raw.githubusercontent.com/elebree/KeePass2Trezor/master/keepass.version",
-    "version": "1.0.4",
-    "sha256": "8a430fae63a5273f60020f3bdc158f54e092880b483405632225d86b8b983410",
+    "version": "1.1.1",
+    "sha256": "e4e761854b8e5851b9581c4bd6ef052e6233d1c6e1c176ee0883ca8823dbff45",
     "pluginName": "Trezor Key Provider Plugin"
   },
   {
@@ -2492,8 +2492,8 @@
     "download": "https://github.com/WestMc002/KeePass-Fluent-Theme/releases/latest/download/FluentTheme.dll",
     "website": "https://github.com/WestMc002/KeePass-Fluent-Theme",
     "updateUrl": "https://raw.githubusercontent.com/WestMc002/KeePass-Fluent-Theme/main/keepass.version",
-    "version": "1.53",
-    "sha256": "16ca78979ec7fc8744c5dc91c4fd2ef4484be7e7270b71f9dd370fb36440cf0d",
+    "version": "1.66",
+    "sha256": "d4b8fad8f26333537393038bd4d8a48da4f2b79026254f1dbc524a98e43554e8",
     "pluginName": "Fluent Theme"
   },
   {
