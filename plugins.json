@@ -765,8 +765,8 @@
     "download": "https://github.com/KeePassFerry/KeePassFerry/releases/latest/download/KeePassFerry-Plugin-{major}.{minor}.{patch}.zip",
     "website": "https://github.com/KeePassFerry/KeePassFerry",
     "updateUrl": "https://raw.githubusercontent.com/KeePassFerry/KeePassFerry/main/version.txt",
-    "version": "1.0.49",
-    "sha256": "8b53239d01f32735417a5ade1fcf16f71f50ba9e07b2349e6c5183f1e0a4c495",
+    "version": "1.0.50",
+    "sha256": "5f02a928ac3043809a4b172a25fdb561e317917622c650c75acd0e4405c9ffcc",
     "pluginName": "KeePassFerry"
   },
   {
@@ -817,8 +817,11 @@
     "similar": [],
     "group": "Auto-Type",
     "sourceCode": null,
-    "download": null,
-    "website": null
+    "download": "https://keepass.info/extensions/v2/kpuinput/KPUInput-{major}.{minor}.zip",
+    "website": "https://keepass.info/help/kb/autotype_wayland.html",
+    "version": "1.4",
+    "sha256": "95af4f9147d43276b5d67b3ccb141757ca95b715d2d52a093ede2e27b5d0c585",
+    "pluginName": "KPUInput"
   },
   {
     "id": "webautotype",
@@ -1614,8 +1617,9 @@
     "sourceCode": null,
     "download": "https://github.com/F2NA50OC1/KeePassVeraCryptMount/releases/latest/download/KeePassVeraCryptMount.plgx",
     "website": "https://github.com/F2NA50OC1/KeePassVeraCryptMount",
-    "version": "2.0.0",
-    "sha256": "924ac5590f1c76736ab77b0fa3b7d33364d3043c49a4275c613fbc2a559efbcd",
+    "updateUrl": "https://raw.githubusercontent.com/F2NA50OC1/KeePassVeraCryptMount/main/version-info.txt",
+    "version": "2.0.1",
+    "sha256": "58fc2c64b70af9c03a882bbb917a1833456e33965d495a7ea319db45033e0543",
     "pluginName": "KeePassVeraCryptMount"
   },
   {
@@ -2876,7 +2880,7 @@
     "group": "Auto-Type",
     "sourceCode": null,
     "download": null,
-    "website": null
+    "website": "https://addons.mozilla.org/firefox/addon/cycle-input-focus-plus/"
   },
   {
     "id": "disamb",
