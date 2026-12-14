@@ -27,6 +27,9 @@ jobs:
         env:
           GITHUB_PAT: ${{secrets.PAT}}
 
+      - name: validate plugins.json
+        run: deno run --allow-read=plugins.json,plugins.schema.json .github/scripts/validatePlugins.js
+
       - name: commit and push
         run: |
           git config user.name "github-actions[bot]"

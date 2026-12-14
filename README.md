@@ -37,7 +37,7 @@ Each plugin in `plugins.json` looks like this:
 | Field       | Description              |
 | ----------- | ------------------------ |
 | id          | Unique plugin identifier |
-| title       | Display name             |
+| title       | Display name, as on the KeePass plugin page |
 | shortdesc   | Brief one-line summary   |
 | authors     | List of contributors     |
 | language    | Supported languages      |
@@ -46,11 +46,28 @@ Each plugin in `plugins.json` looks like this:
 | group       | Plugin category          |
 | sourceCode  | Source repository URL    |
 | download    | Direct download link     |
-| website     | Plugin homepage          |
+| website     | Plugin homepage; without one and without a download, the first link of the plugin's section |
 | updateUrl   | Version check URL        |
 | version     | Latest known version     |
-| pluginName  | Name of the installed plugin in KeePass |
+| pluginName  | Name KeePass shows for the installed plugin (Tools → Plugins) |
 | sha256      | SHA-256 of the download file for `version` |
+| note        | Note or warning about the plugin |
+
+Required are `id`, `title` and at least one of `download` and `website`. `download` and `sourceCode` may contain the placeholders `{major}`, `{minor}`, `{patch}` and `{revision}`, which are filled in from `version` (then required).
+
+### Schema
+[plugins.schema.json](plugins.schema.json) is a JSON Schema (draft 2020-12) describing this format. The generated `plugins.json` is checked against it on every update. Own plugin lists in the same format can use it too, either as an array (assign the schema in the editor) or as an object that references it:
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/plugins.schema.json",
+  "plugins": [
+    { "id": "myplugin", "title": "My Plugin", "download": "https://example.com/MyPlugin-{major}.{minor}.plgx", "version": "1.2", "pluginName": "My Plugin" }
+  ]
+}
+```
+
+To check a file locally: `deno run --allow-read .github/scripts/validatePlugins.js plugins.json`
 
 ## License
 This project is licensed under the [MIT License](LICENSE).

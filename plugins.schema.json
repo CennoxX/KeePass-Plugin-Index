@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/plugins.schema.json",
+  "title": "KeePass Plugin Index",
+  "description": "Format of plugins.json: the KeePass Plugin Index and own plugin lists in the same format.",
+  "anyOf": [
+    { "$ref": "#/$defs/pluginList" },
+    {
+      "type": "object",
+      "description": "Wrapper object, e.g. to reference this schema via \"$schema\".",
+      "properties": {
+        "$schema": { "type": "string" },
+        "plugins": { "$ref": "#/$defs/pluginList" }
+      },
+      "required": ["plugins"]
+    }
+  ],
+  "$defs": {
+    "pluginList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/plugin" }
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "templateUrl": {
+      "description": "URL that may contain the placeholders {major}, {minor}, {patch} and {revision}, filled in from version.",
+      "type": "string",
+      "pattern": "^https?://[^{}]*(\\{(major|minor|patch|revision)\\}[^{}]*)*$"
+    },
+    "stringList": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "plugin": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": {
+          "description": "Unique plugin identifier.",
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "title": {
+          "description": "Display name, as on the KeePass plugin page.",
+          "type": "string",
+          "minLength": 1
+        },
+        "shortdesc": {
+          "description": "Brief one-line summary.",
+          "type": ["string", "null"]
+        },
+        "authors": {
+          "description": "List of contributors.",
+          "$ref": "#/$defs/stringList"
+        },
+        "language": {
+          "description": "Supported languages.",
+          "$ref": "#/$defs/stringList"
+        },
+        "description": {
+          "description": "Full plugin description.",
+          "type": ["string", "null"]
+        },
+        "note": {
+          "description": "Note or warning about the plugin.",
+          "type": ["string", "null"]
+        },
+        "similar": {
+          "description": "Related plugin IDs.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "group": {
+          "description": "Plugin category.",
+          "type": ["string", "null"]
+        },
+        "sourceCode": {
+          "description": "Source repository or source download URL (may contain version placeholders).",
+          "anyOf": [{ "$ref": "#/$defs/templateUrl" }, { "type": "null" }]
+        },
+        "download": {
+          "description": "Direct download link (may contain version placeholders).",
+          "anyOf": [{ "$ref": "#/$defs/templateUrl" }, { "type": "null" }]
+        },
+        "website": {
+          "description": "Plugin homepage.",
+          "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }]
+        },
+        "updateUrl": {
+          "description": "Version check URL.",
+          "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }]
+        },
+        "version": {
+          "description": "Latest known version.",
+          "anyOf": [
+            { "type": "string", "pattern": "^\\d+(\\.\\d+){0,3}$" },
+            { "type": "null" }
+          ]
+        },
+        "pluginName": {
+          "description": "Name KeePass shows for the installed plugin (Tools > Plugins), taken from the plugin file; may differ from title.",
+          "type": ["string", "null"]
+        },
+        "sha256": {
+          "description": "SHA-256 (hex) of the download file for version.",
+          "anyOf": [
+            { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "anyOf": [
+        { "required": ["website"], "properties": { "website": { "type": "string" } } },
+        { "required": ["download"], "properties": { "download": { "type": "string" } } }
+      ],
+      "if": {
+        "properties": { "download": { "type": "string", "pattern": "\\{(major|minor|patch|revision)\\}" } },
+        "required": ["download"]
+      },
+      "then": {
+        "required": ["version"],
+        "properties": { "version": { "type": "string" } }
+      }
+    }
+  }
+}
