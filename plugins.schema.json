@@ -21,13 +21,19 @@
       "items": { "$ref": "#/$defs/plugin" }
     },
     "url": {
+      "description": "No { or } (KeePass placeholders), % only as percent-encoding (no %VAR%).",
       "type": "string",
-      "pattern": "^https?://"
+      "pattern": "^https?://[^{}%]*(%[0-9A-Fa-f]{2}[^{}%]*)*$"
     },
     "templateUrl": {
-      "description": "URL that may contain the placeholders {major}, {minor}, {patch} and {revision}, filled in from version.",
+      "description": "URL that may contain the placeholders {major}, {minor}, {patch} and {revision}, filled in from version. Otherwise as url.",
       "type": "string",
-      "pattern": "^https?://[^{}]*(\\{(major|minor|patch|revision)\\}[^{}]*)*$"
+      "pattern": "^https?://[^{}%]*((\\{(major|minor|patch|revision)\\}|%[0-9A-Fa-f]{2})[^{}%]*)*$"
+    },
+    "text": {
+      "description": "Text that may contain web addresses (shown as links): no { or } in them, % only as percent-encoding.",
+      "type": ["string", "null"],
+      "pattern": "^(?![\\s\\S]*https?://[^\\s<>\"]*([{}]|%(?![0-9A-Fa-f]{2})))"
     },
     "stringList": {
       "type": "array",
@@ -49,7 +55,7 @@
         },
         "shortdesc": {
           "description": "Brief one-line summary.",
-          "type": ["string", "null"]
+          "$ref": "#/$defs/text"
         },
         "authors": {
           "description": "List of contributors.",
@@ -61,11 +67,11 @@
         },
         "description": {
           "description": "Full plugin description.",
-          "type": ["string", "null"]
+          "$ref": "#/$defs/text"
         },
         "note": {
           "description": "Note or warning about the plugin.",
-          "type": ["string", "null"]
+          "$ref": "#/$defs/text"
         },
         "similar": {
           "description": "Related plugin IDs.",
