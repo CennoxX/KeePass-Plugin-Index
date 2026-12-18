@@ -449,6 +449,17 @@ async function fetchGitHubApi(url) {
   return await resp.json();
 }
 
+/**
+ * Path of the KeePass update file (".ver", "version.txt", ...) in a repository
+ * tree. Files for prereleases, betas or tests (e.g. "version-prerelease.txt")
+ * may sort before the stable one, so they are only taken if nothing else fits.
+ */
+function findUpdateFilePath(tree) {
+  var candidates = tree.filter(i => i.type == "blob" && (/^(.*\.ver|(.*\.)?version|.*version.*\.(txt|info))$/i.test(i.path) || /Version$/.test(i.path)));
+  var unstable = /(^|[^a-z])(pre-?releases?|previews?|betas?|alphas?|rc|nightly|snapshots?|canary|insiders?|dev|tests?)([^a-z]|$)/i;
+  return (candidates.find(i => !unstable.test(i.path)) ?? candidates[0])?.path;
+}
+
 async function enrichGitHubData(plugin) {
   var githubRepo = plugin.website?.includes("github") ? plugin.website : plugin.sourceCode?.includes("github") ? plugin.sourceCode : undefined;
   if (githubRepo) {
@@ -467,7 +478,7 @@ async function enrichGitHubData(plugin) {
     }
     var { object: { sha } } = await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/refs/heads/${default_branch}`);
     var { tree } = await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/trees/${sha}?recursive=1`);
-    var updateUrlPath = tree.find(i => i.path.match(/^(.*\.ver|(.*\.)?version|.*version.*\.(txt|info))$/i) || i.path.match(/Version$/))?.path;
+    var updateUrlPath = findUpdateFilePath(tree);
     if (updateUrlPath) {
       plugin.updateUrl = (await fetchGitHubApi(`https://api.github.com/repos/${repo}/contents/${updateUrlPath}`)).download_url;
     }
