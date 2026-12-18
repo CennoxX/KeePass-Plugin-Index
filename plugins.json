@@ -882,8 +882,8 @@
     "download": "https://github.com/yusei36/KeePassPasskey/releases/latest/download/KeePassPasskey-{major}.{minor}.{patch}.zip",
     "website": "https://keepasspasskey.github.io/",
     "updateUrl": "https://raw.githubusercontent.com/yusei36/KeePassPasskey/master/version.txt",
-    "version": "1.8.0",
-    "sha256": "2035d17ee996ea9c9554c29fdd7d6ef8f3d32b7ac4c7dcf938c5477d73aa8906",
+    "version": "2.0.0",
+    "sha256": "da12afbdcb68419966b6d965d0619e7438cd08a04b7a88356e07d3648dd28da9",
     "pluginName": "KeePassPasskey"
   },
   {
@@ -3067,8 +3067,8 @@
     "download": "https://github.com/kee-org/keepassrpc/releases/latest/download/KeePassRPC.plgx",
     "website": "https://github.com/kee-org/keepassrpc/wiki",
     "updateUrl": "https://raw.githubusercontent.com/kee-org/keepassrpc/master/versionInfo.txt",
-    "version": "2.0.2",
-    "sha256": "fad2fa6f502b9b6624385c952bfe9d5f18077c843e855e738b34a88d5b6fc67e",
+    "version": "2.1.0",
+    "sha256": "3839ba1e93c03f42e894a69be95512b969ff3de3e1f549839cacc4ede4b2992f",
     "pluginName": "KeePassRPC"
   },
   {
