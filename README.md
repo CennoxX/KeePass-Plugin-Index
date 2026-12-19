@@ -46,7 +46,7 @@ Each plugin in `plugins.json` looks like this:
 | group       | Plugin category          |
 | sourceCode  | Source repository URL    |
 | download    | Direct download link     |
-| website     | Plugin homepage; without one and without a download, the first link of the plugin's section |
+| website     | Plugin homepage          |
 | updateUrl   | Version check URL        |
 | version     | Latest known version     |
 | pluginName  | Name KeePass shows for the installed plugin (Tools → Plugins) |
