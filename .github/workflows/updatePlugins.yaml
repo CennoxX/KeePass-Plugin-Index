@@ -5,9 +5,12 @@ on:
     - cron: "10 11 * * *"
   workflow_dispatch:
   push:
+    branches: [main]
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   update-file:
@@ -29,6 +32,11 @@ jobs:
 
       - name: validate plugins.json
         run: deno run --allow-read=plugins.json,plugins.schema.json .github/scripts/validatePlugins.js
+
+      - name: attest plugins.json
+        uses: actions/attest@v4
+        with:
+          subject-path: plugins.json
 
       - name: commit and push
         run: |
