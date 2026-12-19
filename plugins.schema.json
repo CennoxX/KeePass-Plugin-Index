@@ -35,6 +35,11 @@
       "type": ["string", "null"],
       "pattern": "^(?![\\s\\S]*https?://[^\\s<>\"]*([{}]|%(?![0-9A-Fa-f]{2})))"
     },
+    "singleLine": {
+      "description": "One line: no line breaks or other control characters.",
+      "type": ["string", "null"],
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029]*$"
+    },
     "stringList": {
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
@@ -51,7 +56,8 @@
         "title": {
           "description": "Display name, as on the KeePass plugin page.",
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "$ref": "#/$defs/singleLine"
         },
         "shortdesc": {
           "description": "Brief one-line summary.",
@@ -107,7 +113,8 @@
         },
         "pluginName": {
           "description": "Name KeePass shows for the installed plugin (Tools > Plugins), taken from the plugin file; may differ from title.",
-          "type": ["string", "null"]
+          "type": ["string", "null"],
+          "$ref": "#/$defs/singleLine"
         },
         "sha256": {
           "description": "SHA-256 (hex) of the download file for version.",
