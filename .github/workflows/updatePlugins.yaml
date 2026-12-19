@@ -25,6 +25,11 @@ jobs:
         with:
           deno-version: v2.x
 
+      - name: verify plugins.json attestation
+        run: gh attestation verify plugins.json -R ${{ github.repository }} --signer-workflow ${{ github.repository }}/.github/workflows/updatePlugins.yaml
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: run deno script
         run: deno run --allow-net --allow-write --allow-env --allow-read=plugins.json .github/scripts/loadPlugins.js
         env:
