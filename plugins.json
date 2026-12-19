@@ -1,0 +1,3917 @@
+[
+  {
+    "id": "i1p2kp",
+    "title": "1P2KeePass",
+    "shortdesc": "Imports 1Password 1PIF files.",
+    "authors": [
+      "Dmitry Wolf"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin can import 1Password 1PIF files.",
+    "note": "KeePass 2.x has a built-in import module for 1Password 1PUX files.",
+    "similar": [
+      "onepif",
+      "onevault"
+    ],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/diimdeep/1P2KeePass/releases/latest/download/{major}.{minor}.{patch}.zip",
+    "website": "https://github.com/diimdeep/1P2KeePass",
+    "version": "0.2.1",
+    "sha256": "f941e4ef45f9b6c823af419cadbc5e18edf3804e01520cebd3314eb5a330aa3c",
+    "pluginName": "1P2KeePass"
+  },
+  {
+    "id": "onepif",
+    "title": "OnePIF",
+    "shortdesc": "Imports 1Password 1PIF files.",
+    "authors": [
+      "Juan Porta"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin can import 1Password 1PIF files.",
+    "note": "KeePass 2.x has a built-in import module for 1Password 1PUX files.",
+    "similar": [
+      "i1p2kp",
+      "onevault"
+    ],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/juanii/OnePIF/releases/latest/download/OnePIF-{major}.{minor}.{patch}.zip",
+    "website": "https://github.com/juanii/OnePIF",
+    "version": "0.5.2",
+    "sha256": "dd650cf7a89e349d4f0401f9fb692ad7771d1cd35b24b0cbc7d70131e64464ae",
+    "pluginName": "OnePIF"
+  },
+  {
+    "id": "onevault",
+    "title": "OneVault",
+    "shortdesc": "Imports 1Password OPVault files.",
+    "authors": [
+      "Juan Porta"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin can import 1Password OPVault files.",
+    "note": "KeePass 2.x has a built-in import module for 1Password 1PUX files.",
+    "similar": [
+      "i1p2kp",
+      "onepif"
+    ],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/juanii/OneVault/releases/latest/download/OneVault-{major}.{minor}.{patch}.zip",
+    "website": "https://github.com/juanii/OneVault",
+    "version": "0.1.1",
+    "sha256": "b58f216574db5f9d4a10150d3b5c6c79577d97dbbf19f4e770d4fb9a53d32703",
+    "pluginName": "OneVault"
+  },
+  {
+    "id": "dbreorder",
+    "title": "DataBaseReorder",
+    "shortdesc": "Reorders groups alphabetically.",
+    "authors": [
+      "Francis Noël"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds a command to reorder all groups alphabetically.",
+    "note": "KeePass 2.15 and higher has group reordering commands built-in.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": "https://keepass.info/extensions/v2/databasereorder/DataBaseReorder-2.08-Source.zip",
+    "download": "https://keepass.info/extensions/v2/databasereorder/DataBaseReorder-{major}.{minor}.zip",
+    "website": null,
+    "version": "2.09",
+    "sha256": "e83529165c1ef3332d51a1f625997ec27db261fc1f2fd832e8972a6e17755475",
+    "pluginName": "DataBaseReorder"
+  },
+  {
+    "id": "databasebackup",
+    "title": "DataBaseBackup",
+    "shortdesc": "Creates backups of databases.",
+    "authors": [
+      "Francis Noël"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Creates backups of modified databases.",
+    "note": "DataBaseBackup does not use KeePass' I/O infrastructure,\ntherefore the plugin is incompatible with most other plugins that\nare providing support for more protocols (like IOProtocolExt).",
+    "similar": [
+      "kpsimplebackup",
+      "simpledbbackup"
+    ],
+    "group": "Backup",
+    "sourceCode": "https://keepass.info/extensions/v2/databasebackup/DataBaseBackup-{major}.{minor}.{patch}.{revision}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/databasebackup/DataBaseBackup-{major}.{minor}.{patch}.{revision}.zip",
+    "website": null,
+    "version": "2.0.8.6",
+    "sha256": "eacfad6ccf38768711ff3548face51036e75f02efa4f49c33ca44bfd544671b2",
+    "pluginName": "DataBaseBackup"
+  },
+  {
+    "id": "kpsimplebackup",
+    "title": "KPSimpleBackup",
+    "shortdesc": "Creates backups of databases.",
+    "authors": [
+      "Marvin Weber"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin saves a backup of your database to a backup location and keeps a specific amount of the newest backups (that you can define) every time you save your database or trigger the backup manually.",
+    "similar": [
+      "databasebackup",
+      "simpledbbackup"
+    ],
+    "group": "Backup",
+    "sourceCode": null,
+    "download": "https://github.com/marvinweber/KPSimpleBackup/releases/latest/download/KPSimpleBackup-v{major}.{minor}.{patch}.zip",
+    "website": "https://github.com/marvinweber/KPSimpleBackup",
+    "updateUrl": "https://raw.githubusercontent.com/marvinweber/KPSimpleBackup/main/kpsimplebackup.version",
+    "version": "1.4.0",
+    "sha256": "7091cefbaf1e06d5231af748187b060498ff2b6bc9ba39d806ad31e611d52fb4",
+    "pluginName": "KPSimpleBackup"
+  },
+  {
+    "id": "simpledbbackup",
+    "title": "SimpleDatabaseBackup",
+    "shortdesc": "Creates backups of databases.",
+    "authors": [
+      "Joern Koerner"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin creates a backup every time a database is saved. The backups are placed in the database folders.",
+    "similar": [
+      "databasebackup",
+      "kpsimplebackup"
+    ],
+    "group": "Backup",
+    "sourceCode": null,
+    "download": "https://raw.githubusercontent.com/jnko/SimpleDatabaseBackup/master/SimpleDatabaseBackup.plgx",
+    "website": "https://github.com/jnko/SimpleDatabaseBackup",
+    "updateUrl": "https://raw.githubusercontent.com/jnko/SimpleDatabaseBackup/master/SimpleDatabaseBackupVERSION.txt",
+    "version": "1.0.8",
+    "sha256": "c1d37b7b8010031be3cbcd43399ec5745caed16ea13d1875476ff7604e982591",
+    "pluginName": "SimpleDatabaseBackup"
+  },
+  {
+    "id": "cardfile",
+    "title": "CardFileKPPlugin",
+    "shortdesc": "Imports CRD files created by 'Cardfile'.",
+    "authors": [
+      "John Oliver"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin can import CRD files that were created by Cardfile.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/antboy/CardFileKPPlugin/releases/latest/download/CardFileKPPlugin.plgx",
+    "website": "https://github.com/antboy/CardFileKPPlugin",
+    "version": "1.0.0",
+    "sha256": "7dd11d56813e01d6002eea7c04870a9d06a7f41200d22ded40a91b3cba325d39",
+    "pluginName": "CardFileKPPlugin"
+  },
+  {
+    "id": "cw3import",
+    "title": "CodeWallet 3 Import",
+    "shortdesc": "Imports TXT files exported by 'CodeWallet 3'.",
+    "authors": [
+      "Sebastian Baumhekel"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin can import TXT files that were exported by CodeWallet 3.\nNote that this importer is specifically for CodeWallet 3 files. KeePass 2.x already includes an importer for CodeWallet 6 files.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": "https://keepass.info/extensions/v2/cw3import/CodeWallet3ImportPlugin-2.09-Src.zip",
+    "download": "https://keepass.info/extensions/v2/cw3import/CodeWallet3ImportPlugin-{major}.{minor}.zip",
+    "website": null,
+    "version": "2.10",
+    "sha256": "27cc9a99f25946fd88e5a89db74ce490c42a0a92d18efd6930b2cfb7f7dd4166",
+    "pluginName": "CodeWallet3ImportPlugin"
+  },
+  {
+    "id": "cw6tocsv",
+    "title": "CodeWallet 6 Konverter",
+    "shortdesc": "Converts TXT files exported by 'CodeWallet 6' to importable CSV files.",
+    "authors": [
+      "Mario Linhart",
+      "Ria von der Wartburg"
+    ],
+    "language": [
+      "German"
+    ],
+    "description": "This tool converts a CodeWallet 6 TXT file to a CSV file that can be imported into KeePass using the Generic CSV Importer.",
+    "note": "KeePass 2.x has a built-in importer for CodeWallet 6 files.\nHowever, the Konverter additionally supports groups and field associations.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": "https://keepass.info/extensions/v2/cw6import/CW6Konverter-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/cw6import/CW6Konverter-{major}.{minor}.zip",
+    "website": null,
+    "version": "2.1",
+    "sha256": "67487c56e23440b1f3dcf3dfa161739059a9d27f853b149cd720ed10b0ca3842"
+  },
+  {
+    "id": "ewalletdatalib",
+    "title": "eWallet Data Liberator",
+    "shortdesc": "Export data from 'eWallet' and import it into KeePass.",
+    "authors": [
+      "Alex"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Export data from eWallet to an XML file, which can then be imported into KeePass. Please read the Readme.txt file included in the download for instructions how to install the exporter and the KeePass plugin that can import the exported XML file.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://keepass.info/extensions/v2/ewalletdatalib/eWalletDataLiberator-{major}.{minor}.zip",
+    "website": null,
+    "version": "0.15",
+    "sha256": "1d962b78f321a0381a55ebc4012ac81632927bd71c666044cceba42ee9fa400a",
+    "pluginName": "eWallet Liberated Data Importer"
+  },
+  {
+    "id": "ewallettokp",
+    "title": "eWallet2KeePass",
+    "shortdesc": "Migrate 'eWallet' data to KeePass.",
+    "authors": [
+      "Thomas Moore"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Convert an export file created by eWallet to a KeePass XML (2.x) file.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "website": "https://github.com/ormico/ewallet2keepass"
+  },
+  {
+    "id": "keeanywhere",
+    "title": "KeeAnywhere",
+    "shortdesc": "Adds support for online storage providers.",
+    "authors": [
+      "Daniel Bölts"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KeeAnywhere is a KeePass plugin that provides access to cloud storage providers (cloud drives) like Amazon AWS S3, Box, Dropbox, Google Drive, HiDrive, hubiC or OneDrive. The main goal is to offer a simple UI while integrating deeply into KeePass. This covers all kind of users: novices, experienced and power users.",
+    "note": "KeePass 2.x already has built-in support for local files and files accessible\nvia standard protocols (FTP, HTTP, HTTPS, WebDAV, ...), see the help pages\n'Loading/Saving From/To URL' and\n'Synchronization' for details.\nThe KeeAnywhere plugin is only required when using online storage providers\nthat are not accessible via standard protocols.",
+    "similar": [],
+    "group": "I/O & Synchronization",
+    "sourceCode": "https://github.com/Kyrodan/KeeAnywhere",
+    "download": "https://github.com/Kyrodan/KeeAnywhere/releases/latest/download/KeeAnywhere-{major}.{minor}.{patch}.plgx",
+    "website": "https://keeanywhere.de/",
+    "updateUrl": "https://raw.githubusercontent.com/Kyrodan/KeeAnywhere/master/version_manifest.txt",
+    "version": "2.4.0",
+    "sha256": "95f84b138bdcb11b20de639078cb25e97e43bedd16c667bc67c05bbdece1766c",
+    "pluginName": "KeeAnywhere"
+  },
+  {
+    "id": "pdsync",
+    "title": "ProtonDriveSync",
+    "shortdesc": "Adds support for ProtonDrive.",
+    "authors": [
+      "David Haven"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for directly accessing database files stored on ProtonDrive.",
+    "similar": [],
+    "group": "I/O & Synchronization",
+    "sourceCode": null,
+    "download": "https://github.com/dhaven/ProtonDriveSync/releases/latest/download/ProtonDriveSync-{major}.{minor}.{patch}.zip",
+    "website": "https://github.com/dhaven/ProtonDriveSync",
+    "updateUrl": "https://raw.githubusercontent.com/dhaven/ProtonDriveSync/main/version_manifest.txt",
+    "version": "0.1.4",
+    "sha256": "500cad8ddd7a9534b64e75cb5c7fc43e628baf9a7fc23ed534bda20a8ea55efb",
+    "pluginName": "ProtonDriveSync"
+  },
+  {
+    "id": "keepasssync",
+    "title": "KeePassSync",
+    "shortdesc": "Synchronize using online storage providers.",
+    "authors": [
+      "Mitch Capper",
+      "Shawn Casey"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KeePassSync is a KeePass plugin that synchronizes your database using FTP/SFTP or various S3-compatible online storage providers (including Amazon S3, Backblaze B2, Cloudflare R2, Google Cloud Services, Alibaba Cloud, Digital Ocean, Synology, Rclone, and more). This allows two or more computers to easily keep their data in sync.",
+    "note": "KeePass 2.x already has built-in support for local files and files accessible\nvia standard protocols (FTP, HTTP, HTTPS, WebDAV, ...), see the help pages\n'Loading/Saving From/To URL' and\n'Synchronization' for details.\nThe KeePassSync plugin is only required when using online storage providers\nthat are not accessible via standard protocols.",
+    "similar": [],
+    "group": "I/O & Synchronization",
+    "sourceCode": null,
+    "download": "https://github.com/mitchcapper/KeePassSync/releases/latest/download/KeePassSync.plgx",
+    "website": "https://github.com/mitchcapper/KeePassSync",
+    "version": "8.0",
+    "sha256": "2a64c1cfcd8b110c6926e1d2ff6e7dd71539c08785cb07575ee1624c930714a0",
+    "pluginName": "KeePassSync"
+  },
+  {
+    "id": "kpgsync",
+    "title": "KPGoogleSync",
+    "shortdesc": "Synchronize using Google Drive.",
+    "authors": [
+      "Danyal"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Synchronize KeePass database with Google Drive using Google API.\nFeatures include: manual sync from 'Tools' menu, enable/disable sync on save, only sync if local database is newer than remote database in Google Drive.",
+    "similar": [],
+    "group": "I/O & Synchronization",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/kp-googlesync/files/GoogleSyncPlugin-3.x/GoogleSyncPlugin-{major}.{minor}.{patch}.zip/download",
+    "website": "https://sourceforge.net/projects/kp-googlesync/",
+    "version": "3.0.1",
+    "sha256": "84fddee0aae5cab564b3561081006947b0cae31cd91fd9f0c198b9b24129bb82",
+    "pluginName": "Google Sync Plugin"
+  },
+  {
+    "id": "kpgsync_fork",
+    "title": "KPGoogleSync (fork)",
+    "authors": [
+      "WalterPG"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Synchronize KeePass database with Google Drive using Google API.\nFeatures include: manual sync from 'Tools' menu, enable/disable sync on save, only sync if local database is newer than remote database in Google Drive.",
+    "similar": [],
+    "group": "I/O & Synchronization",
+    "sourceCode": null,
+    "download": "https://github.com/walterpg/google-drive-sync/releases/latest/download/KPSyncForDrive-{major}.{minor}.{patch}.plgx",
+    "website": "https://github.com/walterpg/google-drive-sync",
+    "updateUrl": "https://raw.githubusercontent.com/walterpg/google-drive-sync/master/current_version_manifest.txt",
+    "version": "4.1.0",
+    "sha256": "1c99debdb53c287f0dfe5b41c82c4da1869892b3fbebb079317398d7defa7a62",
+    "pluginName": "KPSync For Google Drive"
+  },
+  {
+    "id": "kpodsync",
+    "title": "KeePassOneDriveSync",
+    "shortdesc": "Synchronize using OneDrive.",
+    "authors": [
+      "Koen Zomers"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows synchronizing multiple local databases with multiple databases stored in OneDrive.",
+    "similar": [
+      "keelivesync"
+    ],
+    "group": "I/O & Synchronization",
+    "sourceCode": null,
+    "download": "https://github.com/KoenZomers/KeePassOneDriveSync/releases/latest/download/KeeOneDriveSync-{major}.{minor}.{patch}.{revision}.plgx",
+    "website": "https://github.com/KoenZomers/KeePassOneDriveSync",
+    "updateUrl": "https://raw.githubusercontent.com/KoenZomers/KeePassOneDriveSync/master/version.txt",
+    "version": "3.3.5.0",
+    "sha256": "7573cf2a7cd23c46be2450ec31fada961afb723fe858b4f0e3c79f26242920d5",
+    "pluginName": "KoenZomers.KeePass.OneDriveSync"
+  },
+  {
+    "id": "keelivesync",
+    "title": "KeeLiveSync",
+    "shortdesc": "Synchronize using OneDrive.",
+    "authors": [
+      "Michael Kaufmann"
+    ],
+    "language": [],
+    "description": "This plugin opens a database stored in OneDrive instantly from a local copy, keeps it in sync in the background and merges changes made by other people or devices.",
+    "similar": [
+      "kpodsync"
+    ],
+    "group": "I/O & Synchronization",
+    "sourceCode": null,
+    "download": "https://github.com/KeeLiveSync/KeeLiveSync/releases/latest/download/KeeLiveSync.dll",
+    "website": "https://github.com/KeeLiveSync/KeeLiveSync",
+    "updateUrl": "https://raw.githubusercontent.com/KeeLiveSync/KeeLiveSync/main/version.txt",
+    "version": "0.6.2",
+    "sha256": "b2a8ff07c15997e78b6aa43b1061170f5f7d177be597437970cc68942835d894",
+    "pluginName": "KeeLiveSync"
+  },
+  {
+    "id": "kpmssync",
+    "title": "KeePassMasterSlaveSync",
+    "shortdesc": "Synchronize specific entries only.",
+    "authors": [
+      "Angelelz"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows synchronizing specific entries only. The entries to be synchronized can be defined by parent group names and/or by tags.",
+    "similar": [],
+    "group": "I/O & Synchronization",
+    "sourceCode": null,
+    "download": "https://github.com/Angelelz/KeePassMasterSlaveSync/releases/latest/download/KeePassMasterSlaveSync.plgx",
+    "website": "https://github.com/Angelelz/KeePassMasterSlaveSync",
+    "updateUrl": "https://raw.githubusercontent.com/Angelelz/KeePassMasterSlaveSync/master/keepass.version",
+    "version": "0.99",
+    "sha256": "387a062f601e05f550a9c813455b5d66331ee5d2cc6ec6f94f44aa28a9207804",
+    "pluginName": "KeePassMasterSlaveSync"
+  },
+  {
+    "id": "doubleclue",
+    "title": "DoubleClueKeePassPlugin",
+    "shortdesc": "Adds multi-factor authentication with DoubleClue.",
+    "authors": [
+      "DoubleClue"
+    ],
+    "language": [
+      "English",
+      "German"
+    ],
+    "description": "This plugin stores and retrieves KeePass database files in/from DoubleClue CloudSafe, a cloud protecting data with multi-factor authentication (MFA).",
+    "similar": [],
+    "group": "I/O & Synchronization",
+    "sourceCode": null,
+    "website": "https://github.com/HWS-DoubleClue/IAM-Password-Manager"
+  },
+  {
+    "id": "kpscript",
+    "title": "KPScript",
+    "shortdesc": "KeePass scripting utility.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This utility allows scripting KeePass. For details, see the KeePass Scripting Documentation.",
+    "similar": [],
+    "group": "Automation & Scripting",
+    "sourceCode": "https://keepass.info/extensions/v2/kpscript/KPScript-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/kpscript/KPScript-{major}.{minor}.zip",
+    "website": null,
+    "version": "2.62",
+    "sha256": "d87336c432ca02ef44f8c3acf2119abe675989999f564036676d452cb6dfc899"
+  },
+  {
+    "id": "osk2",
+    "title": "On-Screen Keyboard 2",
+    "shortdesc": "Extends KeePass by an on-screen keyboard.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "When opening a database, this plugin automatically shows an on-screen keyboard for entering the master password.\nThis plugin runs on Windows 2000 and higher. Unix-like systems are not supported.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": "https://keepass.info/extensions/v2/osk/OnScreenKeyboard2-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/osk/OnScreenKeyboard2-{major}.{minor}.zip",
+    "website": null,
+    "version": "1.3",
+    "sha256": "5c0e86f4e9b5dd7bf4050c448006f9c2f3a86e0fcefdac3d960689849ed95af3",
+    "pluginName": "OnScreenKeyboard2"
+  },
+  {
+    "id": "passcommimport",
+    "title": "PasscommImport",
+    "shortdesc": "Imports Password Commander CSV files.",
+    "authors": [
+      "CEPOCTb"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for importing Password Commander CSV files.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/CEPOCTb/passcmdimport/releases/latest/download/PasscommImport.zip",
+    "website": "https://github.com/CEPOCTb/passcmdimport",
+    "version": "1.0",
+    "sha256": "05df2828ad0042032dc67af0a8181719ef16afe52381abcb16f0a20168d57930",
+    "pluginName": "Password Commander Import Plugin"
+  },
+  {
+    "id": "pwm2kp",
+    "title": "Password Minder Import",
+    "shortdesc": "Imports Password Minder data.",
+    "authors": [
+      "Matt Young"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin imports Password Minder data.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/pwm2keypass/files/pwm2keepass.plgx/download",
+    "website": "https://sourceforge.net/projects/pwm2keypass/"
+  },
+  {
+    "id": "safeincloud",
+    "title": "SafeInCloudImp",
+    "shortdesc": "Imports SafeInCloud XML files.",
+    "authors": [
+      "Alex Zavadsky"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds an import module for XML files created by SafeInCloud.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/Alezy80/SIC2KeePass/releases/latest/download/SafeInCloudImp.plgx",
+    "website": "https://github.com/Alezy80/SIC2KeePass",
+    "updateUrl": "https://raw.githubusercontent.com/Alezy80/SIC2KeePass/master/version_manifest.txt",
+    "version": "2.0.2.0",
+    "sha256": "2a092dfd67a14d47b053a9086d2f1b4ab57fb7a9bf554bd430cb9de13f419c6c",
+    "pluginName": "SafeInCloud XML importer"
+  },
+  {
+    "id": "spmimport",
+    "title": "SpmImport",
+    "shortdesc": "Imports Steganos Password Manager files.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds an import module for files created by Steganos Password Manager 16.",
+    "note": "The SpmImport plugin is discontinued.\nKeePass has a built-in import module for Steganos Password Manager CSV files\n(exported by version 20.0.7 or higher), i.e. no plugin is required.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": "https://keepass.info/extensions/v2/spmimport/SpmImport-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/spmimport/SpmImport-{major}.{minor}.zip",
+    "website": null,
+    "version": "1.2",
+    "sha256": "f7107603d23be809058c6cc39dcd555673e75cf47d9d7d2bff3e6f4d5a4e796d",
+    "pluginName": "SpmImport"
+  },
+  {
+    "id": "keeresize",
+    "title": "KeeResize",
+    "shortdesc": "Makes dialogs resizable.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "The KeeResize plugin makes several KeePass 2.x dialogs resizable.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://keepass.info/extensions/v2/keeresize/KeeResize-{major}.{minor}.zip",
+    "website": "https://keepass.info/extensions/v2/keeresize/",
+    "version": "1.14",
+    "sha256": "f8607d6060b44c778a08b9a7e6349c8409de7094230b11fe12accd408d3499de",
+    "pluginName": "KeeResize"
+  },
+  {
+    "id": "keetheme",
+    "title": "KeeTheme",
+    "shortdesc": "Changes the appearance of KeePass.",
+    "authors": [
+      "Krzysztof Łaputa"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Changes the appearance of KeePass and allows you to create your own custom themes.",
+    "note": "KeePass supports all system themes (including\ndark ones) without a plugin.\nThe KeeTheme plugin is intended for changing KeePass' appearance independent of\nthe active system theme.",
+    "similar": [
+      "fluentpass",
+      "fluenttheme"
+    ],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/xatupal/KeeTheme/releases/latest/download/KeeTheme.plgx",
+    "website": "https://github.com/xatupal/KeeTheme",
+    "version": "1.0.4",
+    "sha256": "cd10b55724acf5984fe6aaa7e286e42cdfad5c761371c19d193aab901837ed04",
+    "pluginName": "KeeTheme"
+  },
+  {
+    "id": "keeuiext",
+    "title": "KeeUIExt",
+    "shortdesc": "Provides various user interface options.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides various user interface options:\nGeneral:\nWhen pressing Ctrl+Backspace, delete the word to the left of the cursor. Scroll menus with mouse wheel.\nMain Window:\nForget last used database if it does not exist anymore. Show confirmation dialog when closing a database.\nMain Group Tree:\nCollapse all groups when opening a database. Show 'Duplicate Group' command in the group context menu.\nMain Entry List:\nFocus entry list when opening a database. Draw grid lines. Show 'Duplicate Entry' command in the entry context menu. Show 'Print Entry' command in the entry context menu.\nAdvanced:\nCustom user interface font. Note: if you want to change the font size, see the FAQ item 'How to change the GUI font (size)?'. Changing the font size using the KeeUIExt plugin may result in layout issues.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": "https://keepass.info/extensions/v2/keeuiext/KeeUIExt-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/keeuiext/KeeUIExt-{major}.{minor}.zip",
+    "website": null,
+    "version": "1.6",
+    "sha256": "90859a995007ab193d5fc53da66a564a66fe5281c0b13ee522dbee06a29460b4",
+    "pluginName": "KeeUIExt"
+  },
+  {
+    "id": "keeunicodeurl",
+    "title": "KeeUnicodeURL",
+    "shortdesc": "Adds features related to IDN/Punycode domains.",
+    "authors": [
+      "Artyom Zhurkin"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds features related to IDN/Punycode domains: an editable Unicode URL field in the entry dialog and a Unicode URL column in the main entry list.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/ArtyoZ/KeeUnicodeURL/releases/latest/download/KeeUnicodeURL.plgx",
+    "website": "https://github.com/ArtyoZ/KeeUnicodeURL",
+    "updateUrl": "https://raw.githubusercontent.com/ArtyoZ/KeeUnicodeURL/main/KeeUnicodeURL-version.txt",
+    "version": "1.0.1",
+    "sha256": "c88698149971aa8fcfa118397c8f5e85a12dfeb16879753ffb45b08b969f746c",
+    "pluginName": "KeeUnicodeURL"
+  },
+  {
+    "id": "vault3importer",
+    "title": "Vault3Importer",
+    "shortdesc": "Imports Vault3 XML files.",
+    "authors": [
+      "Alex Vallat"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for importing Vault3 XML files.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/kpvault3importer/files/v{major}.{minor}/Vault3Importer-v{major}.{minor}.zip/download",
+    "website": "https://sourceforge.net/projects/kpvault3importer/",
+    "version": "0.1",
+    "sha256": "42a3c13b176a026e5fa55ecc97eded3e69cb82b50e7135fe2e609006bcfdc296",
+    "pluginName": "Vault3Importer Plugin"
+  },
+  {
+    "id": "vaultsync",
+    "title": "VaultSync",
+    "shortdesc": "Imports HashiCorp Vault data.",
+    "authors": [
+      "Orange Applications for Business"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for importing HashiCorp Vault data.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/Orange-OpenSource/keepass-vault-sync-plugin/releases/latest/download/VaultSyncPlugin.plgx",
+    "website": "https://github.com/Orange-OpenSource/keepass-vault-sync-plugin",
+    "updateUrl": "https://raw.githubusercontent.com/Orange-OpenSource/keepass-vault-sync-plugin/master/KeepassPluginVersion.txt",
+    "version": "1.1.1",
+    "sha256": "70ffaffd83e996f5909080e98ff7b64ec449bca44fc070866b0269fefeae7a0d",
+    "pluginName": "VaultSyncPlugin"
+  },
+  {
+    "id": "formfiller",
+    "title": "KeeForm - Form Filler Utilities",
+    "shortdesc": "Opens websites and fills in the login data automatically.",
+    "authors": [
+      "dave_keepass"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KeeForm is designed to open and scan a web site for input fields and fill them accordingly with a user name and password. Please note, this is done without any \"auto-typing\", therefore it is very safe to use: you don't need to be worried that your data could be accidentally typed into a different window. KeeForm comes with an easy-to-use installer.\nKeeForm works with Mozilla Firefox, Google Chrome and Microsoft Edge.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://keeform.org/"
+  },
+  {
+    "id": "kee",
+    "title": "Kee",
+    "shortdesc": "Bridge between KeePass and web browsers.",
+    "authors": [
+      "Chris Tomlinson"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Kee adds free, secure and easy to use password management features to your web browser which save you time and keep your private data more secure.\nKee connects your web browser to KeePass. It requires KeePassRPC.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://www.kee.pm/"
+  },
+  {
+    "id": "chromeipass",
+    "title": "ChromeIPass",
+    "shortdesc": "Integrates KeePass and the Google Chrome browser.",
+    "authors": [
+      "Alan Płócieniak",
+      "Perry Nguyen"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This extension connects your web browser (Google Chrome) to your KeePass database (via the KeePassHttp plugin), enabling seamless, secure autofill of user names and passwords on websites you visit.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://chromewebstore.google.com/detail/chromeipass/bocdfmfhfcobbagfcbimemeclglilcbk"
+  },
+  {
+    "id": "kpferry",
+    "title": "KeePassFerry",
+    "shortdesc": "Connects KeePass to Google Chrome and Microsoft Edge.",
+    "authors": [
+      "Michael Kaufmann"
+    ],
+    "language": [
+      "English",
+      "German"
+    ],
+    "description": "KeePassFerry connects KeePass to Google Chrome and Microsoft Edge on Windows. It fills and saves logins (including multi-step logins), fills time-based one-time passwords (TOTPs) and can set up 2FA from a QR code directly into the matching entry, and supports passkeys stored in KeePass entries. The browser talks to KeePass via native messaging and a named pipe that only the current Windows user can open (no WebSocket, no network port). The channel is end-to-end encrypted and paired once with a code confirmed in KeePass.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/KeePassFerry/KeePassFerry/releases/latest/download/KeePassFerry-Plugin-{major}.{minor}.{patch}.zip",
+    "website": "https://github.com/KeePassFerry/KeePassFerry",
+    "updateUrl": "https://raw.githubusercontent.com/KeePassFerry/KeePassFerry/main/version.txt",
+    "version": "1.0.51",
+    "sha256": "f4bc87b7fcf51e176b3ba207d93b075f57d53a583232d94bd5f1cc071843a3ed",
+    "pluginName": "KeePassFerry"
+  },
+  {
+    "id": "passafari",
+    "title": "Passafari",
+    "shortdesc": "Integrates KeePass and the Safari browser.",
+    "authors": [
+      "Michael Nowak"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Extension allowing Safari to form-fill passwords stored in KeePass.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "website": "https://github.com/mmichaa/passafari.safariextension"
+  },
+  {
+    "id": "keepasser",
+    "title": "KeePasser",
+    "shortdesc": "Allows auto-typing into webforms based on URLs\n(Internet Explorer and Maxthon).",
+    "authors": [
+      "Mr. Milk"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This extension allows to execute auto-type based on the current web browser URL instead of the window title.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://keepass.info/extensions/base/keepasser/KeePasserIE_070402.zip",
+    "website": null,
+    "sha256": "8c36c5ee63c0749247d629c8ba1a624f863473768cc33a018ca705a4076853eb"
+  },
+  {
+    "id": "kpuinput",
+    "title": "KPUInput",
+    "shortdesc": "Auto-Type on Wayland systems.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows auto-type on Linux systems with a Wayland compositor.\nSee 'Auto-Type on Wayland'.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://keepass.info/extensions/v2/kpuinput/KPUInput-{major}.{minor}.zip",
+    "website": "https://keepass.info/help/kb/autotype_wayland.html",
+    "version": "1.4",
+    "sha256": "95af4f9147d43276b5d67b3ccb141757ca95b715d2d52a093ede2e27b5d0c585",
+    "pluginName": "KPUInput"
+  },
+  {
+    "id": "webautotype",
+    "title": "WebAutoType",
+    "shortdesc": "Allows auto-typing into webforms based on URLs\n(multiple browsers).",
+    "authors": [
+      "Alex Vallat",
+      "CEPOCTb"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to execute auto-type based on the current web browser URL instead of the window title.\nVarious browsers are supported (Internet Explorer, Firefox, Opera, Chrome, ...).",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/webautotype/files/v{major}.{minor}.{patch}/WebAutoType-v{major}.{minor}.{patch}.zip/download",
+    "website": "https://sourceforge.net/projects/webautotype/",
+    "version": "6.9.4",
+    "sha256": "75ccdbbf4da5c21bb79f1e721d526a313bf0b65e42e8dda52ebd252c3bba8baa",
+    "pluginName": "WebAutoType"
+  },
+  {
+    "id": "kphelper",
+    "title": "KeePassHelper",
+    "shortdesc": "Browser extension that stores/retrieves credentials/passkeys in/from KeePass.",
+    "authors": [
+      "Unixeco"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This browser extension stores/retrieves credentials in/from KeePass, and it adds support for passkeys stored in KeePass. KeePassHttp is required.",
+    "similar": [
+      "kppasskey"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://webextension.org/listing/keepass-helper.html"
+  },
+  {
+    "id": "kppasskey",
+    "title": "KeePassPasskey",
+    "shortdesc": "Stores/retrieves passkeys in/from KeePass.",
+    "authors": [
+      "Uwe Kögel"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin turns KeePass into a native Windows 11 passkey provider. Websites and apps that support passkeys work automatically — no browser extension required.",
+    "similar": [
+      "kphelper"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": "https://github.com/yusei36/KeePassPasskey",
+    "download": "https://github.com/yusei36/KeePassPasskey/releases/latest/download/KeePassPasskey-{major}.{minor}.{patch}.zip",
+    "website": "https://keepasspasskey.github.io/",
+    "updateUrl": "https://raw.githubusercontent.com/yusei36/KeePassPasskey/master/version.txt",
+    "version": "2.0.0",
+    "sha256": "da12afbdcb68419966b6d965d0619e7438cd08a04b7a88356e07d3648dd28da9",
+    "pluginName": "KeePassPasskey"
+  },
+  {
+    "id": "kpfloatingpanel",
+    "title": "KPFloatingPanel",
+    "shortdesc": "Displays an always on top KeePass floating panel.",
+    "authors": [
+      "Alexander Alexeev",
+      "s2",
+      "Mitch Capper"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This KeePass plugin shows an always on top KeePass floating panel. It allows you to use your passwords (auto-type, copy to clipboard) without opening the KeePass window.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/mitchcapper/KPFloatingPanel/releases/latest/download/KPFloatingPanel.plgx",
+    "website": "https://github.com/mitchcapper/KPFloatingPanel",
+    "version": "7.5",
+    "sha256": "bdacbe5442cc9c592f3c88134e790cff2ba49641abbb023db40693f59e350620",
+    "pluginName": "Floating Panel"
+  },
+  {
+    "id": "ffimport",
+    "title": "KeePassFirefoxImporter",
+    "shortdesc": "Imports passwords from Firefox.",
+    "authors": [
+      "Tony McCreath"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Allows passwords from Firefox to be imported into KeePass.\nFor KeePass 1.x, a stand-alone converter is available. For KeePass 2.x, there is a plugin that integrates the import functionality directly into KeePass.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://websiteadvantage.com.au/Firefox-KeePass-Password-Import"
+  },
+  {
+    "id": "browserimporter",
+    "title": "KeePassBrowserImporter",
+    "shortdesc": "Imports credentials from various browsers.",
+    "authors": [
+      "Janis Estelmann"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin imports credentials from various browsers.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/JanisEst/KeePassBrowserImporter/releases/latest/download/KeePassBrowserImporter.plgx",
+    "website": "https://github.com/JanisEst/KeePassBrowserImporter",
+    "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassBrowserImporter/master/keepass.version",
+    "version": "1.0.9",
+    "sha256": "aeb53d17da60230be00b6b28d6ec10f42c925136c9aa8a60d082c88a5a6e2102",
+    "pluginName": "KeePassBrowserImporter"
+  },
+  {
+    "id": "pfpconv",
+    "title": "KeePassPfpConverter",
+    "shortdesc": "Imports/exports Pain-free Passwords JSON files.",
+    "authors": [
+      "Adrium"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Adds support for importing and exporting Pain-free Passwords JSON files.",
+    "similar": [],
+    "group": "Import & Export",
+    "sourceCode": null,
+    "download": "https://github.com/adrium/KeepassPfpConverter/releases/latest/download/PfpConverter.plgx",
+    "website": "https://github.com/adrium/KeepassPfpConverter",
+    "version": "2.0",
+    "sha256": "dceadcb92c0e4610d31c2ee993a7a183922e1f1ec78496a15822498875aa5eae",
+    "pluginName": "PfpConverter"
+  },
+  {
+    "id": "keetoready",
+    "title": "KeeToReady",
+    "shortdesc": "Imports/exports records from/to ReadySignOn.",
+    "authors": [
+      "ReadySignOn"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin imports and exports ReadySignOn records.",
+    "similar": [],
+    "group": "Import & Export",
+    "sourceCode": null,
+    "download": "https://github.com/mridentity/KeeToReady/releases/latest/download/KeeToReady.plgx",
+    "website": "https://github.com/mridentity/KeeToReady",
+    "updateUrl": "https://raw.githubusercontent.com/mridentity/KeeToReady/master/KeeToReady/plugin.version",
+    "version": "4.12.4",
+    "sha256": "18e5b1448c992b8fd4322ecacbb788465847e68ddcb98a8be9743a60a11fbe92",
+    "pluginName": "KeeToReady"
+  },
+  {
+    "id": "mskeysimport",
+    "title": "MSDN/TechNet Key Importer",
+    "shortdesc": "Imports MSDN/TechNet key files.",
+    "authors": [
+      "Stacy Vicknair"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Adds support for importing MSDN/TechNet key files.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "website": "https://github.com/svickn/microsoft-key-importer-plugin"
+  },
+  {
+    "id": "kp2keyringkeepass2keyring",
+    "title": "KeePass2KeyRing",
+    "authors": [
+      "David White"
+    ],
+    "language": [
+      "English"
+    ],
+    "website": "http://ww2.whidbey.net/whitedavidp/KeePass2KeyRing/KeePass2KeyRing.html",
+    "description": "Keyring is a password manager for Palm OS. For both KeePass 1.x and 2.x, there are applications/extensions to export KeePass data to Keyring files (which can then be used on Palm OS using Keyring). KeePassToKeyring",
+    "group": "Export"
+  },
+  {
+    "id": "kpnewkeyexp",
+    "title": "KeePassNewKeyExport",
+    "shortdesc": "Export data with a new master key.",
+    "authors": [
+      "Janis Estelmann"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Export data with a new master key.",
+    "note": "KeePass 2.47 and higher has a built-in option 'Use a different master key'\non the 'Options' tab page of the export dialog.",
+    "similar": [],
+    "group": "Export",
+    "sourceCode": null,
+    "download": "https://github.com/JanisEst/KeePassNewKeyExport/releases/latest/download/KeePassNewKeyExport.plgx",
+    "website": "https://github.com/JanisEst/KeePassNewKeyExport",
+    "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassNewKeyExport/master/keepass.version",
+    "version": "1.1",
+    "sha256": "50141de8469cab9314989931320e6767dc365504913888e5036f88417376f25a",
+    "pluginName": "KeePassNewKeyExport"
+  },
+  {
+    "id": "partexp",
+    "title": "PartialKeePassDatabaseExport",
+    "shortdesc": "Export tagged entries.",
+    "authors": [
+      "Heinrich Ulbricht"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Export tagged entries to a new database. The new database can use a different master password.",
+    "similar": [
+      "subsetexp"
+    ],
+    "group": "Export",
+    "sourceCode": null,
+    "download": "https://github.com/heinrich-ulbricht/partial-keepass-database-export/releases/latest/download/PartialKeePassDatabaseExport-v{major}.{minor}.{patch}_v2.39.1.zip",
+    "website": "https://github.com/heinrich-ulbricht/partial-keepass-database-export",
+    "version": "1.1.1",
+    "sha256": "361a73e43e937ec5e3b5bb78aeee52aa4a334b30dc62d9c346f6c08f43431b1a",
+    "pluginName": "Partial KeePass Database Export"
+  },
+  {
+    "id": "subsetexp",
+    "title": "KeePassSubsetExport",
+    "shortdesc": "Export tagged entries.",
+    "authors": [
+      "lukeIam"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Export tagged entries to a new database. The new database can use a different master password.\nThe group structure is copied to the new database, multiple export jobs are supported, and protection of the new database using a key file is supported.",
+    "similar": [
+      "partexp"
+    ],
+    "group": "Export",
+    "sourceCode": null,
+    "download": "https://github.com/lukeIam/KeePassSubsetExport/releases/latest/download/KeePassSubsetExport.plgx",
+    "website": "https://github.com/lukeIam/KeePassSubsetExport",
+    "updateUrl": "https://raw.githubusercontent.com/lukeIam/KeePassSubsetExport/master/keepass.version",
+    "version": "0.7.0",
+    "sha256": "797ccaa354439221f406678f0e0f9277d2a1e9abac52b877bb7c3ded97b40818",
+    "pluginName": "KeePassSubsetExport"
+  },
+  {
+    "id": "pwcounter",
+    "title": "Password Counter",
+    "shortdesc": "Counts and shows entries sharing a password.",
+    "authors": [
+      "Jareth Lomson"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides a button in the entry dialog with the number of entries that use the password of the open entry, too. It is possible to get the complete list of entries that use the reference password (by clicking the button and choosing the menu item for this).",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/keepasspasswordcounter/files/v{major}.{minor}/KPPasswordCounter.plgx/download",
+    "website": "https://sourceforge.net/projects/keepasspasswordcounter/",
+    "version": "0.1",
+    "sha256": "2974a8605a74f0c4904625ead21f86096ccf532c042cb308a7241c0f918103fc",
+    "pluginName": "Password Counter"
+  },
+  {
+    "id": "ppgenreadablepassphrasegenerator",
+    "title": "Readable Passphrase Generator",
+    "authors": [
+      "Murray Grant"
+    ],
+    "language": [
+      "English"
+    ],
+    "website": "https://github.com/ligos/readablepassphrasegenerator",
+    "description": "The Readable Passphrase Generator plugin generates passphrases, which are (mostly) grammatically correct, but nonsensical. These are easy to remember (for humans), but difficult to guess (for humans and computers).",
+    "group": "Utilities",
+    "updateUrl": "https://raw.githubusercontent.com/ligos/readablepassphrasegenerator/master/trunk/readable_passphrase.version",
+    "download": "https://github.com/ligos/readablepassphrasegenerator/releases/latest/download/ReadablePassphrase.{major}.{minor}.{patch}.plgx",
+    "version": "1.5.1",
+    "sha256": "97ef3af8c6da04ae285bc5133bc423496d9764aeb4b1cc3b2554c0808ef5d230",
+    "pluginName": "Readable Passphrase Plugin"
+  },
+  {
+    "id": "ppgenwrfelware",
+    "title": "Würfelware",
+    "authors": [
+      "Heinrich Ulbricht"
+    ],
+    "language": [
+      "English"
+    ],
+    "website": "https://github.com/heinrich-ulbricht/wuerfelware-passphrases-for-keepass",
+    "description": "Generates passphrases within KeePass.",
+    "group": "Utilities",
+    "download": "https://github.com/heinrich-ulbricht/wuerfelware-passphrases-for-keepass/releases/latest/download/wuerfelware-v{major}.{minor}.{patch}_v2.39.1.zip",
+    "version": "1.0.1",
+    "sha256": "7ca4c8d00ba9fb7365ab295ed65e11f10d5e5f85b3c7eaee97881dc29d428886",
+    "pluginName": "Würfelware"
+  },
+  {
+    "id": "ppgenkeepassdiceware",
+    "title": "KeePassDiceware",
+    "authors": [
+      "Chris Marc Dailey"
+    ],
+    "language": [
+      "English"
+    ],
+    "website": "https://github.com/cmdwtf/KeePassDiceware",
+    "description": "A plugin that provides a custom, configurable password generator implementation that generates diceware-style passwords.",
+    "group": "Utilities",
+    "updateUrl": "https://raw.githubusercontent.com/cmdwtf/KeePassDiceware/main/.meta/version.info",
+    "download": "https://github.com/cmdwtf/KeePassDiceware/releases/latest/download/KeePassDiceware.dll",
+    "version": "2.1.0",
+    "sha256": "279e37243a03320b6dc653d32b8d8a9fe51968b19d2969b626f2241b2139e7f8",
+    "pluginName": "KeePassDiceware"
+  },
+  {
+    "id": "ppgenkeepassdpg",
+    "title": "KeePassDPG",
+    "authors": [
+      "Jose Quintero"
+    ],
+    "language": [
+      "English"
+    ],
+    "website": "https://github.com/quinterojose/KeePassDPG",
+    "description": "A plugin that allows creating easy to remember passwords based on a word dictionary (with support for custom character substitutions, specific letter capitalization, ...).",
+    "group": "Utilities",
+    "updateUrl": "https://raw.githubusercontent.com/quinterojose/KeePassDPG/main/plugin-version.txt",
+    "download": "https://github.com/quinterojose/KeePassDPG/releases/latest/download/KeePassDPG.plgx",
+    "version": "1.3.0",
+    "sha256": "41024f23902c76d1ae97ff636202861432d0fd6d7730025a338e7c211203cbef",
+    "pluginName": "KeePassDPG"
+  },
+  {
+    "id": "ppgenmarktwain",
+    "title": "MarkTwain",
+    "authors": [
+      "Ted Driver"
+    ],
+    "language": [
+      "English"
+    ],
+    "website": "https://github.com/tdriver/MarkTwain",
+    "description": "Generates passwords as described by XKCD (consisting of words, digits and symbols).",
+    "group": "Utilities",
+    "download": "https://raw.githubusercontent.com/tdriver/MarkTwain/main/output/MarkTwain.dll",
+    "sha256": "95b04062ab4c2d57468ce50a04dcb2dbf516c489fdd4fae7704c72e15fc9fec5",
+    "version": "2.60.1",
+    "pluginName": "MarkTwain"
+  },
+  {
+    "id": "pwchrem",
+    "title": "PasswordChangeReminder",
+    "shortdesc": "Reminds you to change entry passwords.",
+    "authors": [
+      "tiuub"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin periodically reminds you to change the password of certain entries after specific time spans.",
+    "similar": [
+      "pedcalc"
+    ],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/tiuub/PasswordChangeReminder/releases/latest/download/PasswordChangeReminder.plgx",
+    "website": "https://github.com/tiuub/PasswordChangeReminder",
+    "updateUrl": "https://raw.githubusercontent.com/tiuub/PasswordChangeReminder/master/VERSION",
+    "version": "1.2.0",
+    "sha256": "ce38479712510243b052aecfdf3f387dde0670bc9b5c862d953fe3d7d25f9cbe",
+    "pluginName": "PasswordChangeReminder"
+  },
+  {
+    "id": "patpass",
+    "title": "PatternPass",
+    "shortdesc": "Allows to store and view pattern-based passwords.",
+    "authors": [
+      "Zacchary Dempsey-Plante"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to store and view pattern-based passwords (like the Android lock-screen).",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/zedseven/PatternPass/releases/latest/download/PatternPass.plgx",
+    "website": "https://github.com/zedseven/PatternPass",
+    "version": "1.0",
+    "sha256": "3c605d569493b1277ef2caf70a9181a5fc574c12ef2ef62936a0d61ad5b7649d",
+    "pluginName": "PatternPass"
+  },
+  {
+    "id": "pedcalc",
+    "title": "PEDCalc",
+    "shortdesc": "Allows to define a default lifetime for passwords.",
+    "authors": [
+      "Rookiestyle"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to define a default lifetime for passwords, which will be used to calculate the next expiry date of an entry everytime you change its password. The default lifetime can be defined on both group level and entry level.",
+    "similar": [
+      "pwchrem"
+    ],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/Rookiestyle/PEDCalc/releases/latest/download/PEDCalc.plgx",
+    "website": "https://github.com/Rookiestyle/PEDCalc",
+    "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/PEDCalc/master/version.info",
+    "version": "1.14.2",
+    "sha256": "f96cae661055cda64dee91e45006e1d25258425b93b5fcd72e85ce43b0218ce0",
+    "pluginName": "PEDCalc - Password Expiry Calculator"
+  },
+  {
+    "id": "pickcharsdef",
+    "title": "PickCharsDeferred",
+    "shortdesc": "Changes the behavior of {PICKCHARS}.",
+    "authors": [
+      "Krzysztof Łaputa"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin changes the behavior of the {PICKCHARS} placeholder. Instead of asking for characters at the very beginning of auto-type, it will postpone it to the place where it occurs in the auto-type sequence. This is useful when a login screen consists of two parts and it is not known in advance what characters will be needed.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://github.com/xatupal/PickCharsDeferred/releases/latest/download/PickCharsDeferred.plgx",
+    "website": "https://github.com/xatupal/PickCharsDeferred",
+    "version": "1.2",
+    "sha256": "944c4d7919988ea45f20952853f24068e0deea0de5df1988f56cdd6e73fe8183",
+    "pluginName": "PickCharsDeferred"
+  },
+  {
+    "id": "propwgen",
+    "title": "Pronounceable Password Generator",
+    "shortdesc": "Generates pronounceable passwords.",
+    "authors": [
+      "Jan Benjamin Engracia"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds a custom password generation algorithm, which generates pronounceable passwords.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/pronouncepwgen/files/pronouncepwgen/{major}.{minor}.{patch}b/PronouncePwGen-{major}.{minor}.{patch}b.zip/download",
+    "website": "https://sourceforge.net/projects/pronouncepwgen/",
+    "version": "1.0.4",
+    "sha256": "0eb5bf12b65cc60610cb72b391d14ddb6b4c9bd1931441a921e245efebe69aa1",
+    "pluginName": "KeePass Pronounceable Password Generator"
+  },
+  {
+    "id": "advconn",
+    "title": "AdvancedConnect",
+    "shortdesc": "Allows to specify applications for direct connections.",
+    "authors": [
+      "Andreas Albang"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "AdvancedConnect allows to specify different applications for direct connections.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/aalbng/AdvancedConnectPlugin/releases/latest/download/AdvancedConnectPlugin.plgx",
+    "website": "https://github.com/aalbng/AdvancedConnectPlugin",
+    "updateUrl": "https://raw.githubusercontent.com/aalbng/AdvancedConnectPlugin/master/version.txt",
+    "version": "1.0.11",
+    "sha256": "a73713b0951abbfb0a434b0733a37cb48828be36bae23793dcca4239cb537234",
+    "pluginName": "Advanced Connect Plugin"
+  },
+  {
+    "id": "quickconnect",
+    "title": "QuickConnectPlugin",
+    "shortdesc": "Connects to Windows/Linux/ESXi hosts.",
+    "authors": [
+      "Cristian Stoica"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "QuickConnectPlugin allows you to connect to Windows/Linux/ESXi hosts (via Remote Desktop, vSphere Client, PuTTY, ...).",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/cristianst85/QuickConnectPlugin/releases/latest/download/QuickConnectPlugin-{major}.{minor}.{patch}.zip",
+    "website": "https://github.com/cristianst85/QuickConnectPlugin",
+    "updateUrl": "https://raw.githubusercontent.com/cristianst85/QuickConnectPlugin/master/VERSION",
+    "version": "0.6.1",
+    "sha256": "647d3accf303a794be077d0710775e60c2dfc164a1a193b00ac1d79bd6f5e645",
+    "pluginName": "QuickConnectPlugin"
+  },
+  {
+    "id": "quicksearch",
+    "title": "QuickSearch",
+    "shortdesc": "Provides enhanced search capabilities.",
+    "authors": [
+      "CennoxX",
+      "Georgy Grigoryev",
+      "Alex Vallat",
+      "Gordon Venem"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "QuickSearch is a plugin providing enhanced search capabilities. It can be used as a replacement for the built-in QuickFind toolbar control. Features include:\nSearch as you type aka instant search or incremental search. Match anywhere. Quick access to search settings.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/CennoxX/KeePass-QuickSearch/releases/latest/download/QuickSearch.plgx",
+    "website": "https://github.com/CennoxX/KeePass-QuickSearch/",
+    "updateUrl": "https://raw.githubusercontent.com/CennoxX/KeePass-QuickSearch/master/QuickSearchVersion.txt",
+    "version": "2.45",
+    "sha256": "cc4dc9cb161f6d8de61aac3c7f63f82c74330c5ed35f0047b74cd5974d41835c",
+    "pluginName": "QuickSearch"
+  },
+  {
+    "id": "qcol",
+    "title": "QualityColumn",
+    "shortdesc": "Provides a 'Password Quality' column.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Adds support for a 'Password Quality' column in the main entry list.",
+    "note": "KeePass 2.x has a built-in command 'Password Quality' (in the main menu 'Find')\nfor showing a password quality report.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": "https://keepass.info/extensions/v2/qualitycolumn/QualityColumn-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/qualitycolumn/QualityColumn-{major}.{minor}.zip",
+    "website": null,
+    "version": "1.3",
+    "sha256": "02c5ae800575c6b71648ca1037b608154d681489574a360587f9a7f48aca0df1",
+    "pluginName": "QualityColumn"
+  },
+  {
+    "id": "qhl",
+    "title": "QualityHighlighter",
+    "shortdesc": "Highlights entries based on the password quality.",
+    "authors": [
+      "Scott Richter"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin highlights entries based on the password quality. Highlighting can be turned on/off using a toolbar button.",
+    "note": "KeePass 2.x has a built-in command 'Password Quality' (in the main menu 'Find')\nfor showing a password quality report.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/sdrichter/QualityHighlighter/releases/latest/download/QualityHighlighter.plgx",
+    "website": "https://github.com/sdrichter/QualityHighlighter",
+    "updateUrl": "https://raw.githubusercontent.com/sdrichter/QualityHighlighter/master/VERSION",
+    "version": "1.3.0.1",
+    "sha256": "ba35239c6674a3aa27c0b7a0873176625320485bf63dd8434eb28bec206edd9a",
+    "pluginName": "QualityHighlighter"
+  },
+  {
+    "id": "rulebuilder",
+    "title": "RuleBuilder",
+    "shortdesc": "Simplifies password changes with entry-specific generator rules.",
+    "authors": [
+      "Ira Hanson"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin makes it easy to tell KeePass how to generate a password for each entry and streamlines the process of changing passwords.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/ihanson/KeePass-Rule-Builder/releases/latest/download/RuleBuilder.dll",
+    "website": "https://github.com/ihanson/KeePass-Rule-Builder",
+    "updateUrl": "https://raw.githubusercontent.com/ihanson/KeePass-Rule-Builder/main/RuleBuilder/version.txt",
+    "version": "3.5",
+    "sha256": "9703ccbe25adfaa2e59a85f7a2555d5b21d6fc75c24c83ba912111c287c64a0c",
+    "pluginName": "Rule Builder"
+  },
+  {
+    "id": "snttopw",
+    "title": "SentenceToPassword",
+    "shortdesc": "Turns a memorable sentence into a password.",
+    "authors": [
+      "Topaz Bar"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows you to enter a memorable sentence and transforms it into a password.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/topaz1008/SentenceToPassword/releases/latest/download/SentenceToPassword.plgx",
+    "website": "https://github.com/topaz1008/SentenceToPassword",
+    "updateUrl": "https://raw.githubusercontent.com/topaz1008/SentenceToPassword/master/plugin.version",
+    "version": "1.0.0",
+    "sha256": "219b5c2153c8ea3a6f123d246e48535f1fe31756c678120ad35fb6f79734ad27",
+    "pluginName": "SentenceToPassword"
+  },
+  {
+    "id": "strrep",
+    "title": "StrengthReport",
+    "shortdesc": "Creates password strength reports.",
+    "authors": [
+      "Peter Torok",
+      "Adam Erdelyi"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Create detailed password strength reports (multiple formats like PDF, CSV, ...) for all entries in a KeePass database. Various strength measuring methods are supported (including dictionary-based tests). Reports can be customized (layout, font, size, colors, etc.).",
+    "note": "KeePass 2.x has a built-in command 'Password Quality' (in the main menu 'Find')\nfor showing a password quality report.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": null,
+    "website": "http://dev.progterv.info/strengthreport"
+  },
+  {
+    "id": "tanplh",
+    "title": "TAN Placeholder",
+    "shortdesc": "Adds support for a placeholder that retrieves a TAN.",
+    "authors": [
+      "Niki Hammler"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for a placeholder that retrieves a TAN.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "http://niki.hammler.net/wiki/Special:FilePath/TAN_Placeholder-v{major}.{minor}.zip",
+    "website": "http://niki.hammler.net/wiki/KeePass#TAN_Placeholder",
+    "version": "1.1",
+    "sha256": "056b18d609c0c49f74df47e5fc28323795d5ef2e267ae84ec74982cb12a4024c",
+    "pluginName": "TAN Placeholder"
+  },
+  {
+    "id": "teamvwammyy",
+    "title": "TeamViewerAndAmmyy",
+    "shortdesc": "Conveniently run TeamViewer or Ammyy Admin.",
+    "authors": [
+      "Emil Kmetski"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows you to directly run TeamViewer or Ammyy Admin with credentials stored in the KeePass database.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/EmilKmetski/KeePassTeamViewerAndAmmy/releases/latest/download/TeamViewerAndAmmyy{major}.{minor}.zip",
+    "website": "https://github.com/EmilKmetski/KeePassTeamViewerAndAmmy",
+    "version": "1.0",
+    "sha256": "8c7c3f93191ac261c276198a338ba0828a3a74e50054bb35e9e9c0d4cb01a2c6",
+    "pluginName": "TeamViewerAndAmmyy"
+  },
+  {
+    "id": "titledisplay",
+    "title": "Title Display",
+    "shortdesc": "Customize main window title display.",
+    "authors": [
+      "GoGoGadgetScott"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This is a plugin for KeePass that allows the management of the main window title display.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "http://gogogadgetscott.info/keepass/titledisplay/TitleDisplay-{major}.{minor}.zip",
+    "website": "http://gogogadgetscott.info/keepass/titledisplay/",
+    "version": "1.4",
+    "sha256": "61cdcebe0992b8d7426880ddb8ad96a5b22f19d9ed5c8a99f13d89c1db918b06",
+    "pluginName": "Title Display"
+  },
+  {
+    "id": "trayrecent",
+    "title": "TrayRecentFiles",
+    "shortdesc": "Lists recent files in the system tray icon menu.",
+    "authors": [
+      "Fábio Beirão"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin lists your recent files directly in the system tray icon menu.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/fdbeirao/KeePassTrayRecentFiles/releases/latest/download/TrayRecentFiles.plgx",
+    "website": "https://github.com/fdbeirao/KeePassTrayRecentFiles",
+    "updateUrl": "https://raw.githubusercontent.com/fdbeirao/KeePassTrayRecentFiles/master/pluginVersion",
+    "version": "0.0.2",
+    "sha256": "f4de7389aadcd2322dbf137887dd3753d80c530071197d5707c851bdb29542bb",
+    "pluginName": "TrayRecentFiles"
+  },
+  {
+    "id": "tcmount",
+    "title": "TrueCrypt Mount",
+    "shortdesc": "Mounts TrueCrypt volumes.",
+    "authors": [
+      "Patrick Schaller"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Plugins to mount TrueCrypt volumes conveniently.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://bitbucket.org/schalpat/keepasstruecryptmount"
+  },
+  {
+    "id": "tcmount_veracrypt",
+    "title": "VeraCrypt Mount",
+    "shortdesc": "Mounts VeraCrypt volumes.",
+    "authors": [
+      "Frédéric Bourqui"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Plugins to mount VeraCrypt volumes conveniently.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://bitbucket.org/fbourqui/keepassveracryptmount"
+  },
+  {
+    "id": "tcmount_veracrypt_fork_nicholasbissell",
+    "title": "VeraCrypt Mount (fork by Nicholas Bissell)",
+    "authors": [
+      "Nicholas Bissell"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Plugins to mount VeraCrypt volumes conveniently.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/TheFreeman193/KeePassVeraCryptMount/releases/latest/download/KeePassVeraCryptMount.plgx",
+    "website": "https://github.com/TheFreeman193/KeePassVeraCryptMount",
+    "updateUrl": "https://raw.githubusercontent.com/TheFreeman193/KeePassVeraCryptMount/main/version_manifest.txt",
+    "version": "1.1.0",
+    "sha256": "6beff0fea245dd913b66a748b6ffe5a00319b70d04eadf961a6cb5a507bef2b8",
+    "pluginName": "KeePassVeraCryptMount"
+  },
+  {
+    "id": "tcmount_veracrypt_fork_f2na50oc1",
+    "title": "VeraCrypt Mount (fork by F2NA50OC1)",
+    "authors": [
+      "F2NA50OC1"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Plugins to mount VeraCrypt volumes conveniently.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/F2NA50OC1/KeePassVeraCryptMount/releases/latest/download/KeePassVeraCryptMount.plgx",
+    "website": "https://github.com/F2NA50OC1/KeePassVeraCryptMount",
+    "updateUrl": "https://raw.githubusercontent.com/F2NA50OC1/KeePassVeraCryptMount/main/version-info.txt",
+    "version": "2.0.1",
+    "sha256": "58fc2c64b70af9c03a882bbb917a1833456e33965d495a7ea319db45033e0543",
+    "pluginName": "KeePassVeraCryptMount"
+  },
+  {
+    "id": "tcauto",
+    "title": "TrueCrypt AutoDismount",
+    "shortdesc": "Automatically dismounts TrueCrypt volumes.",
+    "authors": [
+      "Alexandre Gravel"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Plugins to automatically dismount selected or all TrueCrypt mounted volumes when all KeePass databases are locked/closed or when KeePass is exited. The plugins dismount TrueCrypt volumes after a file is locked/closed but make sure it's the last file that was unlocked/opened.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/tcad-kp2/files/TrueCrypt%20AutoDismount%20v.%20{major}.{minor}.{patch}.{revision}/TrueCryptAutoDismount.plgx/download",
+    "website": "https://sourceforge.net/projects/tcad-kp2/",
+    "version": "1.0.0.1"
+  },
+  {
+    "id": "tcauto_veracrypt",
+    "title": "VeraCrypt AutoDismount",
+    "shortdesc": "Automatically dismounts VeraCrypt volumes.",
+    "authors": [
+      "Frédéric Bourqui"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Plugins to automatically dismount selected or all VeraCrypt mounted volumes when all KeePass databases are locked/closed or when KeePass is exited. The plugins dismount VeraCrypt volumes after a file is locked/closed but make sure it's the last file that was unlocked/opened.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://bitbucket.org/fbourqui/veracryptautodismount"
+  },
+  {
+    "id": "certkeyprov",
+    "title": "CertKeyProvider",
+    "shortdesc": "Advanced certificate-based key provider.",
+    "authors": [
+      "Mark Buchler"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Allows KeePass to use certificates from the Windows certificate store as master key source.\nThis advanced plugin creates a random key, which is used to encrypt the KeePass database. This random key is encrypted using one or more certificates and stored in a key file.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/markbott/CertKeyProvider/releases/latest/download/CertKeyProviderPlugin.plgx",
+    "website": "https://github.com/markbott/CertKeyProvider",
+    "version": "1.0.0",
+    "sha256": "241d2642f29774b582afded020ba02cc63adc14dec277040412acd93992b6d7b",
+    "pluginName": "CertKeyProviderPlugin"
+  },
+  {
+    "id": "multicertkeyprov",
+    "title": "Multi Cert Key Provider",
+    "shortdesc": "RSA certificate-based key provider.",
+    "authors": [
+      "Dirk Heitzmann"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows KeePass to use a random key, which is encrypted with the RSA certificate of one or more users and is stored in a *.kmx file, as a master key source.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://creativeit.eu/download/keepass-plugins/MultiCertKeyProvider/MultiCertKeyProvider-3-20-25-11.plgx",
+    "website": "https://creativeit.eu/en/our-software/keepass-plugins/multi-cert-keyprovider-plugin/",
+    "sha256": "9eac506caa0b2796e3e9b29a62379201d66130cc65d3f1eeeba16cf11d1df88d",
+    "version": "3.20.25.11",
+    "pluginName": "MultiCertKeyProvider"
+  },
+  {
+    "id": "rsacertkeyprov",
+    "title": "RSA Cert Key Provider",
+    "shortdesc": "Simple RSA certificate-based key provider.",
+    "authors": [
+      "Dirk Heitzmann"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Allows KeePass to use RSA certificates from the Windows certificate store as master key source.\nFrom a selected RSA certificate, this simple plugin passes a part from the private key (for cryptographers: the d value) to KeePass as key. The private key must have been marked as 'Exportable' during the import into the certificate store.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://creativeit.eu/download/keepass-plugins/RSACertKeyProvider/RSACertKeyProvider-3-20-25-11.plgx",
+    "website": "https://creativeit.eu/en/our-software/keepass-plugins/rsa-cert-keyprovider-plugin/",
+    "sha256": "e186e69f99404b221c5de7bbfe297fc31cc90349d5f75423928ce8055c12a4e2",
+    "version": "3.20.25.11",
+    "pluginName": "RSACertKeyProvider"
+  },
+  {
+    "id": "keymgr",
+    "title": "KeyManager",
+    "shortdesc": "Certificate-based key provider with GUI.",
+    "authors": [
+      "Stephan Traub"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Based on X.509 certificates, this key provider plugin allows a database to be encrypted for multiple users. It has a graphical user interface for managing certificates and keys.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/sbidy/KeePass-KeyManager/releases/latest/download/KeyManagerUI.plgx",
+    "website": "https://github.com/sbidy/KeePass-KeyManager",
+    "version": "1.3",
+    "sha256": "b1dd9e61153288c683499e6898e74cd610aaf247b7222a9fe14377a4335d9113",
+    "pluginName": "KeyManagerUI"
+  },
+  {
+    "id": "smartcert",
+    "title": "Smart Certificate Key Provider",
+    "shortdesc": "Certificate-based key provider with smart card support.",
+    "authors": [
+      "BodnarSoft"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Encrypt and decrypt your database using an X.509 certificate stored on a smart card or in the Windows Certificate Store.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/BodnarSoft/KeePass-Smart-Certificate-Key-Provider/releases/latest/download/SmartCertificateKeyProviderPlugin.dll",
+    "website": "https://github.com/BodnarSoft/KeePass-Smart-Certificate-Key-Provider",
+    "updateUrl": "https://raw.githubusercontent.com/BodnarSoft/KeePass-Smart-Certificate-Key-Provider/master/PluginVersion.txt",
+    "version": "2.0.1",
+    "sha256": "8523b19f3e0940b3180fb70b873f98db324483321aed1eb6338e8912ae3401c9",
+    "pluginName": "SmartCertificateKeyProviderPlugin"
+  },
+  {
+    "id": "otpkeyprov",
+    "title": "OtpKeyProv",
+    "shortdesc": "Key provider based on one-time passwords.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "OtpKeyProv is a key provider based on one-time passwords. After protecting your database using this plugin, you need to generate and enter one-time passwords in order to open your database.\nAll generator tokens that follow the OATH HOTP standard (RFC 4226) are supported.",
+    "note": "If you instead want KeePass to generate one-time passwords, see the built-in\none-time password placeholders\nand the KeePassOTP, KeeOtp2,\nKeeTrayTOTP\nand TwoFactorQRCodeReader plugins.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": "https://keepass.info/extensions/v2/otpkeyprov/OtpKeyProv-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/otpkeyprov/OtpKeyProv-{major}.{minor}.zip",
+    "website": null,
+    "version": "2.7",
+    "sha256": "a3e36538b2ee7eb521c903270f436921f177a5f11c5dbe22d185bcecce761481",
+    "pluginName": "OtpKeyProv"
+  },
+  {
+    "id": "keechl",
+    "title": "KeeChallenge",
+    "shortdesc": "Key provider based on challenge-response.",
+    "authors": [
+      "Ben Rush",
+      "Troy Dhayer"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Allows to protect KeePass databases using YubiKey challenge-response authentication.",
+    "similar": [
+      "multicipher"
+    ],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/tdhayer/KeeChallenge-Modern/releases/latest/download/KeeChallenge-Modern-v{major}.{minor}.{patch}.zip",
+    "website": "https://github.com/tdhayer/KeeChallenge-Modern",
+    "updateUrl": "https://raw.githubusercontent.com/tdhayer/KeeChallenge-Modern/master/VERSION",
+    "version": "2.0.9",
+    "sha256": "1ed9f7ddca41fcf7346594932d90d9e232407194308ba8eb47c69566d6c34e17",
+    "pluginName": "KeeChallenge"
+  },
+  {
+    "id": "kpotp",
+    "title": "KeePassOTP",
+    "shortdesc": "Generates TOTP/HOTP authentication codes.",
+    "authors": [
+      "Rookiestyle"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds advanced support for generating one-time passwords (TOTP and HOTP).\nFeatures: auto-type placeholder {KPOTP}, column in the main entry list for displaying and using OTPs, multiple storage approaches for OTP secrets/states (as part of an entry or in a separate database), and more. It is compatible with various apps (Google Authenticator, Microsoft Authenticator, andOTP, etc.).",
+    "note": "KeePass has built-in menu commands and placeholders for generating HOTPs and TOTPs:\n{HMACOTP} and\n{TIMEOTP}. The plugin adds advanced functionality.\n\nIf you instead want to protect your KeePass database using one-time passwords\n(i.e. one-time passwords need to be generated and entered in order to open\nyour database), see the OtpKeyProv plugin.",
+    "similar": [
+      "keeotp",
+      "keetraytotp",
+      "tfqrcr"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/Rookiestyle/KeePassOTP/releases/latest/download/KeePassOTP.plgx",
+    "website": "https://github.com/Rookiestyle/KeePassOTP",
+    "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/KeePassOTP/master/version.info",
+    "version": "1.13",
+    "sha256": "4118760f3807e834c0816257810d021f15fc43145aeb8b98af1e188dc0e44198",
+    "pluginName": "KeePassOTP"
+  },
+  {
+    "id": "keeotp",
+    "title": "KeeOtp2",
+    "shortdesc": "Generates TOTP authentication codes.",
+    "authors": [
+      "tiuub"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KeeOtp2 provides a form to display one-time passwords. The TOTP secret keys are stored in a normalized format, so this plugin is fully compatible with the built-in OTP function (see the note below). It also can be used as a GUI for the built-in OTP function.",
+    "note": "KeePass has built-in menu commands and placeholders for generating HOTPs and TOTPs:\n{HMACOTP} and\n{TIMEOTP}. The plugin adds advanced functionality.\n\nIf you instead want to protect your KeePass database using one-time passwords\n(i.e. one-time passwords need to be generated and entered in order to open\nyour database), see the OtpKeyProv plugin.",
+    "similar": [
+      "kpotp",
+      "keetraytotp",
+      "tfqrcr"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/tiuub/KeeOtp2/releases/latest/download/KeeOtp2.plgx",
+    "website": "https://github.com/tiuub/KeeOtp2",
+    "updateUrl": "https://raw.githubusercontent.com/tiuub/KeeOtp2/master/VERSION",
+    "version": "1.6.0",
+    "sha256": "4dd190334bfab1b6c0baed898e3f500479768820082a4559151c9a8143cc6b7e",
+    "pluginName": "KeeOtp2"
+  },
+  {
+    "id": "keetraytotp",
+    "title": "KeeTrayTOTP",
+    "shortdesc": "Generates TOTP authentication codes.",
+    "authors": [
+      "Time Crash",
+      "Victor Rezende"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds advanced support for generating Time-based One-Time Passwords (TOTPs) from the KeePass tray icon. It also provides a column in the main entry list to display and/or use TOTPs. TOTPs can also be sent by auto-type. The plugin is compatible with Google, Dropbox, Steam, and many more services.",
+    "note": "KeePass has built-in menu commands and placeholders for generating HOTPs and TOTPs:\n{HMACOTP} and\n{TIMEOTP}. The plugin adds advanced functionality.\n\nIf you instead want to protect your KeePass database using one-time passwords\n(i.e. one-time passwords need to be generated and entered in order to open\nyour database), see the OtpKeyProv plugin.",
+    "similar": [
+      "kpotp",
+      "keeotp",
+      "tfqrcr"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/KeeTrayTOTP/KeeTrayTOTP/releases/latest/download/KeeTrayTOTP.plgx",
+    "website": "https://github.com/KeeTrayTOTP/KeeTrayTOTP",
+    "updateUrl": "https://raw.githubusercontent.com/KeeTrayTOTP/KeeTrayTOTP/master/version_manifest.txt",
+    "version": "0.108.0",
+    "sha256": "4f7251a9bbb79cad04aee96d1809c6b36d43285a9f3834fef5330fc97ae8bc09",
+    "pluginName": "KeeTrayTOTP"
+  },
+  {
+    "id": "tfqrcr",
+    "title": "TwoFactorQRCodeReader",
+    "shortdesc": "Creates 2FA placeholder parameters from QR codes or OTP URLs.",
+    "authors": [
+      "Alex Vallat"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin creates two-factor authentication parameters used by the placeholders {HMACOTP} and {TIMEOTP} from a QR code (displayed on the screen or in the clipboard) or from an OTP URL.",
+    "similar": [
+      "kpotp",
+      "keeotp",
+      "keetraytotp"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/twofactorqrcodereader/files/v{major}.{minor}/TwoFactorQRCodeReader-v{major}.{minor}.zip/download",
+    "website": "https://sourceforge.net/projects/twofactorqrcodereader/",
+    "version": "0.3",
+    "sha256": "c1c4cc0ba98f794259601af48f78f5702b90d53ced636a7b6ba5b944036a6b7a",
+    "pluginName": "TwoFactorQRCodeReader"
+  },
+  {
+    "id": "keyxchanger",
+    "title": "Key Xchanger",
+    "shortdesc": "A bluetooth key provider plugin.",
+    "authors": [
+      "Siddharth Hegde"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "A bluetooth key provider plugin that allows you to save keys on your phone and then send them via bluetooth to unlock your KeePass database.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/kxch/files/v{major}.{minor}.{patch}b/kxch%20v{major}.{minor}.{patch}b%20portable%20KeePass.zip/download",
+    "website": "https://sourceforge.net/projects/kxch/",
+    "version": "0.3.3",
+    "sha256": "589070764f3d5b05d257e1b89f9194500756c5b16913f366c53cc3ceb2f3a3f2",
+    "pluginName": "Key Xchanger plugin"
+  },
+  {
+    "id": "kprfid",
+    "title": "KeePassRFID",
+    "shortdesc": "Key provider using RFID/NFC smart cards.",
+    "authors": [
+      "Leosac"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Encrypt and decrypt your database using an RFID/NFC smart card.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/leosac/keepassrfid/releases/latest/download/keepassrfid.plgx",
+    "website": "https://github.com/leosac/keepassrfid",
+    "updateUrl": "https://raw.githubusercontent.com/leosac/keepassrfid/master/latest-version.txt",
+    "version": "2.2.0",
+    "sha256": "5e4b83608ee148940fbc5d4b8ee8368efb489f5a1855b706a70bfc4daf514d35",
+    "pluginName": "KeePassRFID"
+  },
+  {
+    "id": "keeperso",
+    "title": "KeePerso",
+    "shortdesc": "Key provider using Personalausweis eID.",
+    "authors": [
+      "buergerservice.org"
+    ],
+    "language": [
+      "German"
+    ],
+    "description": "Encrypt and decrypt your database using Personalausweis eID (via AusweisApp2).",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://www.buergerservice.org/aktuell/20210222keeperso/"
+  },
+  {
+    "id": "kptrezor",
+    "title": "KeePass2Trezor",
+    "shortdesc": "Key provider using Trezor.",
+    "authors": [
+      "elebree"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Encrypt and decrypt your database using a Trezor device.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/elebree/KeePass2Trezor/releases/latest/download/KeePass2Trezor.zip",
+    "website": "https://github.com/elebree/KeePass2Trezor",
+    "updateUrl": "https://raw.githubusercontent.com/elebree/KeePass2Trezor/master/keepass.version",
+    "version": "1.1.1",
+    "sha256": "e4e761854b8e5851b9581c4bd6ef052e6233d1c6e1c176ee0883ca8823dbff45",
+    "pluginName": "Trezor Key Provider Plugin"
+  },
+  {
+    "id": "logincard",
+    "title": "LoginCard Key Provider",
+    "shortdesc": "Key provider using RFID LoginCard (OWOK light).",
+    "authors": [
+      "Daniel Kuczewski"
+    ],
+    "language": [
+      "German"
+    ],
+    "description": "Encrypt and decrypt your database using an RFID LoginCard (OWOK light).",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://web.archive.org/web/20141019215608/http://www.dk2.de/dl/KeePassLoginCard.plgx",
+    "website": "https://web.archive.org/web/20141019215608/http://dk2.de/logincard-key-provider",
+    "sha256": "4e6f5be3da192d0f479d62b8ced25552d2727bc2945dee58d2673e6aba85a226",
+    "version": "0.1.0.0",
+    "pluginName": "LoginCard KeyProvider"
+  },
+  {
+    "id": "tokenengine",
+    "title": "Token Engine Key Provider",
+    "shortdesc": "Key provider using Token Engine.",
+    "authors": [
+      "digitronic"
+    ],
+    "language": [
+      "English",
+      "German"
+    ],
+    "description": "This plugin provides two-factor authentication to a KeePass database with a token (possession) and the token PIN (knowledge).\nThe token is accessed using the digitronic Token Engine. It is possible to bind additional tokens to a database in order to allow multiple users to access the data.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": "https://github.com/digitronicnet/keepass-tokenengine-plugin",
+    "website": "https://www.digitronic.net/keepass-plugin-fuer-smartlogon/"
+  },
+  {
+    "id": "keysrv",
+    "title": "KeePassKeyServer",
+    "shortdesc": "Key provider that retrieves a key from a key server.",
+    "authors": [
+      "Patrice LE TEXIER"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin is a key provider that retrieves a key (as part of the database master key) from a key server. The key server supplies the key only if certain conditions are met (computer hardware ID, user name, IP address, etc.).",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "website": "https://github.com/pletexier/KeePassKeyServer"
+  },
+  {
+    "id": "twofishcipher",
+    "title": "Twofish Cipher",
+    "shortdesc": "Adds the Twofish encryption algorithm.",
+    "authors": [
+      "GoGoGadgetScott"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Enables KeePass to encrypt databases using the Twofish algorithm.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "http://gogogadgetscott.info/keepass/twofishcipher/TwofishCipher-{major}.{minor}.zip",
+    "website": "http://gogogadgetscott.info/keepass/twofishcipher/",
+    "version": "1.4",
+    "sha256": "a1549af5c3db5d22aaef01539b8851ac5e11ca909bb609f0dcdeebf6dbd9f0b4",
+    "pluginName": "Twofish Cipher"
+  },
+  {
+    "id": "serpentcipher",
+    "title": "Serpent Cipher",
+    "shortdesc": "Adds the Serpent encryption algorithm.",
+    "authors": [
+      "Timothy Redaelli"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Enables KeePass to encrypt databases using the Serpent algorithm.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/drizzt/KeePass-SerpentCipher/releases/latest/download/SerpentCipher-{major}.{minor}.zip",
+    "website": "https://github.com/drizzt/KeePass-SerpentCipher",
+    "version": "1.0",
+    "sha256": "5e52d648845bc955ad18609313e8ce415a7d5cb5ddc342845656cc131518c8b3",
+    "pluginName": "Serpent Cipher"
+  },
+  {
+    "id": "salsacipher",
+    "title": "Salsa Cipher",
+    "shortdesc": "Adds the Salsa20 encryption algorithm.",
+    "authors": [
+      "Scott Bennett"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Enables KeePass to encrypt databases using the Salsa20 algorithm.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://raw.githubusercontent.com/sbennett1990/KeePass-SalsaCipher/master/Salsa20Cipher.plgx",
+    "website": "https://github.com/sbennett1990/KeePass-SalsaCipher",
+    "updateUrl": "https://raw.githubusercontent.com/sbennett1990/KeePass-SalsaCipher/master/version-information.txt",
+    "version": "0.6.0",
+    "sha256": "28fb4224e4b579fd9f3587ab7455696454fa2cf80b474fb2c9b6fc99d6376fd7",
+    "pluginName": "Salsa20 Cipher"
+  },
+  {
+    "id": "gost",
+    "title": "GostPlugin",
+    "shortdesc": "Adds the GOST R 34.12-2015 encryption algorithm.",
+    "authors": [
+      "Nikolay Kim"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Enables KeePass 2.x to encrypt databases using the GOST R 34.12-2015 algorithm.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://codeberg.org/RiverFox/GostPlugin"
+  },
+  {
+    "id": "multicipher",
+    "title": "MultiCipher",
+    "shortdesc": "Encrypts databases using two algorithms.",
+    "authors": [
+      "Titas Raha"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to use two ciphers for encrypting a database file. Supported ciphers are AES-256, 3DES-192, ChaCha20 and Salsa20. Furthermore, YubiKey challenge-response authentication is supported.",
+    "note": "KeePass has built-in support for AES-256 and ChaCha20 as single algorithms.\nSupport for YubiKey challenge-response authentication is alternatively\nprovided by the KeeChallenge plugin.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/multicipher-plugin-for-keepass/files/{major}.{minor}/MultiCipher.zip/download",
+    "website": "https://titasraha.com/multicipher/",
+    "version": "2.2",
+    "sha256": "46ac3bb48f2339d5fc3ccf612fb54f20de48c1471372d065c00881ff426b87da",
+    "pluginName": "Multi Cipher"
+  },
+  {
+    "id": "quickunlock",
+    "title": "KeePassQuickUnlock",
+    "shortdesc": "Unlocks databases quickly.",
+    "authors": [
+      "Janis Estelmann"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KeePassQuickUnlock is a plugin which lets you re-open your database without your full password. If you want to re-open your database, you can type just a few characters (by default, the first 3 characters of your password) to unlock quickly and easily. If the wrong QuickUnlock key is entered, the database keeps locked and the full password is required to re-open.",
+    "similar": [
+      "lockassist"
+    ],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/JanisEst/KeePassQuickUnlock/releases/latest/download/KeePassQuickUnlock.plgx",
+    "website": "https://github.com/JanisEst/KeePassQuickUnlock",
+    "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassQuickUnlock/master/keepass.version",
+    "version": "2.4",
+    "sha256": "feaf3323f30def99448f170e5c39db1f58fc9008fe8d3686fa99c98b9039cd50",
+    "pluginName": "KeePassQuickUnlock"
+  },
+  {
+    "id": "lockassist",
+    "title": "LockAssist",
+    "shortdesc": "Unlocks databases quickly.",
+    "authors": [
+      "Rookiestyle"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "LockAssist extends KeePass' lock/unlock mechanism in multiple ways: quick unlock (using a short PIN, optional expiry time), soft lock, all locked databases can be unlocked at once, and more.",
+    "similar": [
+      "quickunlock"
+    ],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/Rookiestyle/LockAssist/releases/latest/download/LockAssist.plgx",
+    "website": "https://github.com/Rookiestyle/LockAssist",
+    "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/LockAssist/master/version.info",
+    "version": "3.10",
+    "sha256": "90d2173bb00be070325d2f2dd96a9af90fb40f562cefc4af1ad5ac25d1640690",
+    "pluginName": "LockAssist"
+  },
+  {
+    "id": "winhello",
+    "title": "KeePassWinHello",
+    "shortdesc": "Unlocks databases quickly using Windows Hello (fingerprint, face, ...).",
+    "authors": [
+      "Sasha Sitnikov",
+      "Andrey Osipkov"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin is intended for fast authorization to a database (after its first unlock) using Windows Hello.\nWindows Hello supports fingerprint recognition, facial recognition and more.",
+    "similar": [
+      "winhellou",
+      "kpprotkeystore"
+    ],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/sirAndros/KeePassWinHello/releases/latest/download/KeePassWinHelloPlugin.plgx",
+    "website": "https://github.com/sirAndros/KeePassWinHello",
+    "updateUrl": "https://raw.githubusercontent.com/sirAndros/KeePassWinHello/master/keepass.version",
+    "version": "3.3.1",
+    "sha256": "cc3decd67857d11031690f06a35c3cd555eed70f77806d909ae8e5e9a66f5e64",
+    "pluginName": "KeePassWinHello"
+  },
+  {
+    "id": "winhellou",
+    "title": "WinHelloUnlock",
+    "shortdesc": "Manages database access credentials using Windows Hello (fingerprint, face, ...).",
+    "authors": [
+      "Angelelz"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows you to unlock your database conveniently using biometrics via Windows Hello.\nWindows Hello supports fingerprint recognition, facial recognition and more.",
+    "similar": [
+      "winhello",
+      "kpprotkeystore"
+    ],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/Angelelz/WinHelloUnlock/releases/latest/download/WinHelloUnlock.dll",
+    "website": "https://github.com/Angelelz/WinHelloUnlock",
+    "updateUrl": "https://raw.githubusercontent.com/Angelelz/WinHelloUnlock/master/WinHelloUnlock/keepass.version",
+    "version": "1.6.1",
+    "sha256": "cfd33b58f496aebd6d812f194d08e42fa5429539801af27aa013fdb2ad8f4bb9",
+    "pluginName": "WinHelloUnlock"
+  },
+  {
+    "id": "kppasskeykp",
+    "title": "KeePassPasskeyKeyProvider",
+    "shortdesc": "Key provider based on passkeys.",
+    "authors": [
+      "Grigory Ermolaev"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows you to protect your database with a passkey (hardware FIDO2 security key, phone/tablet via QR code or Windows Hello).\nIt uses the Windows WebAuthn API and the HMAC-Secret/PRF extension. No drivers, third-party libraries or administrator rights required.",
+    "similar": [],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/brlumen/KeePassPasskeyKeyProvider/releases/latest/download/KeePassPasskeyKeyProvider.dll",
+    "website": "https://github.com/brlumen/KeePassPasskeyKeyProvider",
+    "updateUrl": "https://raw.githubusercontent.com/brlumen/KeePassPasskeyKeyProvider/master/keepass.version",
+    "version": "1.0.1",
+    "sha256": "f6939e6e8e516b542802c85d6be7834eb4250efb64f21d47a62d8845823ce343",
+    "pluginName": "KeePassPasskeyKeyProvider"
+  },
+  {
+    "id": "kpprotkeystore",
+    "title": "KeePassProtectedKeyStore",
+    "shortdesc": "Creates and uses protected key stores.",
+    "authors": [
+      "CSquared167"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin creates and uses protected key stores (using Windows Hello or the Windows Data Protection API (DPAPI)). Features:\nCreate a random protected key store or convert one or more existing master key components (master password, key file, key provided by another key provider plugin, Windows user account) to a protected key store. Create/import an emergency key recovery file. Automatically open a database where a protected key store is the only master key component.",
+    "similar": [
+      "winhello",
+      "winhellou",
+      "winkee",
+      "kpautounlock"
+    ],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/CSquared167/KeePassProtectedKeyStore/releases/latest/download/KeePassProtectedKeyStore.zip",
+    "website": "https://github.com/CSquared167/KeePassProtectedKeyStore",
+    "updateUrl": "https://raw.githubusercontent.com/CSquared167/KeePassProtectedKeyStore/master/VersionInfo.txt",
+    "version": "1.5.0",
+    "sha256": "35dbc7dd16a3db9714e8a072eb03731f24e3376b4ab01fc5daec61919003b7f6",
+    "pluginName": "KeePassProtectedKeyStore"
+  },
+  {
+    "id": "winkee",
+    "title": "WinKee",
+    "shortdesc": "Manages database access credentials.",
+    "authors": [
+      "Theo Beisch"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "WinKee helps to securely automate KeePass startup. WinKee separately encrypts, stores and retrieves KeePass database access credentials in the KeePass configuration file (KeePass.config.xml).\nPassword and key file path will be encrypted based on Windows account credentials (using the Windows Data Protection API (DPAPI)) - so anybody having access to the specific user account and the WinKee database keyfile will be granted KeePass database access. KeePass and WinKee can be configured to automatically open a specified database via command line argument options -keyfile: during a user's Windows session logon or at any time by e.g. using a batch file.",
+    "similar": [
+      "kpprotkeystore",
+      "kpautounlock"
+    ],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": "https://keepass.info/extensions/v2/winkee/WinKee-{major}.{minor}.{patch}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/winkee/WinKee-{major}.{minor}.{patch}.zip",
+    "website": null,
+    "version": "2.39.1",
+    "sha256": "15f1f7a562f0d26e72bb8513dfef99f04b1f95983216b4f2b355591556af1143",
+    "pluginName": "WinKee"
+  },
+  {
+    "id": "kpautounlock",
+    "title": "KeePassAutoUnlock",
+    "shortdesc": "Opens a database when starting KeePass.",
+    "authors": [
+      "Jérémy Bourgin"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "When starting KeePass, this plugin automatically opens a specific database. The master key for the database is stored in the KeePass configuration file, encrypted based on the Windows user account credentials (using the Windows Data Protection API (DPAPI)).",
+    "similar": [
+      "kpprotkeystore",
+      "winkee"
+    ],
+    "group": "Cryptography & Key Providers",
+    "sourceCode": null,
+    "download": "https://github.com/jeremy-bourgin/KeePassAutoUnlock/releases/latest/download/KeePassAutoUnlock.plgx",
+    "website": "https://github.com/jeremy-bourgin/KeePassAutoUnlock",
+    "updateUrl": "https://raw.githubusercontent.com/jeremy-bourgin/KeePassAutoUnlock/master/versionInfo.txt",
+    "version": "1.0.0.0",
+    "sha256": "d1ac832e854a5aa7aac1c6bb473c5292127252f18bdb1c4a1790184d0f2252a1",
+    "pluginName": "KeePassAutoUnlock"
+  },
+  {
+    "id": "kpcpeo",
+    "title": "KeePassCPEO",
+    "shortdesc": "Adds custom expiry commands.",
+    "authors": [
+      "Jose Quintero"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows adding custom commands in the expiry drop-down menu of the entry dialog.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/quinterojose/KeePassCPEO/releases/latest/download/KeePassCPEO.plgx",
+    "website": "https://github.com/quinterojose/KeePassCPEO",
+    "updateUrl": "https://raw.githubusercontent.com/quinterojose/KeePassCPEO/main/plugin-version.txt",
+    "version": "1.5.0",
+    "sha256": "679ee928c6f3a123d2959a29919faee498f1437d20aa8e2742618871d18324b9",
+    "pluginName": "KeePassCPEO"
+  },
+  {
+    "id": "keemodifiedby",
+    "title": "KeeModifiedBy",
+    "shortdesc": "Remembers who has modified an entry.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin remembers who has modified an entry (operating system user name and machine name).",
+    "similar": [
+      "audit"
+    ],
+    "group": "Utilities",
+    "sourceCode": "https://keepass.info/extensions/v2/keemodifiedby/KeeModifiedBy-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/keemodifiedby/KeeModifiedBy-{major}.{minor}.zip",
+    "website": null,
+    "version": "1.0",
+    "sha256": "8082ae8befa2b81aab66c1bc65d74943da747c2e31f866597aab6c200abb2fea",
+    "pluginName": "KeeModifiedBy"
+  },
+  {
+    "id": "kpopenid",
+    "title": "KeePassOpenId",
+    "shortdesc": "Improves support for OpenID providers.",
+    "authors": [
+      "Alex Greenfield"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows you to save an OpenID provider used to register/login to websites instead of a user name and password. You can link the OpenID provider (e.g. Facebook) with an existing KeePass entry to create a reference to the provider user name/password.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/khelmar/KeePassOpenId/releases/latest/download/KeePassOpenId.zip",
+    "website": "https://github.com/khelmar/KeePassOpenId",
+    "updateUrl": "https://raw.githubusercontent.com/khelmar/KeePassOpenId/master/KeePassOpenId.version",
+    "version": "1.0.1.0",
+    "sha256": "f8518bfaff44606b4b97f38e9c4545c02a0964178e70e85f4e57aeade383cf10",
+    "pluginName": "KeePassOpenId"
+  },
+  {
+    "id": "kprdp",
+    "title": "KeePassRDP",
+    "shortdesc": "Connects to a server via RDP.",
+    "authors": [
+      "iSnackyCracky"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to conveniently connect to a server via RDP.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/iSnackyCracky/KeePassRDP/releases/latest/download/KeePassRDP_v{major}.{minor}.zip",
+    "website": "https://github.com/iSnackyCracky/KeePassRDP",
+    "updateUrl": "https://raw.githubusercontent.com/iSnackyCracky/KeePassRDP/master/KeePassRDP.ver",
+    "version": "2.3",
+    "sha256": "7470703de2ad5e7fc53ac56cc0283478254f96d9bdffaa402b3b2ef0855d5785",
+    "pluginName": "KeePassRDP"
+  },
+  {
+    "id": "editentrygroup",
+    "title": "EditEntryGroup",
+    "shortdesc": "Allows changing the group of an entry in the entry dialog.",
+    "authors": [
+      "Alex Vallat"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows changing the group that an entry belongs to by using a drop-down selector within the entry editing dialog.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/editentrygroup/files/v{major}.{minor}/EditEntryGroup-v{major}.{minor}.zip/download",
+    "website": "https://sourceforge.net/projects/editentrygroup/",
+    "version": "0.3"
+  },
+  {
+    "id": "extendsel",
+    "title": "ExtendSelection",
+    "shortdesc": "Extends selection to whole word.",
+    "authors": [
+      "Georg Winkel"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "When double-clicking in the details view of the main window, this plugin extends the selection to the left and to the right until reaching white-space characters.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/georgoswonkos/ExtendSelectionPlugin/releases/latest/download/ExtendSelectionPlugin-{major}.{minor}.{patch}.{revision}.zip",
+    "website": "https://github.com/georgoswonkos/ExtendSelectionPlugin",
+    "updateUrl": "https://raw.githubusercontent.com/georgoswonkos/ExtendSelectionPlugin/main/version.txt",
+    "version": "1.0.2.0",
+    "sha256": "2e13112b8591ff41e5e79f44944d96dfe333b3df4ad896738c3f2f1224b625dd",
+    "pluginName": "Extend Selection Plugin"
+  },
+  {
+    "id": "fluentpass",
+    "title": "FluentPass",
+    "shortdesc": "Provides a Fluent Design System graphical user interface.",
+    "authors": [
+      "Shangxin Yang"
+    ],
+    "language": [],
+    "description": "This plugin brings a Fluent Design System (Mica/Acrylic) graphical user interface to KeePass 2.x. It provides smooth scrolling, responsive fuzzy search, full keyboard navigation, dark/light theme switching, and more, without changing the core security boundaries of KeePass.",
+    "similar": [
+      "keetheme",
+      "fluenttheme"
+    ],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/YoungSx/fluentpass/releases/latest/download/FluentPass.dll",
+    "website": "https://github.com/YoungSx/fluentpass",
+    "version": "1.8.1",
+    "sha256": "16715c99d7f72d2a79bf34d304d3ac7369919cec3647d1d61b500aa293bdd429",
+    "pluginName": "FluentPass"
+  },
+  {
+    "id": "fluenttheme",
+    "title": "FluentTheme",
+    "shortdesc": "Provides a Fluent Design System graphical user interface.",
+    "authors": [
+      "Günther Schoder"
+    ],
+    "language": [
+      "English",
+      "German"
+    ],
+    "description": "This plugin provides a Fluent Design System look for KeePass 2.x, including light/dark mode, Windows accent color, entry details as cards, display of time-based one-time passwords (TOTPs) and expiry hints.",
+    "similar": [
+      "keetheme",
+      "fluentpass"
+    ],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/WestMc002/KeePass-Fluent-Theme/releases/latest/download/FluentTheme.dll",
+    "website": "https://github.com/WestMc002/KeePass-Fluent-Theme",
+    "updateUrl": "https://raw.githubusercontent.com/WestMc002/KeePass-Fluent-Theme/main/keepass.version",
+    "version": "1.66",
+    "sha256": "d4b8fad8f26333537393038bd4d8a48da4f2b79026254f1dbc524a98e43554e8",
+    "pluginName": "Fluent Theme"
+  },
+  {
+    "id": "globalsearch",
+    "title": "GlobalSearch",
+    "shortdesc": "Allows searching in all open databases at once.",
+    "authors": [
+      "Rookiestyle"
+    ],
+    "language": [
+      "English",
+      "German"
+    ],
+    "description": "This plugin allows you to use KeePass' built-in search functions ('Find', 'Last Modified Entries', 'Large Entries', 'Password Quality', etc.) for searching in all open databases at once.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/Rookiestyle/GlobalSearch/releases/latest/download/GlobalSearch.plgx",
+    "website": "https://github.com/Rookiestyle/GlobalSearch",
+    "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/GlobalSearch/master/version.info",
+    "version": "1.4",
+    "sha256": "87c29c85bbfb025607dc1973bff30084cc69a4aaea060d801cf05512bc4f7a0c",
+    "pluginName": "GlobalSearch"
+  },
+  {
+    "id": "groupcolumn",
+    "title": "GroupColumn",
+    "shortdesc": "Provides a column showing the group of an entry.",
+    "authors": [
+      "Jonathan Nash"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides a column in the main entry list that shows the group an entry is in (and the number of entries in that group).",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://raw.githubusercontent.com/jnash67/KeePassGroupColumn/master/GroupColumn.dll",
+    "website": "https://github.com/jnash67/KeePassGroupColumn",
+    "updateUrl": "https://raw.githubusercontent.com/jnash67/KeePassGroupColumn/master/version.txt",
+    "version": "1.0.0.0",
+    "sha256": "487e46014b9e434453a1087be591f1e1f1620721820c0c66dcef1ff095e72b3a",
+    "pluginName": "GroupColumn"
+  },
+  {
+    "id": "itanmaster",
+    "title": "iTanMaster",
+    "shortdesc": "Advanced indexed security token management.",
+    "authors": [
+      "Theo Beisch"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "iTans or 'indexed security tokens' are becoming standard to improve access security in online banking and similar applications.\niTanMaster provides easy and fast access to the encrypted storage of such indexed security tokens.\niTanMaster supports single, dual (e.g. Interactive Brokers) and triple token systems (e.g. Flatex AG) where the final access TAN is constructed from multiple separately indexed and then concatenated token parts.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": "https://keepass.info/extensions/v2/itanmaster/iTanMaster-{major}.{minor}.{patch}.{revision}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/itanmaster/iTanMaster-{major}.{minor}.{patch}.{revision}.zip",
+    "website": null,
+    "version": "2.28.0.2",
+    "sha256": "55baea920092028f80087d4e79e5c099c144dc532d08d5978ab8730a6865dfdc",
+    "pluginName": "ITanMaster"
+  },
+  {
+    "id": "rdpplugin",
+    "title": "RDPPlugin",
+    "shortdesc": "Connects to a server via RDP.",
+    "authors": [
+      "Mikhail Ermakov"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to conveniently connect to a server via RDP.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": "https://keepass.info/extensions/v2/rdpplugin/RDPPlugin-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/rdpplugin/RDPPlugin-{major}.{minor}.zip",
+    "website": null,
+    "version": "7.0",
+    "sha256": "52fe911f3caaf2b18ad31f115d4872c173a3deefd56c1cafdbbea3d66ba28647",
+    "pluginName": "RDP7Plugin"
+  },
+  {
+    "id": "refcheck",
+    "title": "ReferenceCheck",
+    "shortdesc": "Shows usage of field references and prevents accidental deletion.",
+    "authors": [
+      "Rookiestyle"
+    ],
+    "language": [
+      "English",
+      "German"
+    ],
+    "description": "This plugin shows usage of field references (in the entry dialog, in an entry list column, in an overview dialog, etc.) and prevents accidental deletion of referenced entries which would break them otherwise.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/Rookiestyle/ReferenceCheck/releases/latest/download/ReferenceCheck.plgx",
+    "website": "https://github.com/Rookiestyle/ReferenceCheck",
+    "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/ReferenceCheck/main/version.info",
+    "version": "1.7",
+    "sha256": "a7997d905bd3aa2bb98768cc817fb0fc0ed25612939ebc775261af9023dab1fa",
+    "pluginName": "Reference Check"
+  },
+  {
+    "id": "tcatoplh",
+    "title": "TCATO Placeholder",
+    "shortdesc": "Allows to enable/disable TCATO per auto-type sequence.",
+    "authors": [
+      "Niki Hammler"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for a placeholder that allows to enable/disable TCATO, i.e. TCATO can be enabled/disabled per auto-type sequence.",
+    "similar": [
+      "tgltcato"
+    ],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "http://niki.hammler.net/wiki/Special:FilePath/TCATO_Placeholder_v{major}.{minor}.zip",
+    "website": "http://niki.hammler.net/wiki/KeePass#TCATO_Placeholder",
+    "version": "1.2",
+    "sha256": "2761344b9905b4d00415bf446fff40f1267bf52b6c15c714140ba8589f957032",
+    "pluginName": "TCATO Placeholder"
+  },
+  {
+    "id": "tgltcato",
+    "title": "ToggleableTCATO",
+    "shortdesc": "Allows to enable/disable TCATO while performing auto-type.",
+    "authors": [
+      "Carrie Forle"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for a placeholder that allows to enable/disable TCATO while performing auto-type (i.e. in the middle of an auto-type sequence).",
+    "similar": [
+      "tcatoplh"
+    ],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://github.com/CarrieForle/ToggleableTCATOKeePass/releases/latest/download/ToggleableTCATO.plgx",
+    "website": "https://github.com/CarrieForle/ToggleableTCATOKeePass",
+    "version": "0.1.0",
+    "sha256": "e90c888cb1762bdf73baa2d36d3d004e4c42d59d4702e611361f52c025ded92a",
+    "pluginName": "ToggleableTCATO"
+  },
+  {
+    "id": "advautotype",
+    "title": "AdvancedAutoType",
+    "shortdesc": "Various auto-type enhancements (hot keys, ...).",
+    "authors": [
+      "Rookiestyle"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides various enhancements for the auto-type feature of KeePass, e.g. support for additional global hot keys to auto-type alternative sequences, additional features for the auto-type entry selection dialog (entry filtering, sortable columns, database name, auto-type certain fields only, ...), and more.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://github.com/Rookiestyle/AdvancedAutoType/releases/latest/download/AdvancedAutoType.plgx",
+    "website": "https://github.com/Rookiestyle/AdvancedAutoType",
+    "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/AdvancedAutoType/master/version.info",
+    "version": "2.3.1",
+    "sha256": "503a40dbf5de2abfc3f32befe34a1412b1127518a63a5b0a9f356a19fe3b9e8c",
+    "pluginName": "Advanced Auto-Type"
+  },
+  {
+    "id": "atfldpick",
+    "title": "AutoTypeCustomFieldPicker",
+    "shortdesc": "Allows to pick a custom field during auto-type.",
+    "authors": [
+      "Bernd Bestel"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides support for a placeholder {PICKCUSTOMFIELD}. When auto-typing a sequence containing this placeholder, a window is displayed that allows to pick a custom string field (whose value is then inserted at the placeholder's position).",
+    "note": "KeePass 2.35 and higher has a built-in placeholder\n{PICKFIELD}\nthat provides the same functionality as the plugin.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://raw.githubusercontent.com/berrnd/KeePassAutoTypeCustomFieldPicker/master/AutoTypeCustomFieldPicker.plgx",
+    "website": "https://github.com/berrnd/KeePassAutoTypeCustomFieldPicker",
+    "sha256": "ad6da9f74907d12b44ce05a9732e753e959337e156d541e114af7821b5bc4da4",
+    "version": "1.0.0.0",
+    "pluginName": "AutoTypeCustomFieldPicker"
+  },
+  {
+    "id": "atexclude",
+    "title": "AutoTypeExclude",
+    "shortdesc": "Provides a placeholder for excluding an entry from auto-type.",
+    "authors": [
+      "Michael Hüpkes"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides support for a placeholder to exclude an entry from auto-type based on the target window.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://github.com/michue/AutoTypeExclude/releases/latest/download/AutoTypeExclude-{major}.{minor}.{patch}.zip",
+    "website": "https://github.com/michue/AutoTypeExclude",
+    "updateUrl": "https://raw.githubusercontent.com/michue/AutoTypeExclude/main/version.info",
+    "version": "0.2.2",
+    "sha256": "4106dcc62528f17cd7d526a5272698c10ab135c0e07ddb7ffe59a3c487ec2651",
+    "pluginName": "Auto-Type Exclude"
+  },
+  {
+    "id": "atsearch",
+    "title": "AutoTypeSearch",
+    "shortdesc": "Provides quick searching as enhancement to global auto-type.",
+    "authors": [
+      "Alex Vallat"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides a quick searching capability as an enhancement to the global auto-type system. If a global auto-type is requested, but no matching entry for the active window is found, this plugin will show a quick as-you-type search window which lets you easily pick the entry to auto-type.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/autotypesearch/files/v{major}.{minor}/AutoTypeSearch-v{major}.{minor}.zip/download",
+    "website": "https://sourceforge.net/projects/autotypesearch/",
+    "version": "1.8",
+    "sha256": "dd21ec7184418ea4f43361a7ca886e67440987d8da9888f5189caf9e5aa780fa",
+    "pluginName": "AutoTypeSearch"
+  },
+  {
+    "id": "atshow",
+    "title": "AutoTypeShow",
+    "shortdesc": "Shows an entry after auto-typing.",
+    "authors": [
+      "Alex Vallat"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides a {SHOWENTRY} auto-type placeholder. If you include this placeholder in your auto-type sequence for an entry, then after the auto-typing is done, the KeePass window will be shown with the entry selected.\nFurthermore, the plugin has an option to set up a global hot-key to trigger a show-only auto-type (where it will act just like an ordinary auto-type, except it won't actually type anything).",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/autotypeshow/files/v{major}.{minor}/AutoTypeShow-v{major}.{minor}.zip/download",
+    "website": "https://sourceforge.net/projects/autotypeshow/",
+    "version": "1.1",
+    "sha256": "f2170fa56ae2a2440a12005d0d208f4692337aad8c8eeee05b3317ae04f3a89c",
+    "pluginName": "AutoTypeShow"
+  },
+  {
+    "id": "atsplit",
+    "title": "AutoTypeSplitter",
+    "shortdesc": "Splits auto-typing into distinct parts.",
+    "authors": [
+      "Krzysztof Łaputa"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin splits auto-typing into distinct parts. It is useful when a login screen consists of multiple parts and it is not known in advance when or what characters will be needed. Also, the plugin can be used as a delay method until the next page of a multi-page login loads and when a particular entry is to be entered in multiple places with varying arrangements/designs of input fields.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://github.com/xatupal/AutoTypeSplitter/releases/latest/download/AutoTypeSplitter.plgx",
+    "website": "https://github.com/xatupal/AutoTypeSplitter",
+    "version": "1.2",
+    "sha256": "b50520078e1a206202003d8d3e69dba85c60c73312c5fc1800d4239c6c188c20",
+    "pluginName": "AutoTypeSplitter"
+  },
+  {
+    "id": "breachchkhaveibeenpwned",
+    "title": "HaveIBeenPwned",
+    "authors": [
+      "Andrew Schofield"
+    ],
+    "language": [
+      "English"
+    ],
+    "website": "https://github.com/andrew-schofield/keepass2-haveibeenpwned",
+    "description": "This plugin checks entries against breach lists.",
+    "group": "Utilities",
+    "updateUrl": "https://raw.githubusercontent.com/andrew-schofield/keepass2-haveibeenpwned/master/VERSION",
+    "download": "https://github.com/andrew-schofield/keepass2-haveibeenpwned/releases/latest/download/HaveIBeenPwned.plgx",
+    "version": "1.3.6",
+    "sha256": "e55dfced7ab365d90de30ec93d682897078b112a704e730c1173530c5acf7c0a",
+    "pluginName": "HaveIBeenPwned checker"
+  },
+  {
+    "id": "breachchkhibpofflinecheck",
+    "title": "HIBPOfflineCheck",
+    "authors": [
+      "Mihai Ciuraru"
+    ],
+    "language": [
+      "English"
+    ],
+    "website": "https://github.com/mihaifm/HIBPOfflineCheck",
+    "description": "This plugin performs offline checks against the 'Have I Been Pwned' passwords file.",
+    "group": "Utilities",
+    "updateUrl": "https://raw.githubusercontent.com/mihaifm/HIBPOfflineCheck/master/version.txt",
+    "download": "https://github.com/mihaifm/HIBPOfflineCheck/releases/latest/download/HIBPOfflineCheck.plgx",
+    "version": "1.7.11",
+    "sha256": "a6947762289c6275ba4c9f3c4822f2909becaa4923040ac4b00ce4270eff3b73",
+    "pluginName": "HIBPOfflineCheck"
+  },
+  {
+    "id": "breachchkkeepasshibp",
+    "title": "KeePassHIBP",
+    "authors": [
+      "Janis Estelmann"
+    ],
+    "language": [
+      "English"
+    ],
+    "website": "https://github.com/JanisEst/KeePassHIBP",
+    "description": "KeePassHIBP tests your passwords against the 'Have I Been Pwned' database.\nThe plugin hooks into two windows in KeePass (the 'Create Master Key' form and the 'Edit Entry' form). When you type into the password field, your input gets checked whether it has previously appeared in a data breach.",
+    "group": "Utilities",
+    "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassHIBP/master/keepass.version",
+    "download": "https://github.com/JanisEst/KeePassHIBP/releases/latest/download/KeePassHIBP.plgx",
+    "version": "1.0",
+    "sha256": "388f09966a0951e41bf63cd077080c3bf46abdf65fcf38d6b37423863a59d6d8",
+    "pluginName": "KeePassHIBP"
+  },
+  {
+    "id": "breachchkhaveibeenpwnedkeepassplugin",
+    "title": "HaveIBeenPwnedKeePassPlugin",
+    "authors": [
+      "kapsiR"
+    ],
+    "language": [
+      "English"
+    ],
+    "website": "https://github.com/kapsiR/HaveIBeenPwnedKeePassPlugin",
+    "description": "This plugin integrates the k-anonymity pwned password search from 'Have I Been Pwned'.",
+    "group": "Utilities",
+    "updateUrl": "https://raw.githubusercontent.com/kapsiR/HaveIBeenPwnedKeePassPlugin/main/KeePass.version",
+    "download": "https://github.com/kapsiR/HaveIBeenPwnedKeePassPlugin/releases/latest/download/HaveIBeenPwnedPlugin.dll",
+    "version": "0.10.0",
+    "sha256": "fb2231a2bd89ecebdbd71cee95184cd8f146d2277820af9f3659bf79dc249b10",
+    "pluginName": "Have I Been Pwned Plugin"
+  },
+  {
+    "id": "chkpwbox",
+    "title": "CheckPasswordBox",
+    "shortdesc": "Prevents auto-typing passwords into wrong places.",
+    "authors": [
+      "Alex Vallat"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds a protection against accidentally auto-typing into the wrong place. It allows a check to be performed that the box that is about to be auto-typed into is a password box and not, for example, a user name box, search box, IM chat window, or similar.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/checkpasswordbox/files/v{major}.{minor}/CheckPasswordBox-v{major}.{minor}.zip/download",
+    "website": "https://sourceforge.net/projects/checkpasswordbox/",
+    "version": "0.2",
+    "sha256": "c979faf0babdc2f258686e9b421e4d189047482d13b4862163143c1af9884901",
+    "pluginName": "CheckPasswordBox"
+  },
+  {
+    "id": "cycleifp",
+    "title": "Cycle Input Focus Plus",
+    "shortdesc": "Browser extension to automate navigation during auto-type.",
+    "authors": [
+      "Thomas Henlich"
+    ],
+    "language": [
+      "English",
+      "German"
+    ],
+    "description": "Cycle Input Focus Plus is a browser extension that provides customizable keyboard shortcuts for navigating to user name and password fields on login pages. It was developed to improve auto-type comfort with KeePass, freeing the user of the task of manually selecting the login field before performing auto-type, and also makes the auto-type procedure more robust against changes in the login page structure and layout.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://addons.mozilla.org/firefox/addon/cycle-input-focus-plus/"
+  },
+  {
+    "id": "disamb",
+    "title": "Disambiguator",
+    "shortdesc": "Allows matching by application name and control properties.",
+    "authors": [
+      "Darin Higgins"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "For each auto-type association, this plugin allows to specify the target application (executable file name/path) and control properties (name, class, automation ID, ...) that are required for a match.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://github.com/drventure/Disambiguator/releases/latest/download/Disambiguator-v{major}.{minor}.{patch}.{revision}.zip",
+    "website": "https://github.com/drventure/Disambiguator",
+    "updateUrl": "https://raw.githubusercontent.com/drventure/Disambiguator/master/VERSION",
+    "version": "1.0.10.0",
+    "sha256": "133c1771c98e4ff07b09e9554dacb9720145e9d4640957822dc345e65f334945",
+    "pluginName": "The Disambiguator"
+  },
+  {
+    "id": "coloredpw",
+    "title": "ColoredPassword",
+    "shortdesc": "Allows to use different colors for password characters.",
+    "authors": [
+      "Rookiestyle"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to define different text and background colors for digits and special characters in passwords.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/Rookiestyle/ColoredPassword/releases/latest/download/ColoredPassword.plgx",
+    "website": "https://github.com/Rookiestyle/ColoredPassword",
+    "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/ColoredPassword/master/version.info",
+    "version": "1.1.2",
+    "sha256": "4196b56f0eb130d9d60d1ab65ecacc6b166667218f6550cd76a3b08f8ed624a7",
+    "pluginName": "ColoredPassword"
+  },
+  {
+    "id": "hke",
+    "title": "HotKeyEnabler",
+    "shortdesc": "Allows to add entry-specific system-wide auto-type hot keys.",
+    "authors": [
+      "Jarosław Oparka"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "For each entry, this plugin allows to define a system-wide hot key that auto-types a specific sequence.",
+    "similar": [],
+    "group": "Auto-Type",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/hotkeyenabler/files/HotKeyEnabler/v{major}.{minor}/HotKeyEnabler_v22.plgx/download",
+    "website": "https://sourceforge.net/projects/hotkeyenabler/",
+    "version": "2.2",
+    "sha256": "21b14b8177bf7886209d8dc23d776a84b268da905920a06e8db265013cd9695a",
+    "pluginName": "HotKeyEnabler"
+  },
+  {
+    "id": "charcopy",
+    "title": "Character Copy",
+    "shortdesc": "Copies specific characters of an entry string.",
+    "authors": [
+      "Sketching Dev"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Character Copy is a lightweight KeePass plugin that integrates into KeePass' entry menu and allows users to securely copy individual characters from an entry's protected string fields, such as the password field.",
+    "note": "In conjunction with auto-type, the built-in\n{PICKCHARS}\nplaceholder is more powerful and convenient.\nThe Character Copy plugin is useful for users who are not using auto-type\nor do not want to customize the auto-type sequence.",
+    "similar": [
+      "pickcharsplus"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/SketchingDev/Character-Copy/releases/latest/download/CharacterCopy.plgx",
+    "website": "https://github.com/SketchingDev/Character-Copy",
+    "version": "1.0.0",
+    "sha256": "f8a81a60cd1aacc04c92a242479a8e4210452add019c52ebfbb1810b58d8800a",
+    "pluginName": "Character Copy"
+  },
+  {
+    "id": "pickcharsplus",
+    "title": "PickCharsPlus",
+    "shortdesc": "Displays specific characters of an entry string.",
+    "authors": [
+      "Martin Rose"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to display specific characters of an entry string. For phone-based security checks asking for specific characters, the plugin can display phonetics.",
+    "note": "In conjunction with auto-type, the built-in\n{PICKCHARS}\nplaceholder is more powerful and convenient.\nThe PickCharsPlus plugin is useful for users who are not using auto-type\nor do not want to customize the auto-type sequence.",
+    "similar": [
+      "charcopy"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/mar7t1n/KeePassPickCharsPlus/releases/latest/download/PickCharsPlus.dll",
+    "website": "https://github.com/mar7t1n/KeePassPickCharsPlus",
+    "version": "1.2.2",
+    "sha256": "09eba2522ac4ee27279c643a8f908645cc9ae540ac545e55864fa458ccbf90b0",
+    "pluginName": "Character Picker Plus"
+  },
+  {
+    "id": "pwchange",
+    "title": "Password Change Assistant",
+    "shortdesc": "Helps to change passwords.",
+    "authors": [
+      "Rookiestyle"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin helps you with changing your passwords stored in KeePass. It integrates itself into the existing form for editing entries and provides a standalone form that can be accessed by the entry's context menu in addition. It does not automatically fill in and submit all the various forms for changing a password.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/Rookiestyle/PasswordChangeAssistant/releases/latest/download/PasswordChangeAssistant.plgx",
+    "website": "https://github.com/Rookiestyle/PasswordChangeAssistant",
+    "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/PasswordChangeAssistant/master/version.info",
+    "version": "2.17.1",
+    "sha256": "38ffbc6f9f54fe57ae2743fa8bdef73301fc43c617ae3fa6aa9f5b3f9b535dca",
+    "pluginName": "PasswordChangeAssistant"
+  },
+  {
+    "id": "keepasshttp",
+    "title": "KeePassHttp",
+    "shortdesc": "Allows KeePass to supply credentials via HTTP.",
+    "authors": [
+      "Alan Płócieniak",
+      "Perry Nguyen"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KeePassHttp provides a secure means of exposing KeePass entries via HTTP for clients to consume.\nFor example, ChromeIPass, KeePassHelper,\nDash and NotesIPass are using KeePassHttp.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/alan-null/keepasshttp/releases/latest/download/KeePassHttp.plgx",
+    "website": "https://github.com/alan-null/keepasshttp",
+    "updateUrl": "https://raw.githubusercontent.com/alan-null/keepasshttp/master/latest-version.txt",
+    "version": "2.3.1.0",
+    "sha256": "9da7a130f31bfb61e08f4df2beec65a6af55a4e30c8d94514e7665bf1af36136",
+    "pluginName": "KeePassHttp"
+  },
+  {
+    "id": "keepassrest",
+    "title": "KeePassRest",
+    "shortdesc": "Allows KeePass to supply credentials via REST.",
+    "authors": [
+      "SmartSoft Ltd"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin for KeePass provides a secure HTTPS RESTful interface for clients to manage entries in KeePass. For example, SmartFTP can then use KeePass as a credentials store.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://www.smartftp.com/keepassrest"
+  },
+  {
+    "id": "keepassrpc",
+    "title": "KeePassRPC",
+    "shortdesc": "Allows KeePass to supply credentials via RPC.",
+    "authors": [
+      "Chris Tomlinson"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KeePassRPC enables secure, encrypted and bi-directional communication between KeePass and other applications via RPC.\nKee requires KeePassRPC.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/kee-org/keepassrpc/releases/latest/download/KeePassRPC.plgx",
+    "website": "https://github.com/kee-org/keepassrpc/wiki",
+    "updateUrl": "https://raw.githubusercontent.com/kee-org/keepassrpc/master/versionInfo.txt",
+    "version": "2.1.0",
+    "sha256": "3839ba1e93c03f42e894a69be95512b969ff3de3e1f549839cacc4ede4b2992f",
+    "pluginName": "KeePassRPC"
+  },
+  {
+    "id": "keepasscmdr",
+    "title": "KeePassCommander",
+    "shortdesc": "Allows KeePass to supply credentials via named pipes.",
+    "authors": [
+      "Mirco Babin"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "The KeePassCommander plugin provides a communication channel between KeePass and other applications via named pipes. There exists a command line tool that uses this for querying data from KeePass.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/MircoBabin/KeePassCommander/releases/latest/download/KeePassCommander-{major}.{minor}.zip",
+    "website": "https://github.com/MircoBabin/KeePassCommander",
+    "updateUrl": "https://raw.githubusercontent.com/MircoBabin/KeePassCommander/master/assets/Release/keepass.plugin.version.txt",
+    "version": "4.7",
+    "sha256": "1c7df20b047d04d8b365bc0344b6059a117b2d5d8bab9132cf96debdf9d222b2",
+    "pluginName": "KeePassCommander"
+  },
+  {
+    "id": "keepassnatmsg",
+    "title": "KeePassNatMsg",
+    "shortdesc": "Allows KeePass to supply credentials via Native Messaging.",
+    "authors": [
+      "Andy Brandt"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "The KeePassNatMsg plugin provides a communication channel between KeePass and other applications via Native Messaging.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/smorks/keepassnatmsg/releases/latest/download/KeePassNatMsg.plgx",
+    "website": "https://github.com/smorks/keepassnatmsg",
+    "version": "2.0.17",
+    "sha256": "921e4fa9864e4ecdfb28ff6e9a84c9af78c8df8ef42a5bb373bffe55304f2e65",
+    "pluginName": "KeePassNatMsg"
+  },
+  {
+    "id": "rdm",
+    "title": "Remote Desktop Manager Plugin",
+    "shortdesc": "Allows KeePass to supply credentials to Remote Desktop Manager.",
+    "authors": [
+      "Devolutions Inc"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows KeePass being used as credential repository for Remote Desktop Manager.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://devolutions.net/integration-center/keepass/"
+  },
+  {
+    "id": "keesaplogon",
+    "title": "KeeSAPLogon",
+    "shortdesc": "Logon to SAP systems.",
+    "authors": [
+      "Marko Graf"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to conveniently logon to SAP systems.",
+    "note": "A less convenient solution without a plugin can be found here:\n\n\n\nUsing KeePass Instead of SAP Logon.",
+    "similar": [
+      "kpsaplaunch"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/keesaplogon/files/v_1_1_0_0/KeeSAPLogon.plgx/download",
+    "website": "https://sourceforge.net/projects/keesaplogon/",
+    "sha256": "17f4703019ff647b93078b7383b7e280b02088397487ae9ccfc7f4c3b12f6edf",
+    "version": "1.1.0.0",
+    "pluginName": "KeeSAPLogon"
+  },
+  {
+    "id": "kpsaplaunch",
+    "title": "KPSAPLaunch",
+    "shortdesc": "Integration with SAP GUI and NWBC.",
+    "authors": [
+      "David S"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides an integration with SAP GUI and NetWeaver Business Client (NWBC).",
+    "similar": [
+      "keesaplogon"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/arteeecz/KeePass-plugins/releases/latest/download/KPSAPLunch.plgx",
+    "website": "https://github.com/arteeecz/KeePass-plugins",
+    "updateUrl": "https://raw.githubusercontent.com/arteeecz/KeePass-plugins/main/KPSAPLunch/Info/keepass_plugin.ver",
+    "version": "1.0.0.8",
+    "sha256": "b25dc16a3add58436a55de92db5091b730ce64d40c6df3ad30731cb0007c03f7",
+    "pluginName": "KPSAPLunch"
+  },
+  {
+    "id": "kpsaplaunch_fork",
+    "title": "KPSAPLaunch (fork)",
+    "authors": [
+      "Abdullah Güneş"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides an integration with SAP GUI and NetWeaver Business Client (NWBC).",
+    "similar": [
+      "keesaplogon"
+    ],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/abgunes/SAPAutoLogon/releases/latest/download/SAPAutoLogon.plgx",
+    "website": "https://abgunes.github.io/SAPAutoLogon/",
+    "updateUrl": "https://raw.githubusercontent.com/abgunes/SAPAutoLogon/main/SAPAutoLogon/Info/keepass_plugin.ver",
+    "version": "1.0.1",
+    "sha256": "466108ed3df488a7a845f1a4f14409cd1544dab3f82adbde2779089e71297111",
+    "pluginName": "SAPAutoLogon"
+  },
+  {
+    "id": "salesforce",
+    "title": "SalesforcePlugin",
+    "shortdesc": "Logon to Salesforce environments.",
+    "authors": [
+      "Paul Perry"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Login to your Salesforce environments using this KeePass plugin. Instead of auto-type, your credentials will be passed through in a link.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/salesforce-keepass/files/Salesforce-KeePass/{major}.{minor}/KeePass-SalesforcePlugin.v{major}.{minor}.zip/download",
+    "website": "https://sourceforge.net/projects/salesforce-keepass/",
+    "version": "1.0",
+    "sha256": "87ab9a7b32dd1cd454a003f951089597c9daf488614f16ab1e471e4d7865267a",
+    "pluginName": "SalesforcePlugin"
+  },
+  {
+    "id": "otsecshare",
+    "title": "OneTimeSecretShare",
+    "shortdesc": "Share a password via OneTime Secret.",
+    "authors": [
+      "David S"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to share the password of a KeePass entry as a one-time, self-destructing link via OneTime Secret.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/davidsiv/KeePass-OneTimeSecretShare/releases/latest/download/OneTimeSecretShare.plgx",
+    "website": "https://github.com/davidsiv/KeePass-OneTimeSecretShare",
+    "updateUrl": "https://raw.githubusercontent.com/davidsiv/KeePass-OneTimeSecretShare/main/version.txt",
+    "version": "2.14.26.09",
+    "sha256": "cfc35924484636901452d26fc5a2953d93f847f99c946ae50a3fd3db460a4980",
+    "pluginName": "OneTimeSecret Share"
+  },
+  {
+    "id": "keebuntu",
+    "title": "Keebuntu",
+    "shortdesc": "Plugins to better integrate KeePass with Linux systems.",
+    "authors": [
+      "David Lechner"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Various plugins to better integrate KeePass 2.x with Linux systems (tray icon, launcher, ...).",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "website": "https://github.com/dlech/Keebuntu#keebuntu"
+  },
+  {
+    "id": "icondashb",
+    "title": "Custom Icon Dashboarder",
+    "shortdesc": "Statistics and management features for custom icons.",
+    "authors": [
+      "Jareth Lomson"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides statistics (e.g. numbers and lists of entries and groups that use a specific custom icon) and advanced management features (e.g. download favicon for a URL) for custom icons.",
+    "similar": [
+      "faviconimp",
+      "yafd",
+      "kpfaviconex"
+    ],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/incognito1234/KeePass-Custom-Icon-Dashboarder/releases/latest/download/CustomIconDashboarder.plgx",
+    "website": "https://github.com/incognito1234/KeePass-Custom-Icon-Dashboarder",
+    "updateUrl": "https://raw.githubusercontent.com/incognito1234/KeePass-Custom-Icon-Dashboarder/master/versionInfo.txt",
+    "version": "1.3.0",
+    "sha256": "3794a8e6179426e5474e52f923c889f948f1883d967102d3f1f881a5450597aa",
+    "pluginName": "Custom Icon Dashboarder"
+  },
+  {
+    "id": "faviconimp",
+    "title": "Favicon Downloader",
+    "shortdesc": "Download and store website favicons.",
+    "authors": [
+      "Chris Tomlinson"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin downloads and stores favicons. A favicon is the little icon/logo used to identify many websites, typically displayed in the browser's address bar, bookmark list and on tabs.",
+    "similar": [
+      "icondashb",
+      "yafd",
+      "kpfaviconex"
+    ],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/keepass-favicon/files/{major}.{minor}.{patch}/KeePassFaviconDownloader.plgx/download",
+    "website": "https://sourceforge.net/projects/keepass-favicon/",
+    "version": "1.9.0",
+    "sha256": "4d735e514e6c19d00947fc289fc2ee1288bd31541861c504837d089b6258723c",
+    "pluginName": "Favicon Downloader"
+  },
+  {
+    "id": "yafd",
+    "title": "Yet Another Favicon Downloader",
+    "shortdesc": "Download and store website favicons.",
+    "authors": [
+      "Rafael Cossovan"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "Yet Another Favicon Downloader (YAFD for short) is a plugin for KeePass 2.x that allows you to quickly download favicons for your password entries.",
+    "similar": [
+      "icondashb",
+      "faviconimp",
+      "kpfaviconex"
+    ],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/navossoc/KeePass-Yet-Another-Favicon-Downloader/releases/latest/download/YetAnotherFaviconDownloader.plgx",
+    "website": "https://github.com/navossoc/KeePass-Yet-Another-Favicon-Downloader/",
+    "updateUrl": "https://raw.githubusercontent.com/navossoc/KeePass-Yet-Another-Favicon-Downloader/master/VERSION",
+    "version": "1.2.5.0",
+    "sha256": "79a0fac0569aa2ec3d40e5678d8e6c6f17a5b98b481f9c8545216599921f55ee",
+    "pluginName": "Yet Another Favicon Downloader"
+  },
+  {
+    "id": "kpfaviconex",
+    "title": "KeePassFaviconExtractor",
+    "shortdesc": "Download and store website favicons.",
+    "authors": [
+      "Zeynel Öztürk"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KeePassFaviconExtractor is a plugin for KeePass 2.x that allows extracting website favicons and setting them as entry icons. Multiple discovery methods are supported.",
+    "similar": [
+      "icondashb",
+      "faviconimp",
+      "yafd"
+    ],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/zeynelozturk/KeepassFaviconExtractor/releases/latest/download/KeepassFaviconExtractor-{major}.{minor}.{patch}.{revision}.zip",
+    "website": "https://github.com/zeynelozturk/KeepassFaviconExtractor",
+    "version": "1.1.5.0",
+    "sha256": "e276f7244a56b52638e6d3cab1ae551c6a445e7cb90f610897e3ff10300f2d70",
+    "pluginName": "Favicon Extractor"
+  },
+  {
+    "id": "exeiconpicker",
+    "title": "ExeIconPicker",
+    "shortdesc": "Imports icons from Windows executables.",
+    "authors": [
+      "Eveldee"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "ExeIconPicker lets you grab an icon from a Windows executable file (.exe), a library (.dll) or an icon file (.ico) and use it as an entry or group icon.",
+    "similar": [],
+    "group": "Import",
+    "sourceCode": null,
+    "download": "https://github.com/Eveldee/KeePass-ExeIconPicker/releases/latest/download/ExeIconPicker.plgx",
+    "website": "https://github.com/Eveldee/KeePass-ExeIconPicker",
+    "updateUrl": "https://raw.githubusercontent.com/Eveldee/KeePass-ExeIconPicker/master/Version.txt",
+    "version": "1.2.0.0",
+    "sha256": "1c0d7980cc5baf04fbf520e7e3265064da3b1ed228ab9f2848279420dfc48f60",
+    "pluginName": "ExeIconPicker"
+  },
+  {
+    "id": "keeoldfmt",
+    "title": "KeeOldFormatExport",
+    "shortdesc": "Export to old KeePass file formats.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for exporting data to old KeePass file formats. Supported formats are KeePass KDB (1.23) and KeePass KDBX (2.19).",
+    "note": "For opening/importing old files, no plugin is required.\nKeePass is fully backward compatible.",
+    "similar": [],
+    "group": "Export",
+    "sourceCode": "https://keepass.info/extensions/v2/keeoldfmt/KeeOldFormatExport-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/keeoldfmt/KeeOldFormatExport-{major}.{minor}.zip",
+    "website": null,
+    "version": "1.2",
+    "sha256": "b6a9732f86ee10481a60bfb12522434170f4722d4bd6b615b9c1dbc73ed3a0ef",
+    "pluginName": "KeeOldFormatExport"
+  },
+  {
+    "id": "kdbxlite",
+    "title": "KdbxLite",
+    "shortdesc": "Creates lite database files.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin creates lite database files. Every time you save a '*.kdbx' file, the plugin creates a '*.lite.kdbx' file (in the same directory) that contains everything except entry attachments.",
+    "similar": [],
+    "group": "Export",
+    "sourceCode": "https://keepass.info/extensions/v2/kdbxlite/KdbxLite-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/kdbxlite/KdbxLite-{major}.{minor}.zip",
+    "website": null,
+    "version": "1.2",
+    "sha256": "bedb50950c0126bfa6e697e44313f4a38a6c0ec54cb005014619e3f6321e9d76",
+    "pluginName": "KdbxLite"
+  },
+  {
+    "id": "secexch",
+    "title": "SecExchange",
+    "shortdesc": "Send entries via Secure Exchanges.",
+    "authors": [
+      "Secure Exchanges"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to conveniently send KeePass entries via Secure Exchanges.",
+    "similar": [],
+    "group": "Export",
+    "sourceCode": null,
+    "download": "https://www.secure-exchanges.com/plugin/keepass/Keepass.{major}.{minor}.{patch}.{revision}.zip",
+    "website": "https://www.secure-exchanges.com/downloads",
+    "version": "1.2.0.0",
+    "sha256": "12e9a08eb177aa285159abc94983b8eab380d9d8e10a2775a39eb50c19c80eb5",
+    "pluginName": "Secure Exchanges Plugin"
+  },
+  {
+    "id": "seclave",
+    "title": "Seclave Plugin",
+    "shortdesc": "Export to Seclave password manager device.",
+    "authors": [
+      "Seclave AB"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds functionality for exporting KeePass entries to a Seclave Password Manager. It supports both export of all entries or a selected group of entries.\nSeclave Password Manager is a key ring size device for secure and convenient storing of passwords and crypto keys.",
+    "similar": [],
+    "group": "Export",
+    "sourceCode": "https://github.com/seclave/seclave_keepassplugin",
+    "download": "https://github.com/seclave/seclave_keepassplugin/releases/latest/download/SeclavePlugin.plgx",
+    "website": "https://www.seclave.se/",
+    "updateUrl": "https://raw.githubusercontent.com/seclave/seclave_keepassplugin/main/version.txt",
+    "version": "3.0.1",
+    "sha256": "1b98341753fd059ec5422a115257da6012c7df11a8fe5abc30bd620ae7d61c0b",
+    "pluginName": "SeclavePlugin"
+  },
+  {
+    "id": "simpleselexp",
+    "title": "SimpleSelectionExport",
+    "shortdesc": "Export to flat text files.",
+    "authors": [
+      "Mark Szymanski"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows you to export basic entry information to flat text files (for instance TXT and CSV). It is useful when you want to send a quick overview of an arbitrary set of entries to parties who are not using KeePass.",
+    "note": "KeePass has a built-in command for exporting selected entries to\ncertain formats (e.g. CSV): after selecting the entries, click on\nthe menu item 'Entry' → 'Data Exchange' → 'Export Entry'.\nThe plugin provides support for additional formats.",
+    "similar": [],
+    "group": "Export",
+    "sourceCode": null,
+    "download": "https://github.com/markjszy/SimpleSelectionExport/releases/latest/download/SimpleSelectionExport.zip",
+    "website": "https://github.com/markjszy/SimpleSelectionExport",
+    "version": "0.1",
+    "sha256": "095892ce17f26583da435ae3ded85c1858ab128946a321c963894b0411f0facd",
+    "pluginName": "SimpleSelectionExport"
+  },
+  {
+    "id": "thevault",
+    "title": "TheVaultExport",
+    "shortdesc": "Export to The Vault CSV files.",
+    "authors": [
+      "Bruce"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for exporting KeePass entries to a CSV file readable by The Vault.",
+    "similar": [],
+    "group": "Export",
+    "sourceCode": "https://keepass.info/extensions/v2/thevault/TheVaultExport-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/thevault/TheVaultExport-{major}.{minor}.zip",
+    "website": null,
+    "version": "2.7",
+    "sha256": "d07d4d2e107fdfa28305e9306d08187f4fd940222545ba097951a92a16ae4e95",
+    "pluginName": "theVaultcsvFormat"
+  },
+  {
+    "id": "mswifi",
+    "title": "MSWifiPlugin",
+    "shortdesc": "Exchange wireless connection information.",
+    "authors": [
+      "Christopher R. Nerz"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to import wireless connection information saved in Windows into KeePass and afterwards to export this information back to Windows. This can be used to back up existing wireless connections or to transfer them from one system to another.",
+    "similar": [],
+    "group": "Import & Export",
+    "sourceCode": null,
+    "download": "https://raw.githubusercontent.com/elgesl/keepass-mswifiimport/master/MSWifiImportPlugin.dll",
+    "website": "https://elgesl.github.io/keepass-mswifiimport/",
+    "updateUrl": "https://raw.githubusercontent.com/elgesl/keepass-mswifiimport/master/VersionsInfo.txt",
+    "version": "0.2.0.2",
+    "sha256": "5092fd43b3ee61b21bc0963bea324b80b36b85f9c0bddcc3950d1e64158ba23c",
+    "pluginName": "MSWifiImportPlugin"
+  },
+  {
+    "id": "keeautoexec",
+    "title": "KeeAutoExec",
+    "shortdesc": "Automatically opens additional databases.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to automatically open additional databases when opening a database.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": "https://keepass.info/extensions/v2/keeautoexec/KeeAutoExec-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/keeautoexec/KeeAutoExec-{major}.{minor}.zip",
+    "website": null,
+    "version": "2.6",
+    "sha256": "65b998deadeb954233f9a4f195906840bd7620a02e559a6dfb7ffb6732c5d87b",
+    "pluginName": "KeeAutoExec"
+  },
+  {
+    "id": "keelocker",
+    "title": "KeeLocker",
+    "shortdesc": "Opens BitLocker volumes.",
+    "authors": [
+      "Sylvain Guglielmi"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin opens BitLocker volumes.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/Gugli/KeeLocker/releases/latest/download/KeeLocker.plgx",
+    "website": "https://github.com/Gugli/KeeLocker",
+    "updateUrl": "https://raw.githubusercontent.com/Gugli/KeeLocker/main/VersionInfo.txt",
+    "version": "1.6",
+    "sha256": "bc03ed488e118bbe2f3f2c0d89bfd19842a3e7d9059c16292ec6729f510e095c",
+    "pluginName": "KeeLocker"
+  },
+  {
+    "id": "timech",
+    "title": "KeePassTimestampChanger",
+    "shortdesc": "Allows to change timestamps.",
+    "authors": [
+      "Janis Estelmann"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides a dialog that allows to change the timestamps of an entry.",
+    "note": "Warning:\nKeePass' synchronization depends on correct timestamps.\nWhen changing timestamps using the plugin, synchronization may not work\nas expected anymore (e.g. entries may be overwritten by older copies).",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/JanisEst/KeePassTimestampChanger/releases/latest/download/KeePassTimestampChanger.plgx",
+    "website": "https://github.com/JanisEst/KeePassTimestampChanger",
+    "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassTimestampChanger/master/keepass.version",
+    "version": "1.0.2",
+    "sha256": "ec1d408ae7532dbc8b91f684f0b20e2e02d16f6ff18c0a7158512a7a9b309f2c",
+    "pluginName": "KeePassTimestampChanger"
+  },
+  {
+    "id": "keeplastentry",
+    "title": "KeepLastEntry",
+    "shortdesc": "Remembers the last entry selection.",
+    "authors": [
+      "Artyom Zhurkin"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin remembers and restores the last entry selection when opening a database.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/ArtyoZ/KeepLastEntry/releases/latest/download/KeepLastEntry.plgx",
+    "website": "https://github.com/ArtyoZ/KeepLastEntry",
+    "updateUrl": "https://raw.githubusercontent.com/ArtyoZ/KeepLastEntry/main/KeepLastEntry-version.txt",
+    "version": "1.0.0",
+    "sha256": "d2ddba4993a99a5525a2bcc7e0b1144c3c99bf3d0ae712057da6955339e07ab0",
+    "pluginName": "KeepLastEntry"
+  },
+  {
+    "id": "ioprotocolext",
+    "title": "IOProtocolExt",
+    "shortdesc": "Adds support for SCP, SFTP and FTPS.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for loading/saving files from/to servers via SCP, SFTP and FTPS.\nKeePass can handle FTP by default (using classes of the .NET framework). However, this plugin replaces the FTP handler to use WinSCP instead. So, if you have problems with the .NET FTP classes, installing IOProtocolExt might solve them.\nDue to its usage of WinSCP, the IOProtocolExt plugin only works on Windows. If you are using Linux, consider other plugins (like SftpSync) instead.",
+    "similar": [],
+    "group": "I/O & Synchronization",
+    "sourceCode": "https://keepass.info/extensions/v2/ioprotocolext/IOProtocolExt-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/ioprotocolext/IOProtocolExt-{major}.{minor}.zip",
+    "website": null,
+    "version": "1.17",
+    "sha256": "c82aee795b99a5e899162536a73bda1f065ec20ef886b02d2fc5b28038fd309a",
+    "pluginName": "IOProtocolExt"
+  },
+  {
+    "id": "sftpsync",
+    "title": "SftpSync",
+    "shortdesc": "Adds support for SFTP and SCP.",
+    "authors": [
+      "Vitaly Burkut"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for loading/saving files from/to servers via SFTP and SCP.",
+    "note": "The IOProtocolExt plugin also adds\nsupport for SFTP/SCP and additionally supports FTPS, but it only works\non Windows (in contrast to the SftpSync plugin).",
+    "similar": [],
+    "group": "I/O & Synchronization",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/keepass-sftp-sync/files/{major}.{minor}/SftpSync.plgx/download",
+    "website": "https://sourceforge.net/projects/keepass-sftp-sync/",
+    "version": "1.1",
+    "sha256": "5d92b4c06950fa1c2e8b22109b43ee194baab85ca39caf8a3bcf0ee5501a31ac",
+    "pluginName": "SftpSync"
+  },
+  {
+    "id": "sftpsync_fork",
+    "title": "SftpSync (fork)",
+    "authors": [
+      "Shellster"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin adds support for loading/saving files from/to servers via SFTP and SCP.\nwith updated SSH.NET library, configurable connection timeout, etc.",
+    "note": "The IOProtocolExt plugin also adds\nsupport for SFTP/SCP and additionally supports FTPS, but it only works\non Windows (in contrast to the SftpSync plugin).",
+    "similar": [],
+    "group": "I/O & Synchronization",
+    "sourceCode": null,
+    "download": "https://github.com/shellster/keepass-sftp-sync/releases/latest/download/SftpSync.plgx",
+    "website": "https://github.com/shellster/keepass-sftp-sync",
+    "updateUrl": "https://raw.githubusercontent.com/shellster/keepass-sftp-sync/master/version.txt",
+    "version": "2.4.1",
+    "sha256": "3b109a5199f1088a1d0e28b73d31186b5ad4053a8ff21104ea457e817301d2b4",
+    "pluginName": "SftpSync"
+  },
+  {
+    "id": "kp2fachecker",
+    "title": "KP2faChecker",
+    "shortdesc": "Displays whether a website supports 2FA.",
+    "authors": [
+      "tiuub"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin provides a column in the main entry list and a form that display whether a website supports two-factor authentication (2FA).",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/tiuub/KP2faChecker/releases/latest/download/KP2faChecker.plgx",
+    "website": "https://github.com/tiuub/KP2faChecker",
+    "updateUrl": "https://raw.githubusercontent.com/tiuub/KP2faChecker/master/VERSION",
+    "version": "1.1.1",
+    "sha256": "ff82471636f6a23da9aa1c4178ec5eb82aec672c9a128918feff7175a294b5c9",
+    "pluginName": "KP2faChecker"
+  },
+  {
+    "id": "kpentrytemplates",
+    "title": "KPEntryTemplates",
+    "shortdesc": "Allows to design new entry types based on templates.",
+    "authors": [
+      "Mitch Capper"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KPEntryTemplates is a plugin that is supposed to make it easier for KeePass to be used for storing additional things than web logins and extend the templating system.\nThe primary interface for the plugin is an extra tab that shows up in the 'Add Entry' form. By default going to the tab on a new entry will present you with one of two buttons, 'Init As Template' or 'Set Template Parent'. 'Init As Template' marks the entry as a template, and shows the GUI builder interface on the tab. Once you have a template set up, you can create entries based on it.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/mitchcapper/KPEntryTemplates/releases/latest/download/KPEntryTemplates.plgx",
+    "website": "https://github.com/mitchcapper/KPEntryTemplates",
+    "version": "8.0",
+    "sha256": "9fd0e73fa2d3eab0931bddb1494ec32fd61d614dc874b83251cf9eab73440932",
+    "pluginName": "Entry Templates for KeePass"
+  },
+  {
+    "id": "kpenhlistview",
+    "title": "KPEnhancedListView",
+    "shortdesc": "Extends the KeePass entry list.",
+    "authors": [
+      "Frank Glaser"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KPEnhancedListView extends the entry list in the KeePass main window. It adds inline editing and the ability to double-click the empty list view area to add a new entry.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://raw.githubusercontent.com/betonme/kpenhancedlistview/master/KPEnhancedListview/Build/Release/KPEnhancedListview.plgx",
+    "website": "https://github.com/betonme/kpenhancedlistview",
+    "updateUrl": "https://raw.githubusercontent.com/betonme/kpenhancedlistview/master/KPEnhancedListview/VersionInformation.txt",
+    "version": "1.0.0.0",
+    "sha256": "64201e0ed0c7384b67becceb87f2fc437b1d402ec80df27116a3a8d98c86caa9",
+    "pluginName": "KPEnhancedListview"
+  },
+  {
+    "id": "kpenhentryview",
+    "title": "KPEnhancedEntryView",
+    "shortdesc": "Extends the KeePass details view.",
+    "authors": [
+      "Alex Vallat"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KPEnhancedEntryView extends the details view in the KeePass main window. All fields (standard and custom strings) are shown in a grid view, field values (and names for custom strings) are in-place editable, attachments can be dragged and dropped to and from files in Windows File Explorer, metadata properties are shown on a separate tab, and the original textual details view is still available on another tab.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/kpenhentryview/files/v{major}.{minor}.{patch}/KPEnhancedEntryView-v{major}.{minor}.{patch}.zip/download",
+    "website": "https://sourceforge.net/projects/kpenhentryview/",
+    "version": "2.7.1",
+    "sha256": "aff3e565fdbd48991f81d4fd1bb35465949d096b9c7f647bbbd7229b5801fa62",
+    "pluginName": "KPEnhancedEntryView"
+  },
+  {
+    "id": "kpfieldsadmin",
+    "title": "KPFieldsAdminConsole",
+    "shortdesc": "Get statistics and perform bulk operations on fields.",
+    "authors": [
+      "Jareth Lomson"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KPFieldsAdminConsole is a KeePass plugin to get some statistics and perform bulk operations on fields.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://sourceforge.net/projects/kpfieldsadminconsole/files/v{major}.{minor}.{patch}/FieldsAdminConsole.plgx/download",
+    "website": "https://sourceforge.net/projects/kpfieldsadminconsole/",
+    "version": "0.2.0",
+    "sha256": "4ba7daa94627a2368096e70a2d79904b273767f3dec79b9d646bdf05af18421e",
+    "pluginName": "Fields Admin Console"
+  },
+  {
+    "id": "kplauncher",
+    "title": "KPLauncher",
+    "shortdesc": "Runs KeePass for a specific architecture.",
+    "authors": [
+      "Dominik Reichl"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "By default, KeePass runs natively on most operating systems (i.e. without compatibility layer and without emulation). However, there are special situations where it may be necessary to run KeePass for a different architecture (with compatibility layer or with emulation). For example, if you have an ARM64 operating system and want to use an old plugin that is available only for x64, you need to run KeePass as x64 process (with emulation). KPLauncher allows this.\nKPLauncher can run KeePass as x86 (x86-32), x64 (x86-64) or ARM64 (AArch64) process, provided that the operating system supports it.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": "https://keepass.info/extensions/v2/kplauncher/KPLauncher-{major}.{minor}-Source.zip",
+    "download": "https://keepass.info/extensions/v2/kplauncher/KPLauncher-{major}.{minor}.zip",
+    "website": null,
+    "version": "1.2",
+    "sha256": "e079c79b4cf9f0af79e1af916e002b9ceb2969b3546e3e17789e6a123d28fa58"
+  },
+  {
+    "id": "minlock",
+    "title": "MinLock",
+    "shortdesc": "Keeps a minimized KeePass locked.",
+    "authors": [
+      "TLHobbes"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "MinLock keeps a minimized KeePass locked (re-locks almost immediately after it becomes unlocked, as long as it is still minimized).\nThis happens to be the case when KeePass is locked and minimized and then its global auto-type feature is used, which can unlock KeePass and leave it unlocked.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://www.codeproject.com/articles/MinLock-a-KeePass-2-x-Plugin-to-keep-minimized-Kee"
+  },
+  {
+    "id": "notesfontsel",
+    "title": "NotesFontSelector",
+    "shortdesc": "Allows to change the notes font.",
+    "authors": [
+      "Rookiestyle"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows you to select the font that is used for an entry's notes.",
+    "note": "Without this plugin, KeePass uses the default graphical user interface (GUI) font\nfor the notes (which is also used by most other controls).\nThis font can be changed in the operating system settings.\nFor details, see the FAQ item\n'How to change the GUI font (size)?'.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": "https://github.com/Rookiestyle/NotesFontSelector/releases/latest/download/NotesFontSelector.plgx",
+    "website": "https://github.com/Rookiestyle/NotesFontSelector",
+    "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/NotesFontSelector/master/version.info",
+    "version": "1.1",
+    "sha256": "86fd736c85ac90d8cb345f4ba93948c400e60233cd34a7c01f6b16cf8a5e0c4d",
+    "pluginName": "Notes Font Selector"
+  },
+  {
+    "id": "notessearch",
+    "title": "NotesSearch",
+    "shortdesc": "Allows to search in the current entry notes.",
+    "authors": [
+      "Gerd Besch"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows to search in the notes of the currently selected entry.",
+    "similar": [],
+    "group": "Utilities",
+    "sourceCode": null,
+    "download": null,
+    "website": "https://besch-it.com/keepass-notes-search-plugin-innerhalb-der-kommentare-suchen-search-within-notes-field/"
+  },
+  {
+    "id": "qrcodegen",
+    "title": "QrCodeGenerator",
+    "shortdesc": "Displays passwords as QR codes.",
+    "authors": [
+      "Oliver Salzburg"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin can display passwords as QR codes.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": "https://keepass.info/extensions/v2/qrcodegen/QrCodeGenerator-{major}.{minor}.{patch}-Source.rar",
+    "download": "https://keepass.info/extensions/v2/qrcodegen/QrCodeGenerator-{major}.{minor}.{patch}.zip",
+    "website": null,
+    "version": "2.0.12",
+    "sha256": "72f8fc4c85f0db438549b7b830e133b27857c60aecd53eca8476937bfb4bfc51",
+    "pluginName": "QR Code Generator"
+  },
+  {
+    "id": "qrcodeview",
+    "title": "KeePassQRCodeView",
+    "shortdesc": "Displays entry fields as QR codes.",
+    "authors": [
+      "Janis Estelmann"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "KeePassQRCodeView is a plugin for KeePass 2.x which shows QR codes for entry fields. These codes can be scanned to copy the encoded data to the scanner (smartphone, ...).",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/JanisEst/KeePassQRCodeView/releases/latest/download/KeePassQRCodeView.plgx",
+    "website": "https://github.com/JanisEst/KeePassQRCodeView",
+    "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassQRCodeView/master/keepass.version",
+    "version": "1.1.0",
+    "sha256": "5589badfb30281e3bbe6a0046c95f0d6fd2efe6c2a4d0e117d78985bca12b651",
+    "pluginName": "KeePassQRCodeView"
+  },
+  {
+    "id": "kppinentry",
+    "title": "KeePassPinEntry",
+    "shortdesc": "Responds to GPG PinEntry requests.",
+    "authors": [
+      "Dustin H"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "This plugin allows KeePass to respond to GPG PinEntry requests for you.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://github.com/djherbis/keepass-pinentry/releases/latest/download/KeepassPinentry.dll",
+    "website": "https://github.com/djherbis/keepass-pinentry",
+    "version": "1.0.1",
+    "sha256": "fa951d7dbcb214d62dd927aa615038074eb7201ab308f037da21726e8b9fdc84",
+    "pluginName": "KeepassPinentry"
+  },
+  {
+    "id": "keeagent",
+    "title": "KeeAgent",
+    "shortdesc": "Adds SSH agent support to KeePass.",
+    "authors": [
+      "David Lechner"
+    ],
+    "language": [
+      "English"
+    ],
+    "description": "The KeeAgent plugin adds SSH agent support to KeePass. It emulates Pageant.",
+    "similar": [],
+    "group": "Integration & Transfer",
+    "sourceCode": null,
+    "download": "https://lechnology.com/wp-content/uploads/2024/05/KeeAgent_v{major}.{minor}.{patch}.zip",
+    "website": "https://lechnology.com/software/keeagent/",
+    "version": "0.13.8",
+    "sha256": "68d46dd6537d3d1aaaee20e99c76c8ab772ca6b2b10b90981f31f7e8c292a376",
+    "pluginName": "KeeAgent"
+  }
+]
