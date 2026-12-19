@@ -8,6 +8,13 @@ It collects the plugin information from the official [KeePass plugin page](https
 ## Output
 The result is a single file, [plugins.json](https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/plugins.json), containing all plugins in a normalized, machine-readable format.
 
+### Authenticity
+`plugins.json` is only written by the [update workflow](.github/workflows/updatePlugins.yaml), which builds it from keepass.info and the plugins' project pages and signs every version with a [GitHub artifact attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations). Each run first verifies the existing file, so a manually modified one fails the run. To verify a copy:
+
+```sh
+gh attestation verify plugins.json -R CennoxX/KeePass-Plugin-Index --signer-workflow CennoxX/KeePass-Plugin-Index/.github/workflows/updatePlugins.yaml
+```
+
 ---
 
 ## Plugin structure
