@@ -522,7 +522,10 @@
     "group": "Import",
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/pwm2keypass/files/pwm2keepass.plgx/download",
-    "website": "https://sourceforge.net/projects/pwm2keypass/"
+    "website": "https://sourceforge.net/projects/pwm2keypass/",
+    "sha256": "f7c4487960d4bde43feccc76f6e7b67659b2c41ff3c1994eb98f43ac51cd3b5f",
+    "version": "1.0.0.0",
+    "pluginName": "pwm2keepass"
   },
   {
     "id": "safeincloud",
@@ -1635,7 +1638,9 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/tcad-kp2/files/TrueCrypt%20AutoDismount%20v.%20{major}.{minor}.{patch}.{revision}/TrueCryptAutoDismount.plgx/download",
     "website": "https://sourceforge.net/projects/tcad-kp2/",
-    "version": "1.0.0.1"
+    "version": "1.0.0.1",
+    "sha256": "0fa6651eb82c1efaabe496f505e4cecc00fa7be219d6dee9db1eca28c0b3c5ff",
+    "pluginName": "TrueCrypt AutoDismount"
   },
   {
     "id": "tcauto_veracrypt",
@@ -2424,7 +2429,9 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/editentrygroup/files/v{major}.{minor}/EditEntryGroup-v{major}.{minor}.zip/download",
     "website": "https://sourceforge.net/projects/editentrygroup/",
-    "version": "0.3"
+    "version": "0.3",
+    "sha256": "9abe4dd8523dff5a8c9ead9f51eef8212fd9475fe86f7396820053be4c40a4c5",
+    "pluginName": "EditEntryGroup"
   },
   {
     "id": "extendsel",
