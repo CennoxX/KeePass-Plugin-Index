@@ -765,8 +765,8 @@
     "download": "https://github.com/KeePassFerry/KeePassFerry/releases/latest/download/KeePassFerry-Plugin-{major}.{minor}.{patch}.zip",
     "website": "https://github.com/KeePassFerry/KeePassFerry",
     "updateUrl": "https://raw.githubusercontent.com/KeePassFerry/KeePassFerry/main/version.txt",
-    "version": "1.0.51",
-    "sha256": "f4bc87b7fcf51e176b3ba207d93b075f57d53a583232d94bd5f1cc071843a3ed",
+    "version": "1.0.56",
+    "sha256": "5628f47f0ed094ff52524d3cddc93a2a676177f51b5f4a999c007ccf2e2cf770",
     "pluginName": "KeePassFerry"
   },
   {
