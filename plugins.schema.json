@@ -123,6 +123,10 @@
             { "type": "null" }
           ]
         },
+        "license": {
+          "description": "License of the plugin: SPDX id (several joined by \" OR \"), NOASSERTION if the license is not recognized, or the license name.",
+          "anyOf": [{ "type": "string", "minLength": 1, "$ref": "#/$defs/singleLine" }, { "type": "null" }]
+        },
         "icon": {
           "description": "Plugin icon (PNG).",
           "type": "object",

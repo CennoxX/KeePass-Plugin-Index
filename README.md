@@ -37,6 +37,7 @@ Each plugin in `plugins.json` looks like this:
   "version": "1.0.0",
   "pluginName": "Example Plugin",
   "sha256": "3f2a…",
+  "license": "MIT",
   "icon": {
     "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/exampleplugin.png",
     "sha256": "9b1c…",
@@ -65,6 +66,7 @@ Each plugin in `plugins.json` looks like this:
 | pluginName  | Name KeePass shows for the installed plugin (Tools → Plugins) |
 | sha256      | SHA-256 of the download file for `version` |
 | note        | Note or warning about the plugin |
+| license     | License of the plugin as SPDX id, from GitHub or SourceForge (`NOASSERTION`: not recognized) |
 | icon        | Plugin icon: `file` (PNG URL), `sha256`, `license`, `author` (see [Icons](#icons)) |
 
 Required are `id`, `title` and at least one of `download` and `website`. `download` and `sourceCode` may contain the placeholders `{major}`, `{minor}`, `{patch}` and `{revision}`, which are filled in from `version` (then required).

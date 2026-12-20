@@ -253,7 +253,7 @@ async function keepUnreachable(plugins, previousFile) {
     if (plugin.noData) {
       delete plugin.noData;
       // the file data only belongs to the previous download
-      var keys = ["website", "sourceCode", "updateUrl"];
+      var keys = ["website", "sourceCode", "updateUrl", "license"];
       if (!plugin.download || plugin.download == old?.download)
         keys.push("download", "version", "sha256", "pluginName");
       for (var key of keys)
@@ -495,7 +495,7 @@ async function enrichGitHubData(plugin) {
   if (githubRepo) {
     var repo = githubRepo.replace(/^https:\/\/(?:www\.)?github\.com\/([^/]+\/[^/#]+).*$/, "$1");
     repo = repo.includes("github.io") ? repo.replace(/^https:\/\/([^.]+)\.github\.io\/([^/]+)\/?$/, "$1/$2") : repo;
-    var { default_branch } = await fetchGitHubApi(`https://api.github.com/repos/${repo}`);
+    var { default_branch, license } = await fetchGitHubApi(`https://api.github.com/repos/${repo}`);
     if (!default_branch)
     {
       // Only a missing repository is a dead link; a GitHub Pages site
@@ -506,6 +506,8 @@ async function enrichGitHubData(plugin) {
         plugin.sourceCode = null;
       return plugin;
     }
+    // SPDX id of the repository's license; NOASSERTION: a license file GitHub does not recognize
+    plugin.license ??= license?.spdx_id ?? null;
     var { object: { sha } } = await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/refs/heads/${default_branch}`);
     var { tree } = await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/trees/${sha}?recursive=1`);
     var updateUrlPath = findUpdateFilePath(tree);
@@ -532,6 +534,7 @@ async function enrichGitHubData(plugin) {
 async function enrichSourceForgeData(plugin) {
   if (plugin.website?.includes("sourceforge.net/projects")) {
     plugin.download = plugin.website.replace(/\/?$/, "/") + "files/latest/download";
+    plugin.license ??= await getSourceForgeLicense(plugin.website);
     var resp = await fetch(plugin.website.replace(/\/?$/, "/") + "rss?path=/").then(response => response.text());
     var doc = new DOMParser().parseFromString(resp, "text/html");
     // Newest plugin file (feed is newest first); skip source archives, since
@@ -547,6 +550,46 @@ async function enrichSourceForgeData(plugin) {
     }
   }
   return plugin;
+}
+
+/** SourceForge license names (project metadata) as SPDX ids */
+const SOURCEFORGE_LICENSES = {
+  "GNU General Public License version 2.0 (GPLv2)": "GPL-2.0",
+  "GNU General Public License version 3.0 (GPLv3)": "GPL-3.0",
+  "GNU Library or Lesser General Public License version 2.0 (LGPLv2)": "LGPL-2.0",
+  "GNU Library or Lesser General Public License version 3.0 (LGPLv3)": "LGPL-3.0",
+  "GNU Affero General Public License v3": "AGPL-3.0",
+  "MIT License": "MIT",
+  "BSD License": "BSD-3-Clause",
+  "Apache License V2.0": "Apache-2.0",
+  "Mozilla Public License 2.0 (MPL 2.0)": "MPL-2.0",
+  "Mozilla Public License 1.1 (MPL 1.1)": "MPL-1.1",
+  "Eclipse Public License": "EPL-1.0",
+  "Microsoft Public License": "MS-PL",
+  "Common Development and Distribution License": "CDDL-1.0",
+  "Creative Commons Attribution License": "CC-BY-4.0",
+  "Creative Commons Attribution Non-Commercial License V2.0": "CC-BY-NC-2.0",
+  "zlib/libpng License": "Zlib",
+  "Public Domain": "LicenseRef-PublicDomain"
+};
+
+/** License of a SourceForge project: SPDX id, the license name if unknown, or null. */
+async function getSourceForgeLicense(website) {
+  var project = website.match(/sourceforge\.net\/projects\/([^/#?]+)/)?.[1];
+  if (!project)
+    return null;
+  try {
+    var resp = await fetch(`https://sourceforge.net/rest/p/${project}`, { signal: AbortSignal.timeout(30000) });
+    if (!resp.ok) {
+      await resp.body?.cancel();
+      return null;
+    }
+    var names = (await resp.json()).categories?.license?.map(l => l.fullname) ?? [];
+    var ids = names.map(n => SOURCEFORGE_LICENSES[n] ?? n);
+    return ids.length ? ids.join(" OR ") : null;
+  } catch {
+    return null;
+  }
 }
 
 /**
