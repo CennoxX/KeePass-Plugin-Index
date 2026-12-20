@@ -122,6 +122,18 @@
             { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
             { "type": "null" }
           ]
+        },
+        "icon": {
+          "description": "Plugin icon (PNG).",
+          "type": "object",
+          "required": ["file", "sha256", "license", "author"],
+          "additionalProperties": false,
+          "properties": {
+            "file": { "description": "URL of the PNG file.", "$ref": "#/$defs/url" },
+            "sha256": { "description": "SHA-256 (hex) of the PNG file.", "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+            "license": { "description": "SPDX identifier of the icon's license, NOASSERTION if unknown.", "type": "string", "minLength": 1, "$ref": "#/$defs/singleLine" },
+            "author": { "description": "Author or rights holder of the icon.", "type": "string", "minLength": 1, "$ref": "#/$defs/singleLine" }
+          }
         }
       },
       "anyOf": [

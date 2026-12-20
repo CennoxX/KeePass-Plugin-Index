@@ -31,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: run deno script
-        run: deno run --allow-net --allow-write --allow-env --allow-read=plugins.json .github/scripts/loadPlugins.js
+        run: deno run --allow-net --allow-write --allow-env --allow-read=plugins.json,icons .github/scripts/loadPlugins.js
         env:
           GITHUB_PAT: ${{secrets.PAT}}
 

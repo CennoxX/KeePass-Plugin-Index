@@ -36,7 +36,13 @@ Each plugin in `plugins.json` looks like this:
   "updateUrl": "https://example.com/version.txt",
   "version": "1.0.0",
   "pluginName": "Example Plugin",
-  "sha256": "3f2a…"
+  "sha256": "3f2a…",
+  "icon": {
+    "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/exampleplugin.png",
+    "sha256": "9b1c…",
+    "license": "MIT",
+    "author": "Author Name"
+  }
 }
 ```
 
@@ -59,6 +65,7 @@ Each plugin in `plugins.json` looks like this:
 | pluginName  | Name KeePass shows for the installed plugin (Tools → Plugins) |
 | sha256      | SHA-256 of the download file for `version` |
 | note        | Note or warning about the plugin |
+| icon        | Plugin icon: `file` (PNG URL), `sha256`, `license`, `author` (see [Icons](#icons)) |
 
 Required are `id`, `title` and at least one of `download` and `website`. `download` and `sourceCode` may contain the placeholders `{major}`, `{minor}`, `{patch}` and `{revision}`, which are filled in from `version` (then required).
 
@@ -76,5 +83,8 @@ Required are `id`, `title` and at least one of `download` and `website`. `downlo
 
 To check a file locally: `deno run --allow-read .github/scripts/validatePlugins.js plugins.json`
 
+## Icons
+[icons/](icons) holds a PNG icon for each plugin, [icons/icons.json](icons/icons.json) the license and author of each icon (`NOASSERTION`: unknown). The update workflow adds them as `icon` to `plugins.json`.
+
 ## License
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE). This does not apply to the icons in [icons/](icons), see [Icons](#icons).

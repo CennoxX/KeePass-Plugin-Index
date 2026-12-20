@@ -7,6 +7,7 @@ async function main() {
   var plugins = extractPlugins(doc);
   plugins = await enrichPluginData(plugins);
   plugins = await keepUnreachable(plugins, "plugins.json");
+  plugins = await addIcons(plugins, "icons");
   if (!plugins.length)
     throw new Error("No plugins found.");
   await Deno.writeTextFile("plugins.json", JSON.stringify(plugins, null, 2));
@@ -268,6 +269,35 @@ async function keepUnreachable(plugins, previousFile) {
     for (var key of ["download", "version", "sha256", "pluginName", "updateUrl"])
       if (old[key] != null && plugin[key] == null)
         plugin[key] = old[key];
+    return plugin;
+  }));
+}
+
+const ICON_BASE_URL = "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/";
+
+/**
+ * Icons from the repository: icons/icons.json names license and author per
+ * plugin id, the image is icons/<id>.png. The URL and the SHA-256 of the file
+ * go into plugins.json, so the attestation also covers the icons.
+ */
+async function addIcons(plugins, dir) {
+  var list = JSON.parse(await Deno.readTextFile(`${dir}/icons.json`));
+  var ids = new Set(plugins.map(p => p.id));
+  for (var id of Object.keys(list))
+    if (!ids.has(id))
+      console.warn(`icon for unknown plugin ${id}`);
+  return await Promise.all(plugins.map(async plugin => {
+    var info = list[plugin.id];
+    if (!info)
+      return plugin;
+    var bytes = await Deno.readFile(`${dir}/${plugin.id}.png`);
+    var digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    plugin.icon = {
+      file: ICON_BASE_URL + plugin.id + ".png",
+      sha256: [...digest].map(b => b.toString(16).padStart(2, "0")).join(""),
+      license: info.license,
+      author: info.author
+    };
     return plugin;
   }));
 }
@@ -795,7 +825,7 @@ async function getNameFromUpdateUrl(plugin) {
   return pickCandidate(names.map(name => ({ name, isPlugin: true })), plugin);
 }
 
-export { pluginsInFile, pickCandidate, resolveDownloadUrl, enrichPluginName, enrichPluginData, getForks, extractPlugins, keepUnreachable };
+export { addIcons, pluginsInFile, pickCandidate, resolveDownloadUrl, enrichPluginName, enrichPluginData, getForks, extractPlugins, keepUnreachable };
 
 if (import.meta.main)
   main();
