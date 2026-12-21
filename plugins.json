@@ -2496,8 +2496,8 @@
     "download": "https://github.com/WestMc002/KeePass-Fluent-Theme/releases/latest/download/FluentTheme.dll",
     "website": "https://github.com/WestMc002/KeePass-Fluent-Theme",
     "updateUrl": "https://raw.githubusercontent.com/WestMc002/KeePass-Fluent-Theme/main/keepass.version",
-    "version": "1.66",
-    "sha256": "d4b8fad8f26333537393038bd4d8a48da4f2b79026254f1dbc524a98e43554e8",
+    "version": "1.82",
+    "sha256": "6e15f3f8555edef739a7c1ae9ea5771843217a89fbeb4d5afc01012522d589c8",
     "pluginName": "Fluent Theme"
   },
   {
@@ -3348,8 +3348,8 @@
     "sourceCode": null,
     "download": "https://github.com/zeynelozturk/KeepassFaviconExtractor/releases/latest/download/KeepassFaviconExtractor-{major}.{minor}.{patch}.{revision}.zip",
     "website": "https://github.com/zeynelozturk/KeepassFaviconExtractor",
-    "version": "1.1.5.0",
-    "sha256": "e276f7244a56b52638e6d3cab1ae551c6a445e7cb90f610897e3ff10300f2d70",
+    "version": "1.2.4.0",
+    "sha256": "441d8132007a4ae54c917f37d7b92bfefd5ae30f2526347dcef9463a539a1286",
     "pluginName": "Favicon Extractor"
   },
   {
