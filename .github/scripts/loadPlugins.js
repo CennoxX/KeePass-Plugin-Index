@@ -313,6 +313,7 @@ async function isReachable(url) {
 }
 
 async function enrichPluginData(plugins) {
+  await prefetchGitHubRepos(plugins);
   return await Promise.all(plugins.map(async (plugin) => {
     if (plugin.website?.includes("github") || plugin.sourceCode?.includes("github")) {
       try {
@@ -469,16 +470,94 @@ async function isPluginDownload(url) {
 /** The GitHub API gave no answer (rate limit, server error): no data, not a dead link. */
 class GitHubApiError extends Error {}
 
+// GitHub allows at most 100 concurrent requests; more are answered with a
+// secondary rate limit. REST requests therefore wait for one of a few slots.
+var gitHubSlots = 8;
+var gitHubQueue = [];
+
 /** JSON of a GitHub API request; 404 is an answer, other errors throw GitHubApiError. */
 async function fetchGitHubApi(url) {
-  var pat = Deno.env.get("GITHUB_PAT");
-  var resp = await fetch(url, { headers: pat ? { Authorization: `Bearer ${pat}` } : {} });
-  if (!resp.ok && resp.status != 404) {
-    await resp.body?.cancel();
-    throw new GitHubApiError(`GitHub API ${resp.status} for ${url}`);
+  if (gitHubSlots > 0)
+    gitHubSlots--;
+  else
+    await new Promise(resolve => gitHubQueue.push(resolve));
+  try {
+    var pat = Deno.env.get("GITHUB_PAT");
+    var resp = await fetch(url, { headers: pat ? { Authorization: `Bearer ${pat}` } : {} });
+    if (!resp.ok && resp.status != 404) {
+      await resp.body?.cancel();
+      throw new GitHubApiError(`GitHub API ${resp.status} for ${url}`);
+    }
+    return await resp.json();
+  } finally {
+    var next = gitHubQueue.shift();
+    if (next)
+      next();
+    else
+      gitHubSlots++;
   }
-  return await resp.json();
 }
+
+/** "owner/repo" of a plugin's GitHub website or source code, or undefined. */
+function gitHubRepoOf(plugin) {
+  var githubRepo = plugin.website?.includes("github") ? plugin.website : plugin.sourceCode?.includes("github") ? plugin.sourceCode : undefined;
+  if (!githubRepo)
+    return undefined;
+  var repo = githubRepo.replace(/^https:\/\/(?:www\.)?github\.com\/([^/]+\/[^/#]+).*$/, "$1");
+  return repo.includes("github.io") ? repo.replace(/^https:\/\/([^.]+)\.github\.io\/([^/]+)\/?$/, "$1/$2") : repo;
+}
+
+/**
+ * Repository data of the GraphQL prefetch, by lowercase "owner/repo", in the
+ * shape of the REST answers: {full_name, default_branch, sha, license, archived, release}.
+ */
+var gitHubRepos = new Map();
+
+/**
+ * Fetches repository, license and latest release of all GitHub plugins with one
+ * GraphQL query per 50 repositories instead of two REST requests each.
+ * GraphQL needs a token; without one, or for a repository missing here (e.g.
+ * renamed, or a failed query), enrichGitHubData asks the REST API.
+ */
+async function prefetchGitHubRepos(plugins) {
+  var pat = Deno.env.get("GITHUB_PAT");
+  if (!pat)
+    return;
+  var repos = [...new Set(plugins.map(gitHubRepoOf).filter(r => /^[\w.-]+\/[\w.-]+$/.test(r ?? "")))];
+  for (var i = 0; i < repos.length; i += 50) {
+    var part = repos.slice(i, i + 50);
+    var query = "query {\n" + part.map((repo, j) => {
+      var [owner, name] = repo.split("/");
+      return `r${j}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) {
+        nameWithOwner isArchived licenseInfo { spdxId } defaultBranchRef { name target { oid } }
+        latestRelease { publishedAt releaseAssets(first: 100) { nodes { downloadUrl } } } }`;
+    }).join("\n") + "\n}";
+    try {
+      var resp = await fetch("https://api.github.com/graphql", { method: "POST", headers: { Authorization: `Bearer ${pat}` }, body: JSON.stringify({ query }), signal: AbortSignal.timeout(60000) });
+      if (!resp.ok)
+        throw new Error(`HTTP ${resp.status}`);
+      var { data } = await resp.json();
+      part.forEach((repo, j) => {
+        var d = data?.[`r${j}`];
+        if (!d?.defaultBranchRef)
+          return;
+        gitHubRepos.set(repo.toLowerCase(), {
+          full_name: d.nameWithOwner,
+          default_branch: d.defaultBranchRef.name,
+          sha: d.defaultBranchRef.target.oid,
+          license: d.licenseInfo && { spdx_id: d.licenseInfo.spdxId },
+          archived: d.isArchived,
+          release: { published_at: d.latestRelease?.publishedAt, assets: d.latestRelease?.releaseAssets.nodes.map(a => ({ browser_download_url: a.downloadUrl })) },
+        });
+      });
+    } catch (e) {
+      console.warn(`github graphql: ${e.message}, using REST for ${part.length} repositories`);
+    }
+  }
+}
+
+/** URL of a file on a branch, as the contents API's download_url gives it. */
+const rawGitHubUrl = (repo, branch, path) => `https://raw.githubusercontent.com/${repo}/${branch}/${path.split("/").map(encodeURIComponent).join("/")}`;
 
 /**
  * Path of the KeePass update file (".ver", "version.txt", ...) in a repository
@@ -492,11 +571,10 @@ function findUpdateFilePath(tree) {
 }
 
 async function enrichGitHubData(plugin) {
-  var githubRepo = plugin.website?.includes("github") ? plugin.website : plugin.sourceCode?.includes("github") ? plugin.sourceCode : undefined;
-  if (githubRepo) {
-    var repo = githubRepo.replace(/^https:\/\/(?:www\.)?github\.com\/([^/]+\/[^/#]+).*$/, "$1");
-    repo = repo.includes("github.io") ? repo.replace(/^https:\/\/([^.]+)\.github\.io\/([^/]+)\/?$/, "$1/$2") : repo;
-    var { default_branch, license, archived } = await fetchGitHubApi(`https://api.github.com/repos/${repo}`);
+  var repo = gitHubRepoOf(plugin);
+  if (repo) {
+    var prefetched = gitHubRepos.get(repo.toLowerCase());
+    var { full_name, default_branch, sha, license, archived, release } = prefetched ?? await fetchGitHubApi(`https://api.github.com/repos/${repo}`);
     if (!default_branch)
     {
       // Only a missing repository is a dead link; a GitHub Pages site
@@ -511,14 +589,16 @@ async function enrichGitHubData(plugin) {
     plugin.license ??= license?.spdx_id ?? null;
     // an archived repository is no longer developed
     plugin.discontinued = archived === true;
-    var { object: { sha } } = await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/refs/heads/${default_branch}`);
+    // canonical name, e.g. after a rename
+    repo = full_name ?? repo;
+    sha ??= (await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/refs/heads/${default_branch}`)).object.sha;
     var { tree } = await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/trees/${sha}?recursive=1`);
     var updateUrlPath = findUpdateFilePath(tree);
     if (updateUrlPath) {
-      plugin.updateUrl = (await fetchGitHubApi(`https://api.github.com/repos/${repo}/contents/${updateUrlPath}`)).download_url;
+      plugin.updateUrl = rawGitHubUrl(repo, default_branch, updateUrlPath);
     }
     if (!plugin.download) {
-      var release = await fetchGitHubApi(`https://api.github.com/repos/${repo}/releases/latest`);
+      release ??= await fetchGitHubApi(`https://api.github.com/repos/${repo}/releases/latest`);
       var browserDownloadUrls = release.assets?.map(i => i.browser_download_url);
       var zips = browserDownloadUrls?.filter(i => i.endsWith(".zip") && !/source|[-_.]src\b|extension/i.test(i.split("/").pop()));
       plugin.download = browserDownloadUrls?.find(i => i.endsWith(".plgx")) ?? browserDownloadUrls?.find(i => i.endsWith(".dll"))
@@ -526,7 +606,7 @@ async function enrichGitHubData(plugin) {
       if (!plugin.download) {
         var filePath = tree.find(i => i.path.endsWith(".plgx"))?.path ?? tree.find(i => i.path.endsWith(".dll") && !i.path.match(/(^|\/)(References|KeePass|libs?|packages|artifacts|obj)\//i) && !i.path.match(/(^|\/)(KeePass|api-ms-win)[^/]*\.dll$/i))?.path;
         if (filePath) {
-          plugin.download = (await fetchGitHubApi(`https://api.github.com/repos/${repo}/contents/${filePath}`)).download_url;
+          plugin.download = rawGitHubUrl(repo, default_branch, filePath);
         }
       }
     }

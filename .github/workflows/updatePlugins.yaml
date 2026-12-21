@@ -33,7 +33,7 @@ jobs:
       - name: run deno script
         run: deno run --allow-net --allow-write --allow-env --allow-read=plugins.json,icons .github/scripts/loadPlugins.js
         env:
-          GITHUB_PAT: ${{secrets.PAT}}
+          GITHUB_PAT: ${{ secrets.PAT || github.token }}
 
       - name: validate plugins.json
         run: deno run --allow-read=plugins.json,plugins.schema.json .github/scripts/validatePlugins.js
