@@ -68,7 +68,7 @@ Each plugin in `plugins.json` looks like this:
 | pluginName  | Name KeePass shows for the installed plugin (Tools → Plugins) |
 | sha256      | SHA-256 of the download file for `version` |
 | note        | Note or warning about the plugin |
-| license     | License of the plugin as SPDX id: from GitHub or SourceForge, otherwise from the license file or source headers in the download or source archive (`NOASSERTION`: not recognized) |
+| license     | License of the plugin as SPDX id (`NOASSERTION`: not recognized) |
 | released    | Publication date of the download for `version` (`YYYY-MM-DD`) |
 | discontinued | `true` if the plugin is no longer developed |
 | icon        | Plugin icon: `file` (PNG URL), `sha256`, `license`, `author` (see [Icons](#icons)) |

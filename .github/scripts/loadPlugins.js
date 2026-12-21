@@ -342,6 +342,7 @@ async function enrichPluginData(plugins) {
     delete plugin.hints;
     plugin = await enrichVersionData(plugin);
     plugin = await enrichPluginName(plugin);
+    plugin = finishVersionData(plugin);
     plugin = await enrichLicenseFromSource(plugin);
     return plugin;
   }));
@@ -530,7 +531,7 @@ async function prefetchGitHubRepos(plugins) {
       var [owner, name] = repo.split("/");
       return `r${j}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) {
         nameWithOwner isArchived licenseInfo { spdxId } defaultBranchRef { name target { oid } }
-        latestRelease { publishedAt releaseAssets(first: 100) { nodes { downloadUrl } } } }`;
+        latestRelease { tagName name publishedAt releaseAssets(first: 100) { nodes { downloadUrl } } } }`;
     }).join("\n") + "\n}";
     try {
       var resp = await fetch("https://api.github.com/graphql", { method: "POST", headers: { Authorization: `Bearer ${pat}` }, body: JSON.stringify({ query }), signal: AbortSignal.timeout(60000) });
@@ -547,7 +548,7 @@ async function prefetchGitHubRepos(plugins) {
           sha: d.defaultBranchRef.target.oid,
           license: d.licenseInfo && { spdx_id: d.licenseInfo.spdxId },
           archived: d.isArchived,
-          release: { published_at: d.latestRelease?.publishedAt, assets: d.latestRelease?.releaseAssets.nodes.map(a => ({ browser_download_url: a.downloadUrl })) },
+          release: { tag_name: d.latestRelease?.tagName, name: d.latestRelease?.name, published_at: d.latestRelease?.publishedAt, assets: d.latestRelease?.releaseAssets.nodes.map(a => ({ browser_download_url: a.downloadUrl })) },
         });
       });
     } catch (e) {
@@ -614,6 +615,8 @@ async function enrichGitHubData(plugin) {
     if (new RegExp(`github\\.com/${repo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/releases/`, "i").test(plugin.download ?? "")) {
       release ??= await fetchGitHubApi(`https://api.github.com/repos/${repo}/releases/latest`);
       plugin.released ??= release.published_at?.slice(0, 10);
+      // version of the latest release: from the tag ("v1.2", "release-1.2"), else its name
+      plugin.releaseVersion = versionIn(release.tag_name) ?? versionIn(release.name);
     }
   }
   return plugin;
@@ -635,9 +638,8 @@ async function enrichSourceForgeData(plugin) {
       var pubDate = [...doc.querySelectorAll("[url]")].find(i => i.getAttribute("url") == file)?.closest("item")?.querySelector("pubdate")?.textContent;
       if (pubDate && !isNaN(Date.parse(pubDate)))
         plugin.released = new Date(pubDate).toISOString().slice(0, 10);
-      var version = safeDecode(file.replace(/^.*?\/files\//, "")).match(/(\d+(\.\d+){1,3})/)?.[1];
-      if (version)
-        plugin.version = version;
+      // only for the link: the version comes from the plugin file
+      plugin.linkVersion = versionIn(safeDecode(file.replace(/^.*?\/files\//, "")));
     }
   }
   return plugin;
@@ -707,29 +709,65 @@ function templateVersion(url, version) {
   return prefix + rest.replace(new RegExp(`(?:(?<=%[0-9A-Fa-f]{2})|(?<!\\d)(?<!\\d\\.))${escaped}(?!\\d|\\.\\d)`, "g"), template);
 }
 
+const versionIn = text => text?.match(/(\d+(\.\d+){1,3})/)?.[1];
+// decoded, so "v.%201.0" does not read as "201.0"
+const versionInUrl = url => versionIn(safeDecode(url));
+
+/**
+ * Version of the plugin, by the first source that has one:
+ *  1. the plugin's entry in its version file (what KeePass' update check reads)
+ *  2. the latest GitHub release (tag, else name), for a download from it
+ *  3. the file version of the download (see getNameFromDownload), e.g. for
+ *     keepass.info and SourceForge, whose file names often carry a release
+ *     number that differs from the plugin's version
+ *  4. the version in the download's file name (see finishVersionData)
+ */
 async function enrichVersionData(plugin) {
-  // decoded, so "v.%201.0" does not read as "201.0"
-  var version = safeDecode(plugin.download)?.match(/(\d+(\.\d+){1,3})/)?.[1];
-  if (version) {
-    plugin.version ??= version;
-    if (version == safeDecode(plugin.sourceCode)?.match(/(\d+(\.\d+){1,3})/)?.[1]) {
-      plugin.sourceCode = templateVersion(plugin.sourceCode, version);
-    }
-    if (plugin.download?.includes("github.com")) {
-      plugin.download = plugin.download?.replace(/\/releases\/download\/[^/]+/, "/releases/latest/download");
-    }
-    plugin.download = templateVersion(plugin.download, version);
-    return plugin;
+  if (versionInUrl(plugin.download) && plugin.download.includes("github.com")) {
+    // A release tag ("/releases/download/v1.2/Plugin.dll") names the linked
+    // release, not the file, and the link is moved to the latest release:
+    // only a version in the file name describes the download.
+    plugin.download = plugin.download.replace(/\/releases\/download\/[^/]+/, "/releases/latest/download");
   }
+  plugin.linkVersion ??= versionInUrl(plugin.download);
   if (plugin.updateUrl) {
-    var text = await fetch(plugin.updateUrl).then(r => r.text());
-    var match = text.match(/([^:\n]+)\s*:\s*(\d+(?:\.\d+){1,3})/)?.[2];
-    if (match) {
-      plugin.version = match;
+    try {
+      // a version file may list several plugins: take the entry of this one
+      var text = await fetch(plugin.updateUrl).then(r => r.text());
+      var entries = [...text.matchAll(/^\s*([^:\r\n]+?)\s*:\s*v?(\d+(?:\.\d+){1,3})\s*$/gm)].map(m => ({ name: m[1], isPlugin: true, version: m[2] }));
+      plugin.version = pickCandidateObj(entries, plugin)?.version;
+    } catch (e) {
+      console.warn(`version file ${plugin.id}: ${e.message}`);
     }
   }
+  if (plugin.download?.includes("/releases/latest/download/"))
+    plugin.version ??= plugin.releaseVersion;
   return plugin;
 }
+
+/**
+ * Takes the file version if no other source had one, and builds the download
+ * (and source) URL template from the version in the file name if it is the
+ * plugin's version; otherwise the URL stays as it is ("Plugin-2.10.zip" with
+ * file version 1.0).
+ */
+function finishVersionData(plugin) {
+  var link = plugin.linkVersion;
+  if (!plugin.version)
+    plugin.version = (plugin.fileVersion && !(link && sameVersion(plugin.fileVersion, link))) ? plugin.fileVersion : link;
+  if (link && sameVersion(plugin.version, link)) {
+    if (link == versionInUrl(plugin.sourceCode))
+      plugin.sourceCode = templateVersion(plugin.sourceCode, link);
+    plugin.download = templateVersion(plugin.download, link);
+  }
+  delete plugin.linkVersion;
+  delete plugin.releaseVersion;
+  delete plugin.fileVersion;
+  return plugin;
+}
+
+/** True if both name the same version, ignoring trailing ".0" ("1.2" = "1.2.0.0"). */
+const sameVersion = (a, b) => (a ?? "").replace(/(\.0+)+$/, "") == (b ?? "").replace(/(\.0+)+$/, "");
 
 // ---------------------------------------------------------------------------
 // pluginName: the name KeePass shows for the installed plugin
@@ -788,9 +826,8 @@ async function getNameFromDownload(plugin) {
   if (!plugin.license || plugin.license == "NOASSERTION")
     plugin.license = licenseFromFile(bytes) ?? plugin.license;
   var picked = pickCandidateObj(candidates, plugin);
-  // No version in the URL: use the file version of the plugin itself
-  if (!plugin.version && picked?.version)
-    plugin.version = picked.version;
+  // the file version (AssemblyFileVersion), as KeePass shows it
+  plugin.fileVersion = picked?.version;
   return picked?.name ?? null;
 }
 
