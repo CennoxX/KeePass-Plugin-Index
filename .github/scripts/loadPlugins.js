@@ -341,6 +341,7 @@ async function enrichPluginData(plugins) {
     delete plugin.hints;
     plugin = await enrichVersionData(plugin);
     plugin = await enrichPluginName(plugin);
+    plugin = await enrichLicenseFromSource(plugin);
     return plugin;
   }));
 }
@@ -689,6 +690,9 @@ async function getNameFromDownload(plugin) {
   // so clients can verify their download.
   var digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   plugin.sha256 = [...digest].map(b => b.toString(16).padStart(2, "0")).join("");
+  // NOASSERTION (GitHub: license file not recognized) is replaced by a license found in the files
+  if (!plugin.license || plugin.license == "NOASSERTION")
+    plugin.license = licenseFromFile(bytes) ?? plugin.license;
   var picked = pickCandidateObj(candidates, plugin);
   // No version in the URL: use the file version of the plugin itself
   if (!plugin.version && picked?.version)
@@ -750,7 +754,7 @@ function decodeText(bytes) {
  * PLGX: header (3 x uint32), then fields (uint16 type, uint32 size, data).
  * Type 2 = base file name, type 4 = file (nested fields: 1 = path, 2 = gzip data).
  */
-function nameFromPlgx(bytes) {
+function readPlgx(bytes) {
   var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   var o = 12, baseName = null, files = [];
   while (o + 6 <= bytes.length) {
@@ -776,7 +780,14 @@ function nameFromPlgx(bytes) {
         files.push({ path, content });
     }
   }
-  var read = f => decodeText(f.content[0] == 0x1F && f.content[1] == 0x8B ? gunzipSync(f.content) : f.content);
+  return { baseName, files };
+}
+
+const readPlgxFile = f => decodeText(f.content[0] == 0x1F && f.content[1] == 0x8B ? gunzipSync(f.content) : f.content);
+
+function nameFromPlgx(bytes) {
+  var { baseName, files } = readPlgx(bytes);
+  var read = readPlgxFile;
   // Like KeePass: a classic project compiles only its <Compile Include> items;
   // otherwise (SDK-style project) all source files are compiled, including
   // a generated obj/.../AssemblyInfo.cs.
@@ -820,6 +831,122 @@ function nameFromPlgx(bytes) {
     title = csprojText.match(/<AssemblyName>([^<]+)<\/AssemblyName>/i)?.[1] || baseName;
   }
   return title ? { name: title.trim(), isPlugin: product == null || product.trim() == "KeePass Plugin", version } : null;
+}
+
+// ---------------------------------------------------------------------------
+// license from the files: for plugins without license metadata (GitHub,
+// SourceForge), from a license file or the license header of the sources in
+// the download or the source archive.
+// ---------------------------------------------------------------------------
+
+const isLicenseFile = p => /(^|\/)(licen[cs]e|copying|gpl|lgpl)[^/]*$/i.test(p) && !/\.(cs|vb|dll|exe|png|ico)$/i.test(p);
+const isSourceFile = p => /\.(cs|vb)$/i.test(p) && !/(^|\/)(obj|bin)\//i.test(p);
+
+/** SPDX id of a license text (license file or source header), or null. */
+function detectLicense(text) {
+  var t = text.slice(0, 20000).replace(/\s+/g, " ");
+  var version = (phrase) => t.slice(t.search(phrase)).slice(0, 600).match(/version (\d(?:\.\d)?)/i)?.[1];
+  if (/GNU Affero General Public License/i.test(t))
+    return "AGPL-3.0";
+  if (/GNU (Lesser|Library) General Public License/i.test(t)) {
+    var v = version(/GNU (Lesser|Library) General Public License/i);
+    return v == "3" ? "LGPL-3.0" : v == "2.1" ? "LGPL-2.1" : v == "2" ? "LGPL-2.0" : null;
+  }
+  if (/GNU General Public License/i.test(t)) {
+    var v = version(/GNU General Public License/i);
+    return v == "3" ? "GPL-3.0" : v == "2" ? "GPL-2.0" : null;
+  }
+  if (/Mozilla Public License,? (v\.? ?|version )?2\.0/i.test(t))
+    return "MPL-2.0";
+  if (/Apache License,? Version 2\.0/i.test(t))
+    return "Apache-2.0";
+  if (/Microsoft Public License/i.test(t))
+    return "MS-PL";
+  if (/Permission is hereby granted, free of charge/i.test(t))
+    return "MIT";
+  if (/Redistribution and use in source and binary forms/i.test(t))
+    return /Neither the name|name of the author may not be used/i.test(t) ? "BSD-3-Clause" : "BSD-2-Clause";
+  if (/This is free and unencumbered software released into the public domain/i.test(t))
+    return "Unlicense";
+  if (/DO WHAT THE FUCK YOU WANT TO/i.test(t))
+    return "WTFPL";
+  // short forms, e.g. "licensed under GPLv2"
+  var m = t.match(/\b(A|L)?GPL ?v?-?([23])(?:\.0)?\b/i);
+  if (m)
+    return (m[1] ?? "").toUpperCase() + "GPL-" + m[2] + ".0";
+  return null;
+}
+
+/** Text files of a .zip/.plgx (nested PLGX included): license files and sources. */
+function textFilesInFile(bytes, prefix = "") {
+  if (isZip(bytes)) {
+    var entries = unzipSync(bytes, { filter: f => f.originalSize < 4e6 && (isLicenseFile(f.name) || isSourceFile(f.name) || /\.(plgx|txt|md)$/i.test(f.name)) });
+    return Object.entries(entries).flatMap(([path, data]) => /\.plgx$/i.test(path)
+      ? textFilesInFile(data, prefix + path + "/")
+      : isLicenseFile(path) || isSourceFile(path) ? [{ path: prefix + path, text: decodeText(data) }] : []);
+  }
+  if (isPlgx(bytes))
+    return readPlgx(bytes).files.filter(f => isLicenseFile(f.path) || isSourceFile(f.path))
+      .map(f => ({ path: prefix + f.path.replace(/\\/g, "/"), text: readPlgxFile(f) }));
+  return [];
+}
+
+/**
+ * License of a plugin file: the license file nearest to the top folder, else
+ * the header of the file with the plugin class, else the license most source
+ * headers in its folder and Properties/ name (other subfolders often hold
+ * third-party code).
+ */
+function licenseFromFile(bytes) {
+  var files;
+  try {
+    files = textFilesInFile(bytes);
+  } catch {
+    return null;
+  }
+  var depth = p => p.split("/").length;
+  for (var f of files.filter(f => isLicenseFile(f.path)).sort((a, b) => depth(a.path) - depth(b.path))) {
+    var license = detectLicense(f.text);
+    if (license)
+      return license;
+  }
+  var sources = files.filter(f => isSourceFile(f.path));
+  var main = sources.find(f => /:\s*(KeePass\.Plugins\.)?Plugin\b|Inherits\s+(KeePass\.Plugins\.)?Plugin\b/.test(f.text));
+  if (main) {
+    var license = detectLicense(main.text.slice(0, 3000));
+    if (license)
+      return license;
+    var dir = main.path.replace(/[^/]*$/, "");
+    // its folder and Properties/ (AssemblyInfo.cs)
+    sources = sources.filter(f => f.path.startsWith(dir) && /^(Properties\/)?[^/]*$/i.test(f.path.slice(dir.length)));
+  }
+  var counts = {};
+  for (var f of sources) {
+    var license = detectLicense(f.text.slice(0, 3000));
+    if (license)
+      counts[license] = (counts[license] ?? 0) + 1;
+  }
+  return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
+
+/** License from the source archive (e.g. "...-Source.zip" on keepass.info). */
+async function enrichLicenseFromSource(plugin) {
+  if ((plugin.license && plugin.license != "NOASSERTION") || !/\.zip([?#]|\/download$|$)/i.test(plugin.sourceCode ?? ""))
+    return plugin;
+  var url = resolveDownloadUrl({ download: plugin.sourceCode, version: plugin.version });
+  if (!url)
+    return plugin;
+  try {
+    var resp = await fetchWithRetry(url);
+    if (!resp.ok) {
+      await resp.body?.cancel();
+      return plugin;
+    }
+    plugin.license = licenseFromFile(new Uint8Array(await resp.arrayBuffer())) ?? plugin.license;
+  } catch (e) {
+    console.warn(`license ${plugin.id}: ${e.message}`);
+  }
+  return plugin;
 }
 
 /** Reads a string (e.g. "FileDescription") from a PE file's version resource. */
