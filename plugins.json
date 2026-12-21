@@ -916,7 +916,13 @@
     "group": "Integration & Transfer",
     "sourceCode": null,
     "download": null,
-    "website": "https://keeform.org/"
+    "website": "https://keeform.org/",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/formfiller.png",
+      "sha256": "fd2b340d134f594888b67c77b942b1c71c1ac47ef9b53505f1fc6f7a3f49ca62",
+      "license": "NOASSERTION",
+      "author": "dave_keepass"
+    }
   },
   {
     "id": "kee",
@@ -933,7 +939,13 @@
     "group": "Integration & Transfer",
     "sourceCode": null,
     "download": null,
-    "website": "https://www.kee.pm/"
+    "website": "https://www.kee.pm/",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kee.png",
+      "sha256": "0a2795949e7e53205e2677bd667ccacece1d1e44b109c9fae08f7b7b34085584",
+      "license": "AGPL-3.0",
+      "author": "Kee Vault Ltd"
+    }
   },
   {
     "id": "chromeipass",
@@ -951,7 +963,13 @@
     "group": "Integration & Transfer",
     "sourceCode": null,
     "download": null,
-    "website": "https://chromewebstore.google.com/detail/chromeipass/bocdfmfhfcobbagfcbimemeclglilcbk"
+    "website": "https://chromewebstore.google.com/detail/chromeipass/bocdfmfhfcobbagfcbimemeclglilcbk",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/chromeipass.png",
+      "sha256": "741e8aca7bc1599e9ecf68ba05596c4e9200a8afacdd70bb8dd49effab98400d",
+      "license": "GPL-3.0",
+      "author": "Perry Nguyen"
+    }
   },
   {
     "id": "kpferry",
@@ -1083,7 +1101,13 @@
     "group": "Integration & Transfer",
     "sourceCode": null,
     "download": null,
-    "website": "https://webextension.org/listing/keepass-helper.html"
+    "website": "https://webextension.org/listing/keepass-helper.html",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kphelper.png",
+      "sha256": "7de8ea00eb7b39d55e79c35f7d87071c78545b58e5d81599f15b8a58201e36cd",
+      "license": "MPL-2.0",
+      "author": "belaviyo"
+    }
   },
   {
     "id": "kppasskey",
@@ -2515,11 +2539,8 @@
     "similar": [],
     "group": "Cryptography & Key Providers",
     "sourceCode": null,
-    "download": "https://web.archive.org/web/20141019215608/http://www.dk2.de/dl/KeePassLoginCard.plgx",
-    "website": "https://web.archive.org/web/20141019215608/http://dk2.de/logincard-key-provider",
-    "version": "0.1.0.0",
-    "sha256": "4e6f5be3da192d0f479d62b8ced25552d2727bc2945dee58d2673e6aba85a226",
-    "pluginName": "LoginCard KeyProvider"
+    "download": null,
+    "website": "https://web.archive.org/web/20141019215608/http://dk2.de/logincard-key-provider"
   },
   {
     "id": "tokenengine",
@@ -4331,7 +4352,13 @@
     "sha256": "12e9a08eb177aa285159abc94983b8eab380d9d8e10a2775a39eb50c19c80eb5",
     "released": "2021-08-25",
     "pluginName": "Secure Exchanges Plugin",
-    "version": "1.2.0.0"
+    "version": "1.2.0.0",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/secexch.png",
+      "sha256": "84114bebb66b1666b4a4d4d6ff15f9d84dfa38a8e80723ccbf2887d2e14b5329",
+      "license": "NOASSERTION",
+      "author": "Secure Exchanges"
+    }
   },
   {
     "id": "seclave",
