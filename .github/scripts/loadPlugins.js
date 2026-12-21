@@ -253,9 +253,9 @@ async function keepUnreachable(plugins, previousFile) {
     if (plugin.noData) {
       delete plugin.noData;
       // the file data only belongs to the previous download
-      var keys = ["website", "sourceCode", "updateUrl", "license"];
+      var keys = ["website", "sourceCode", "updateUrl", "license", "discontinued"];
       if (!plugin.download || plugin.download == old?.download)
-        keys.push("download", "version", "sha256", "pluginName");
+        keys.push("download", "version", "sha256", "pluginName", "released");
       for (var key of keys)
         if (old?.[key] != null && plugin[key] == null)
           plugin[key] = old[key];
@@ -266,7 +266,7 @@ async function keepUnreachable(plugins, previousFile) {
     if (plugin.download || !old?.download || old.website != plugin.website || await isReachable(plugin.website ?? old.download))
       return plugin;
     console.warn(`unreachable ${plugin.id}: keeping ${old.download}`);
-    for (var key of ["download", "version", "sha256", "pluginName", "updateUrl"])
+    for (var key of ["download", "version", "sha256", "pluginName", "updateUrl", "released"])
       if (old[key] != null && plugin[key] == null)
         plugin[key] = old[key];
     return plugin;
@@ -496,7 +496,7 @@ async function enrichGitHubData(plugin) {
   if (githubRepo) {
     var repo = githubRepo.replace(/^https:\/\/(?:www\.)?github\.com\/([^/]+\/[^/#]+).*$/, "$1");
     repo = repo.includes("github.io") ? repo.replace(/^https:\/\/([^.]+)\.github\.io\/([^/]+)\/?$/, "$1/$2") : repo;
-    var { default_branch, license } = await fetchGitHubApi(`https://api.github.com/repos/${repo}`);
+    var { default_branch, license, archived } = await fetchGitHubApi(`https://api.github.com/repos/${repo}`);
     if (!default_branch)
     {
       // Only a missing repository is a dead link; a GitHub Pages site
@@ -509,6 +509,8 @@ async function enrichGitHubData(plugin) {
     }
     // SPDX id of the repository's license; NOASSERTION: a license file GitHub does not recognize
     plugin.license ??= license?.spdx_id ?? null;
+    // an archived repository is no longer developed
+    plugin.discontinued = archived === true;
     var { object: { sha } } = await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/refs/heads/${default_branch}`);
     var { tree } = await fetchGitHubApi(`https://api.github.com/repos/${repo}/git/trees/${sha}?recursive=1`);
     var updateUrlPath = findUpdateFilePath(tree);
@@ -528,6 +530,11 @@ async function enrichGitHubData(plugin) {
         }
       }
     }
+    // publication date of the release the download belongs to
+    if (new RegExp(`github\\.com/${repo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/releases/`, "i").test(plugin.download ?? "")) {
+      release ??= await fetchGitHubApi(`https://api.github.com/repos/${repo}/releases/latest`);
+      plugin.released ??= release.published_at?.slice(0, 10);
+    }
   }
   return plugin;
 }
@@ -545,6 +552,9 @@ async function enrichSourceForgeData(plugin) {
     var file = urls.find(u => u.endsWith(".plgx/download")) ?? urls.find(u => u.endsWith(".dll/download")) ?? urls.find(u => u.endsWith(".zip/download"));
     if (file) {
       plugin.download = file;
+      var pubDate = [...doc.querySelectorAll("[url]")].find(i => i.getAttribute("url") == file)?.closest("item")?.querySelector("pubdate")?.textContent;
+      if (pubDate && !isNaN(Date.parse(pubDate)))
+        plugin.released = new Date(pubDate).toISOString().slice(0, 10);
       var version = safeDecode(file.replace(/^.*?\/files\//, "")).match(/(\d+(\.\d+){1,3})/)?.[1];
       if (version)
         plugin.version = version;
@@ -690,6 +700,10 @@ async function getNameFromDownload(plugin) {
   // so clients can verify their download.
   var digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   plugin.sha256 = [...digest].map(b => b.toString(16).padStart(2, "0")).join("");
+  // without a release date from GitHub or SourceForge: the date in the file
+  // (PLGX creation time, newest ZIP entry), else the server's file date
+  var lastModified = resp.headers.get("last-modified");
+  plugin.released ??= fileDate(bytes) ?? (lastModified && !isNaN(Date.parse(lastModified)) ? new Date(lastModified).toISOString().slice(0, 10) : null);
   // NOASSERTION (GitHub: license file not recognized) is replaced by a license found in the files
   if (!plugin.license || plugin.license == "NOASSERTION")
     plugin.license = licenseFromFile(bytes) ?? plugin.license;
@@ -947,6 +961,45 @@ async function enrichLicenseFromSource(plugin) {
     console.warn(`license ${plugin.id}: ${e.message}`);
   }
   return plugin;
+}
+
+/** Creation date of a PLGX, or the newest entry date of a ZIP (YYYY-MM-DD), or null. */
+function fileDate(bytes) {
+  try {
+    var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    if (isPlgx(bytes)) {
+      // header fields: type 6 = creation time (ISO 8601)
+      for (var o = 12; o + 6 <= bytes.length;) {
+        var type = dv.getUint16(o, true), size = dv.getUint32(o + 2, true);
+        if (type == 0 || type == 3)
+          break;
+        if (type == 6) {
+          var t = new TextDecoder().decode(bytes.subarray(o + 6, o + 6 + size));
+          return isNaN(Date.parse(t)) ? null : new Date(t).toISOString().slice(0, 10);
+        }
+        o += 6 + size;
+      }
+      return null;
+    }
+    if (isZip(bytes)) {
+      // central directory: end record (signature 0x06054b50) near the end
+      var end = -1;
+      for (var i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--)
+        if (dv.getUint32(i, true) == 0x06054b50) { end = i; break; }
+      if (end < 0)
+        return null;
+      var count = dv.getUint16(end + 10, true), p = dv.getUint32(end + 16, true), newest = null;
+      for (var n = 0; n < count && p + 46 <= bytes.length && dv.getUint32(p, true) == 0x02014b50; n++) {
+        var date = dv.getUint16(p + 14, true);
+        var d = `${(date >> 9) + 1980}-${String((date >> 5) & 15).padStart(2, "0")}-${String(date & 31).padStart(2, "0")}`;
+        if (date && (!newest || d > newest))
+          newest = d;
+        p += 46 + dv.getUint16(p + 28, true) + dv.getUint16(p + 30, true) + dv.getUint16(p + 32, true);
+      }
+      return newest;
+    }
+  } catch {}
+  return null;
 }
 
 /** Reads a string (e.g. "FileDescription") from a PE file's version resource. */

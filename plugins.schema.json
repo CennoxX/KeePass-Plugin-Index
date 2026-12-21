@@ -127,6 +127,14 @@
           "description": "License of the plugin: SPDX id (several joined by \" OR \"), NOASSERTION if the license is not recognized, or the license name.",
           "anyOf": [{ "type": "string", "minLength": 1, "$ref": "#/$defs/singleLine" }, { "type": "null" }]
         },
+        "discontinued": {
+          "description": "The plugin is no longer developed.",
+          "type": "boolean"
+        },
+        "released": {
+          "description": "Publication date of the download for version (YYYY-MM-DD).",
+          "anyOf": [{ "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }, { "type": "null" }]
+        },
         "icon": {
           "description": "Plugin icon (PNG).",
           "type": "object",
