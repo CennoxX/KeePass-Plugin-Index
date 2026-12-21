@@ -19,9 +19,18 @@
     "sourceCode": null,
     "download": "https://github.com/diimdeep/1P2KeePass/releases/latest/download/{major}.{minor}.{patch}.zip",
     "website": "https://github.com/diimdeep/1P2KeePass",
+    "license": "GPL-2.0",
+    "discontinued": false,
+    "released": "2017-05-16",
     "version": "0.2.1",
     "sha256": "f941e4ef45f9b6c823af419cadbc5e18edf3804e01520cebd3314eb5a330aa3c",
-    "pluginName": "1P2KeePass"
+    "pluginName": "1P2KeePass",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/i1p2kp.png",
+      "sha256": "9cf4254be5e2f4c4eeceddc87abfea39395c732fa3ac93e86eee83f96eefebb5",
+      "license": "NOASSERTION",
+      "author": "AgileBits"
+    }
   },
   {
     "id": "onepif",
@@ -43,9 +52,18 @@
     "sourceCode": null,
     "download": "https://github.com/juanii/OnePIF/releases/latest/download/OnePIF-{major}.{minor}.{patch}.zip",
     "website": "https://github.com/juanii/OnePIF",
+    "license": "GPL-2.0",
+    "discontinued": false,
+    "released": "2020-03-15",
     "version": "0.5.2",
     "sha256": "dd650cf7a89e349d4f0401f9fb692ad7771d1cd35b24b0cbc7d70131e64464ae",
-    "pluginName": "OnePIF"
+    "pluginName": "OnePIF",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/onepif.png",
+      "sha256": "d72ef5595fc4b5853c0a5bd161a0a489d634901734ad5beea4c23b7d07307c5d",
+      "license": "NOASSERTION",
+      "author": "AgileBits"
+    }
   },
   {
     "id": "onevault",
@@ -67,9 +85,18 @@
     "sourceCode": null,
     "download": "https://github.com/juanii/OneVault/releases/latest/download/OneVault-{major}.{minor}.{patch}.zip",
     "website": "https://github.com/juanii/OneVault",
+    "license": "GPL-2.0",
+    "discontinued": false,
+    "released": "2020-03-15",
     "version": "0.1.1",
     "sha256": "b58f216574db5f9d4a10150d3b5c6c79577d97dbbf19f4e770d4fb9a53d32703",
-    "pluginName": "OneVault"
+    "pluginName": "OneVault",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/onevault.png",
+      "sha256": "3192fe7da8962efc87b1769deecda9856d0832d960eaa394d54eb8b27c8640c4",
+      "license": "GPL-2.0",
+      "author": "Juan Porta"
+    }
   },
   {
     "id": "dbreorder",
@@ -86,11 +113,13 @@
     "similar": [],
     "group": "Utilities",
     "sourceCode": "https://keepass.info/extensions/v2/databasereorder/DataBaseReorder-2.08-Source.zip",
-    "download": "https://keepass.info/extensions/v2/databasereorder/DataBaseReorder-{major}.{minor}.zip",
+    "download": "https://keepass.info/extensions/v2/databasereorder/DataBaseReorder-2.09.zip",
     "website": null,
-    "version": "2.09",
     "sha256": "e83529165c1ef3332d51a1f625997ec27db261fc1f2fd832e8972a6e17755475",
-    "pluginName": "DataBaseReorder"
+    "released": "2009-09-12",
+    "license": "GPL-2.0",
+    "pluginName": "DataBaseReorder",
+    "version": "2.0.8.0"
   },
   {
     "id": "databasebackup",
@@ -112,9 +141,11 @@
     "sourceCode": "https://keepass.info/extensions/v2/databasebackup/DataBaseBackup-{major}.{minor}.{patch}.{revision}-Source.zip",
     "download": "https://keepass.info/extensions/v2/databasebackup/DataBaseBackup-{major}.{minor}.{patch}.{revision}.zip",
     "website": null,
-    "version": "2.0.8.6",
     "sha256": "eacfad6ccf38768711ff3548face51036e75f02efa4f49c33ca44bfd544671b2",
-    "pluginName": "DataBaseBackup"
+    "released": "2014-07-19",
+    "license": "GPL-2.0",
+    "pluginName": "DataBaseBackup",
+    "version": "2.0.8.6"
   },
   {
     "id": "kpsimplebackup",
@@ -135,7 +166,10 @@
     "sourceCode": null,
     "download": "https://github.com/marvinweber/KPSimpleBackup/releases/latest/download/KPSimpleBackup-v{major}.{minor}.{patch}.zip",
     "website": "https://github.com/marvinweber/KPSimpleBackup",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/marvinweber/KPSimpleBackup/main/kpsimplebackup.version",
+    "released": "2021-04-12",
     "version": "1.4.0",
     "sha256": "7091cefbaf1e06d5231af748187b060498ff2b6bc9ba39d806ad31e611d52fb4",
     "pluginName": "KPSimpleBackup"
@@ -159,9 +193,12 @@
     "sourceCode": null,
     "download": "https://raw.githubusercontent.com/jnko/SimpleDatabaseBackup/master/SimpleDatabaseBackup.plgx",
     "website": "https://github.com/jnko/SimpleDatabaseBackup",
+    "license": "GPL-2.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/jnko/SimpleDatabaseBackup/master/SimpleDatabaseBackupVERSION.txt",
     "version": "1.0.8",
     "sha256": "c1d37b7b8010031be3cbcd43399ec5745caed16ea13d1875476ff7604e982591",
+    "released": "2017-03-16",
     "pluginName": "SimpleDatabaseBackup"
   },
   {
@@ -180,6 +217,9 @@
     "sourceCode": null,
     "download": "https://github.com/antboy/CardFileKPPlugin/releases/latest/download/CardFileKPPlugin.plgx",
     "website": "https://github.com/antboy/CardFileKPPlugin",
+    "license": "GPL-3.0",
+    "discontinued": false,
+    "released": "2017-11-03",
     "version": "1.0.0",
     "sha256": "7dd11d56813e01d6002eea7c04870a9d06a7f41200d22ded40a91b3cba325d39",
     "pluginName": "CardFileKPPlugin"
@@ -198,11 +238,19 @@
     "similar": [],
     "group": "Import",
     "sourceCode": "https://keepass.info/extensions/v2/cw3import/CodeWallet3ImportPlugin-2.09-Src.zip",
-    "download": "https://keepass.info/extensions/v2/cw3import/CodeWallet3ImportPlugin-{major}.{minor}.zip",
+    "download": "https://keepass.info/extensions/v2/cw3import/CodeWallet3ImportPlugin-2.10.zip",
     "website": null,
-    "version": "2.10",
     "sha256": "27cc9a99f25946fd88e5a89db74ce490c42a0a92d18efd6930b2cfb7f7dd4166",
-    "pluginName": "CodeWallet3ImportPlugin"
+    "released": "2010-04-05",
+    "license": "GPL-2.0",
+    "pluginName": "CodeWallet3ImportPlugin",
+    "version": "1.0.0.0",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/cw3import.png",
+      "sha256": "1cb2becc15443489dadce898cf1bf613ad79a6309ff820427113ec7580f63a6b",
+      "license": "NOASSERTION",
+      "author": "Developer One"
+    }
   },
   {
     "id": "cw6tocsv",
@@ -222,8 +270,9 @@
     "sourceCode": "https://keepass.info/extensions/v2/cw6import/CW6Konverter-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/cw6import/CW6Konverter-{major}.{minor}.zip",
     "website": null,
-    "version": "2.1",
-    "sha256": "67487c56e23440b1f3dcf3dfa161739059a9d27f853b149cd720ed10b0ca3842"
+    "sha256": "67487c56e23440b1f3dcf3dfa161739059a9d27f853b149cd720ed10b0ca3842",
+    "released": "2015-03-28",
+    "version": "2.1"
   },
   {
     "id": "ewalletdatalib",
@@ -241,9 +290,16 @@
     "sourceCode": null,
     "download": "https://keepass.info/extensions/v2/ewalletdatalib/eWalletDataLiberator-{major}.{minor}.zip",
     "website": null,
-    "version": "0.15",
     "sha256": "1d962b78f321a0381a55ebc4012ac81632927bd71c666044cceba42ee9fa400a",
-    "pluginName": "eWallet Liberated Data Importer"
+    "released": "2021-06-24",
+    "pluginName": "eWallet Liberated Data Importer",
+    "version": "0.15",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/ewalletdatalib.png",
+      "sha256": "294d807c070555b6ea743dc9b3b92b300caa70a3af34bd4f011df676cce4ea9d",
+      "license": "NOASSERTION",
+      "author": "Ilium Software"
+    }
   },
   {
     "id": "ewallettokp",
@@ -259,7 +315,9 @@
     "similar": [],
     "group": "Import",
     "sourceCode": null,
-    "website": "https://github.com/ormico/ewallet2keepass"
+    "website": "https://github.com/ormico/ewallet2keepass",
+    "license": "MIT",
+    "discontinued": false
   },
   {
     "id": "keeanywhere",
@@ -279,9 +337,16 @@
     "download": "https://github.com/Kyrodan/KeeAnywhere/releases/latest/download/KeeAnywhere-{major}.{minor}.{patch}.plgx",
     "website": "https://keeanywhere.de/",
     "updateUrl": "https://raw.githubusercontent.com/Kyrodan/KeeAnywhere/master/version_manifest.txt",
-    "version": "2.4.0",
+    "version": "2.4.0.0",
     "sha256": "95f84b138bdcb11b20de639078cb25e97e43bedd16c667bc67c05bbdece1766c",
-    "pluginName": "KeeAnywhere"
+    "released": "2026-12-11",
+    "pluginName": "KeeAnywhere",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keeanywhere.png",
+      "sha256": "f29136cda6b9da38e0cdbe83ea87eed5b3b635fe0ec338ed34ce1af02843a484",
+      "license": "MIT",
+      "author": "Daniel Bölts"
+    }
   },
   {
     "id": "pdsync",
@@ -299,7 +364,10 @@
     "sourceCode": null,
     "download": "https://github.com/dhaven/ProtonDriveSync/releases/latest/download/ProtonDriveSync-{major}.{minor}.{patch}.zip",
     "website": "https://github.com/dhaven/ProtonDriveSync",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/dhaven/ProtonDriveSync/main/version_manifest.txt",
+    "released": "2024-05-26",
     "version": "0.1.4",
     "sha256": "500cad8ddd7a9534b64e75cb5c7fc43e628baf9a7fc23ed534bda20a8ea55efb",
     "pluginName": "ProtonDriveSync"
@@ -322,9 +390,18 @@
     "sourceCode": null,
     "download": "https://github.com/mitchcapper/KeePassSync/releases/latest/download/KeePassSync.plgx",
     "website": "https://github.com/mitchcapper/KeePassSync",
+    "license": "GPL-2.0",
+    "discontinued": false,
+    "released": "2024-02-17",
     "version": "8.0",
     "sha256": "2a64c1cfcd8b110c6926e1d2ff6e7dd71539c08785cb07575ee1624c930714a0",
-    "pluginName": "KeePassSync"
+    "pluginName": "KeePassSync",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keepasssync.png",
+      "sha256": "c0f9d32a7ae39d3fc1422c9de942f795515860b0c3f11891ed2c564f5a364e79",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "kpgsync",
@@ -342,9 +419,17 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/kp-googlesync/files/GoogleSyncPlugin-3.x/GoogleSyncPlugin-{major}.{minor}.{patch}.zip/download",
     "website": "https://sourceforge.net/projects/kp-googlesync/",
-    "version": "3.0.1",
+    "license": "GPL-3.0",
+    "released": "2016-10-08",
     "sha256": "84fddee0aae5cab564b3561081006947b0cae31cd91fd9f0c198b9b24129bb82",
-    "pluginName": "Google Sync Plugin"
+    "pluginName": "Google Sync Plugin",
+    "version": "3.0.1",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpgsync.png",
+      "sha256": "ccd8fe35850f9e685ed4d3cf5a505cd91da0102eeafb6edc0966352370817af1",
+      "license": "NOASSERTION",
+      "author": "Danyal"
+    }
   },
   {
     "id": "kpgsync_fork",
@@ -361,10 +446,19 @@
     "sourceCode": null,
     "download": "https://github.com/walterpg/google-drive-sync/releases/latest/download/KPSyncForDrive-{major}.{minor}.{patch}.plgx",
     "website": "https://github.com/walterpg/google-drive-sync",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/walterpg/google-drive-sync/master/current_version_manifest.txt",
+    "released": "2021-12-30",
     "version": "4.1.0",
     "sha256": "1c99debdb53c287f0dfe5b41c82c4da1869892b3fbebb079317398d7defa7a62",
-    "pluginName": "KPSync For Google Drive"
+    "pluginName": "KPSync For Google Drive",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpgsync_fork.png",
+      "sha256": "e6de90ee91ba52dc4d1e1c81ce04f9f6256da82fc4f9d8d787225eb471fb5e68",
+      "license": "NOASSERTION",
+      "author": "Google"
+    }
   },
   {
     "id": "kpodsync",
@@ -384,10 +478,19 @@
     "sourceCode": null,
     "download": "https://github.com/KoenZomers/KeePassOneDriveSync/releases/latest/download/KeeOneDriveSync-{major}.{minor}.{patch}.{revision}.plgx",
     "website": "https://github.com/KoenZomers/KeePassOneDriveSync",
+    "license": "EPL-1.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/KoenZomers/KeePassOneDriveSync/master/version.txt",
+    "released": "2026-12-02",
     "version": "3.3.5.0",
     "sha256": "7573cf2a7cd23c46be2450ec31fada961afb723fe858b4f0e3c79f26242920d5",
-    "pluginName": "KoenZomers.KeePass.OneDriveSync"
+    "pluginName": "KoenZomers.KeePass.OneDriveSync",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpodsync.png",
+      "sha256": "65d33ef63d9a3cb92315e71f7837c414a25d57fdca66708faf4331fd50c11aee",
+      "license": "NOASSERTION",
+      "author": "Microsoft"
+    }
   },
   {
     "id": "keelivesync",
@@ -405,10 +508,19 @@
     "sourceCode": null,
     "download": "https://github.com/KeeLiveSync/KeeLiveSync/releases/latest/download/KeeLiveSync.dll",
     "website": "https://github.com/KeeLiveSync/KeeLiveSync",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/KeeLiveSync/KeeLiveSync/main/version.txt",
+    "released": "2026-12-12",
     "version": "0.6.2",
     "sha256": "b2a8ff07c15997e78b6aa43b1061170f5f7d177be597437970cc68942835d894",
-    "pluginName": "KeeLiveSync"
+    "pluginName": "KeeLiveSync",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keelivesync.png",
+      "sha256": "6e80f0a3da11d81712551430488a2ee9c8c7a921958f93380f649b558285d143",
+      "license": "GPL-3.0",
+      "author": "Michael Kaufmann"
+    }
   },
   {
     "id": "kpmssync",
@@ -426,10 +538,19 @@
     "sourceCode": null,
     "download": "https://github.com/Angelelz/KeePassMasterSlaveSync/releases/latest/download/KeePassMasterSlaveSync.plgx",
     "website": "https://github.com/Angelelz/KeePassMasterSlaveSync",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Angelelz/KeePassMasterSlaveSync/master/keepass.version",
-    "version": "0.99",
+    "released": "2019-08-04",
+    "version": "0.99.0",
     "sha256": "387a062f601e05f550a9c813455b5d66331ee5d2cc6ec6f94f44aa28a9207804",
-    "pluginName": "KeePassMasterSlaveSync"
+    "pluginName": "KeePassMasterSlaveSync",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpmssync.png",
+      "sha256": "790b52c01f1835a9eb554050de122005f3d5209815e19c9670afdce02eeed240",
+      "license": "MIT",
+      "author": "Angelelz"
+    }
   },
   {
     "id": "doubleclue",
@@ -446,7 +567,15 @@
     "similar": [],
     "group": "I/O & Synchronization",
     "sourceCode": null,
-    "website": "https://github.com/HWS-DoubleClue/IAM-Password-Manager"
+    "website": "https://github.com/HWS-DoubleClue/IAM-Password-Manager",
+    "license": "GPL-3.0",
+    "discontinued": false,
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/doubleclue.png",
+      "sha256": "240b8e00191c0b3cc8a84c9eaafcc9e615f226c84d638cfc901a92587e3d21ad",
+      "license": "GPL-3.0",
+      "author": "DoubleClue"
+    }
   },
   {
     "id": "kpscript",
@@ -464,8 +593,10 @@
     "sourceCode": "https://keepass.info/extensions/v2/kpscript/KPScript-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/kpscript/KPScript-{major}.{minor}.zip",
     "website": null,
-    "version": "2.62",
-    "sha256": "d87336c432ca02ef44f8c3acf2119abe675989999f564036676d452cb6dfc899"
+    "sha256": "d87336c432ca02ef44f8c3acf2119abe675989999f564036676d452cb6dfc899",
+    "released": "2026-11-04",
+    "license": "GPL-2.0",
+    "version": "2.62"
   },
   {
     "id": "osk2",
@@ -483,9 +614,11 @@
     "sourceCode": "https://keepass.info/extensions/v2/osk/OnScreenKeyboard2-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/osk/OnScreenKeyboard2-{major}.{minor}.zip",
     "website": null,
-    "version": "1.3",
     "sha256": "5c0e86f4e9b5dd7bf4050c448006f9c2f3a86e0fcefdac3d960689849ed95af3",
-    "pluginName": "OnScreenKeyboard2"
+    "released": "2023-06-08",
+    "license": "GPL-2.0",
+    "pluginName": "OnScreenKeyboard2",
+    "version": "1.3"
   },
   {
     "id": "passcommimport",
@@ -503,9 +636,18 @@
     "sourceCode": null,
     "download": "https://github.com/CEPOCTb/passcmdimport/releases/latest/download/PasscommImport.zip",
     "website": "https://github.com/CEPOCTb/passcmdimport",
+    "license": null,
+    "discontinued": false,
+    "released": "2016-07-11",
     "version": "1.0",
     "sha256": "05df2828ad0042032dc67af0a8181719ef16afe52381abcb16f0a20168d57930",
-    "pluginName": "Password Commander Import Plugin"
+    "pluginName": "Password Commander Import Plugin",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/passcommimport.png",
+      "sha256": "573401324c54b418f3f15b22bcc2f5b9504ad5d8ec2f7dd07981a7df6e60e5ae",
+      "license": "NOASSERTION",
+      "author": "CEPOCTb"
+    }
   },
   {
     "id": "pwm2kp",
@@ -523,9 +665,17 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/pwm2keypass/files/pwm2keepass.plgx/download",
     "website": "https://sourceforge.net/projects/pwm2keypass/",
+    "license": "LicenseRef-PublicDomain",
+    "released": "2009-12-30",
     "sha256": "f7c4487960d4bde43feccc76f6e7b67659b2c41ff3c1994eb98f43ac51cd3b5f",
+    "pluginName": "pwm2keepass",
     "version": "1.0.0.0",
-    "pluginName": "pwm2keepass"
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/pwm2kp.png",
+      "sha256": "f38426f25ee6d3ce41f13d4d1697e898925bef30d17dd4e26854a7e0f27d61c9",
+      "license": "NOASSERTION",
+      "author": "Microsoft"
+    }
   },
   {
     "id": "safeincloud",
@@ -543,10 +693,19 @@
     "sourceCode": null,
     "download": "https://github.com/Alezy80/SIC2KeePass/releases/latest/download/SafeInCloudImp.plgx",
     "website": "https://github.com/Alezy80/SIC2KeePass",
+    "license": "BSD-3-Clause",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Alezy80/SIC2KeePass/master/version_manifest.txt",
-    "version": "2.0.2.0",
+    "released": "2022-12-19",
+    "version": "2.0.2",
     "sha256": "2a092dfd67a14d47b053a9086d2f1b4ab57fb7a9bf554bd430cb9de13f419c6c",
-    "pluginName": "SafeInCloud XML importer"
+    "pluginName": "SafeInCloud XML importer",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/safeincloud.png",
+      "sha256": "51eef2c2059573df08f0e4dcf5f234144a4af524984206e6ce1424a2a5b5fc24",
+      "license": "NOASSERTION",
+      "author": "SafeInCloud"
+    }
   },
   {
     "id": "spmimport",
@@ -565,9 +724,17 @@
     "sourceCode": "https://keepass.info/extensions/v2/spmimport/SpmImport-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/spmimport/SpmImport-{major}.{minor}.zip",
     "website": null,
-    "version": "1.2",
     "sha256": "f7107603d23be809058c6cc39dcd555673e75cf47d9d7d2bff3e6f4d5a4e796d",
-    "pluginName": "SpmImport"
+    "released": "2015-05-25",
+    "license": "GPL-2.0",
+    "pluginName": "SpmImport",
+    "version": "1.2",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/spmimport.png",
+      "sha256": "77642c9e349aecbe16f49468f5efbc4cf9df948fc9eeb1d3bd521536ed49f141",
+      "license": "NOASSERTION",
+      "author": "Steganos"
+    }
   },
   {
     "id": "keeresize",
@@ -585,9 +752,17 @@
     "sourceCode": null,
     "download": "https://keepass.info/extensions/v2/keeresize/KeeResize-{major}.{minor}.zip",
     "website": "https://keepass.info/extensions/v2/keeresize/",
-    "version": "1.14",
     "sha256": "f8607d6060b44c778a08b9a7e6349c8409de7094230b11fe12accd408d3499de",
-    "pluginName": "KeeResize"
+    "released": "2026-01-13",
+    "license": "GPL-2.0",
+    "pluginName": "KeeResize",
+    "version": "1.14",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keeresize.png",
+      "sha256": "24ae50c7ccaa065f784cdd0cf7ae09aa052932cc822c81e3fdf8b2c9390f0743",
+      "license": "GPL-2.0",
+      "author": "Dominik Reichl"
+    }
   },
   {
     "id": "keetheme",
@@ -609,9 +784,18 @@
     "sourceCode": null,
     "download": "https://github.com/xatupal/KeeTheme/releases/latest/download/KeeTheme.plgx",
     "website": "https://github.com/xatupal/KeeTheme",
+    "license": "MIT",
+    "discontinued": false,
+    "released": "2026-11-19",
     "version": "1.0.4",
     "sha256": "cd10b55724acf5984fe6aaa7e286e42cdfad5c761371c19d193aab901837ed04",
-    "pluginName": "KeeTheme"
+    "pluginName": "KeeTheme",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keetheme.png",
+      "sha256": "b70580006313dba4421d74f19d6c056871597399729c1cb1f5b9d245f8a48802",
+      "license": "MIT",
+      "author": "Krzysztof Łaputa"
+    }
   },
   {
     "id": "keeuiext",
@@ -629,9 +813,17 @@
     "sourceCode": "https://keepass.info/extensions/v2/keeuiext/KeeUIExt-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/keeuiext/KeeUIExt-{major}.{minor}.zip",
     "website": null,
-    "version": "1.6",
     "sha256": "90859a995007ab193d5fc53da66a564a66fe5281c0b13ee522dbee06a29460b4",
-    "pluginName": "KeeUIExt"
+    "released": "2026-09-11",
+    "license": "GPL-2.0",
+    "pluginName": "KeeUIExt",
+    "version": "1.6",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keeuiext.png",
+      "sha256": "65716af74584ae2cedd26587b54201c05f8ddaae5977967d446360f4f268cfe5",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "keeunicodeurl",
@@ -649,7 +841,10 @@
     "sourceCode": null,
     "download": "https://github.com/ArtyoZ/KeeUnicodeURL/releases/latest/download/KeeUnicodeURL.plgx",
     "website": "https://github.com/ArtyoZ/KeeUnicodeURL",
+    "license": null,
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/ArtyoZ/KeeUnicodeURL/main/KeeUnicodeURL-version.txt",
+    "released": "2026-09-23",
     "version": "1.0.1",
     "sha256": "c88698149971aa8fcfa118397c8f5e85a12dfeb16879753ffb45b08b969f746c",
     "pluginName": "KeeUnicodeURL"
@@ -670,9 +865,17 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/kpvault3importer/files/v{major}.{minor}/Vault3Importer-v{major}.{minor}.zip/download",
     "website": "https://sourceforge.net/projects/kpvault3importer/",
-    "version": "0.1",
+    "license": null,
+    "released": "2013-08-11",
     "sha256": "42a3c13b176a026e5fa55ecc97eded3e69cb82b50e7135fe2e609006bcfdc296",
-    "pluginName": "Vault3Importer Plugin"
+    "pluginName": "Vault3Importer Plugin",
+    "version": "0.1",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/vault3importer.png",
+      "sha256": "c883e05f418ab76143581649f04d82325d8a5d1c02ffef8e5dc2cc30fed86359",
+      "license": "NOASSERTION",
+      "author": "Alex Vallat"
+    }
   },
   {
     "id": "vaultsync",
@@ -690,7 +893,10 @@
     "sourceCode": null,
     "download": "https://github.com/Orange-OpenSource/keepass-vault-sync-plugin/releases/latest/download/VaultSyncPlugin.plgx",
     "website": "https://github.com/Orange-OpenSource/keepass-vault-sync-plugin",
+    "license": "LGPL-2.1",
+    "discontinued": true,
     "updateUrl": "https://raw.githubusercontent.com/Orange-OpenSource/keepass-vault-sync-plugin/master/KeepassPluginVersion.txt",
+    "released": "2021-03-05",
     "version": "1.1.1",
     "sha256": "70ffaffd83e996f5909080e98ff7b64ec449bca44fc070866b0269fefeae7a0d",
     "pluginName": "VaultSyncPlugin"
@@ -764,10 +970,19 @@
     "sourceCode": null,
     "download": "https://github.com/KeePassFerry/KeePassFerry/releases/latest/download/KeePassFerry-Plugin-{major}.{minor}.{patch}.zip",
     "website": "https://github.com/KeePassFerry/KeePassFerry",
+    "license": "NOASSERTION",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/KeePassFerry/KeePassFerry/main/version.txt",
+    "released": "2026-12-20",
     "version": "1.0.56",
     "sha256": "5628f47f0ed094ff52524d3cddc93a2a676177f51b5f4a999c007ccf2e2cf770",
-    "pluginName": "KeePassFerry"
+    "pluginName": "KeePassFerry",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpferry.png",
+      "sha256": "98143996feac7235edd81f583b8abe20774c8ee78dd258af303f514d58462dfa",
+      "license": "GPL-2.0",
+      "author": "Michael Kaufmann"
+    }
   },
   {
     "id": "passafari",
@@ -783,7 +998,9 @@
     "similar": [],
     "group": "Integration & Transfer",
     "sourceCode": null,
-    "website": "https://github.com/mmichaa/passafari.safariextension"
+    "website": "https://github.com/mmichaa/passafari.safariextension",
+    "license": "MIT",
+    "discontinued": true
   },
   {
     "id": "keepasser",
@@ -801,7 +1018,8 @@
     "sourceCode": null,
     "download": "https://keepass.info/extensions/base/keepasser/KeePasserIE_070402.zip",
     "website": null,
-    "sha256": "8c36c5ee63c0749247d629c8ba1a624f863473768cc33a018ca705a4076853eb"
+    "sha256": "8c36c5ee63c0749247d629c8ba1a624f863473768cc33a018ca705a4076853eb",
+    "released": "2007-04-01"
   },
   {
     "id": "kpuinput",
@@ -819,9 +1037,11 @@
     "sourceCode": null,
     "download": "https://keepass.info/extensions/v2/kpuinput/KPUInput-{major}.{minor}.zip",
     "website": "https://keepass.info/help/kb/autotype_wayland.html",
-    "version": "1.4",
     "sha256": "95af4f9147d43276b5d67b3ccb141757ca95b715d2d52a093ede2e27b5d0c585",
-    "pluginName": "KPUInput"
+    "released": "2022-09-30",
+    "license": "GPL-2.0",
+    "pluginName": "KPUInput",
+    "version": "1.4"
   },
   {
     "id": "webautotype",
@@ -840,9 +1060,11 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/webautotype/files/v{major}.{minor}.{patch}/WebAutoType-v{major}.{minor}.{patch}.zip/download",
     "website": "https://sourceforge.net/projects/webautotype/",
-    "version": "6.9.4",
+    "license": "GPL-3.0",
+    "released": "2026-11-09",
     "sha256": "75ccdbbf4da5c21bb79f1e721d526a313bf0b65e42e8dda52ebd252c3bba8baa",
-    "pluginName": "WebAutoType"
+    "pluginName": "WebAutoType",
+    "version": "6.9.4"
   },
   {
     "id": "kphelper",
@@ -884,7 +1106,15 @@
     "updateUrl": "https://raw.githubusercontent.com/yusei36/KeePassPasskey/master/version.txt",
     "version": "2.0.0",
     "sha256": "da12afbdcb68419966b6d965d0619e7438cd08a04b7a88356e07d3648dd28da9",
-    "pluginName": "KeePassPasskey"
+    "released": "2026-12-16",
+    "license": "GPL-3.0",
+    "pluginName": "KeePassPasskey",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kppasskey.png",
+      "sha256": "2b613c7a9913eab67d41b11dda5c4c7375bbd8d8d3382abbf6511e7508d1bbb0",
+      "license": "NOASSERTION",
+      "author": "FIDO Alliance"
+    }
   },
   {
     "id": "kpfloatingpanel",
@@ -904,9 +1134,18 @@
     "sourceCode": null,
     "download": "https://github.com/mitchcapper/KPFloatingPanel/releases/latest/download/KPFloatingPanel.plgx",
     "website": "https://github.com/mitchcapper/KPFloatingPanel",
+    "license": null,
+    "discontinued": false,
+    "released": "2017-06-13",
     "version": "7.5",
     "sha256": "bdacbe5442cc9c592f3c88134e790cff2ba49641abbb023db40693f59e350620",
-    "pluginName": "Floating Panel"
+    "pluginName": "Floating Panel",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpfloatingpanel.png",
+      "sha256": "e221ac730b29463a976575ede8d2927f7d3c87e4132f86df870958b176764c72",
+      "license": "NOASSERTION",
+      "author": "Alexander Alexeev, s2, Mitch Capper"
+    }
   },
   {
     "id": "ffimport",
@@ -941,10 +1180,19 @@
     "sourceCode": null,
     "download": "https://github.com/JanisEst/KeePassBrowserImporter/releases/latest/download/KeePassBrowserImporter.plgx",
     "website": "https://github.com/JanisEst/KeePassBrowserImporter",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassBrowserImporter/master/keepass.version",
+    "released": "2019-05-02",
     "version": "1.0.9",
     "sha256": "aeb53d17da60230be00b6b28d6ec10f42c925136c9aa8a60d082c88a5a6e2102",
-    "pluginName": "KeePassBrowserImporter"
+    "pluginName": "KeePassBrowserImporter",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/browserimporter.png",
+      "sha256": "6e59fbd0cbb1c45fea964bfcf92fef4bc63dac4ebcef57d7be42369b8b2c3ae4",
+      "license": "NOASSERTION",
+      "author": "Google, Mozilla"
+    }
   },
   {
     "id": "pfpconv",
@@ -962,6 +1210,9 @@
     "sourceCode": null,
     "download": "https://github.com/adrium/KeepassPfpConverter/releases/latest/download/PfpConverter.plgx",
     "website": "https://github.com/adrium/KeepassPfpConverter",
+    "license": null,
+    "discontinued": false,
+    "released": "2026-03-13",
     "version": "2.0",
     "sha256": "dceadcb92c0e4610d31c2ee993a7a183922e1f1ec78496a15822498875aa5eae",
     "pluginName": "PfpConverter"
@@ -982,10 +1233,19 @@
     "sourceCode": null,
     "download": "https://github.com/mridentity/KeeToReady/releases/latest/download/KeeToReady.plgx",
     "website": "https://github.com/mridentity/KeeToReady",
+    "license": null,
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/mridentity/KeeToReady/master/KeeToReady/plugin.version",
+    "released": "2018-10-07",
     "version": "4.12.4",
     "sha256": "18e5b1448c992b8fd4322ecacbb788465847e68ddcb98a8be9743a60a11fbe92",
-    "pluginName": "KeeToReady"
+    "pluginName": "KeeToReady",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keetoready.png",
+      "sha256": "bd8be95fc704205aabfe3fad7aa7022284ee4afa1c9845e0c3c6f9070ec81454",
+      "license": "NOASSERTION",
+      "author": "ReadySignOn"
+    }
   },
   {
     "id": "mskeysimport",
@@ -1001,7 +1261,9 @@
     "similar": [],
     "group": "Import",
     "sourceCode": null,
-    "website": "https://github.com/svickn/microsoft-key-importer-plugin"
+    "website": "https://github.com/svickn/microsoft-key-importer-plugin",
+    "license": "NOASSERTION",
+    "discontinued": false
   },
   {
     "id": "kp2keyringkeepass2keyring",
@@ -1033,10 +1295,19 @@
     "sourceCode": null,
     "download": "https://github.com/JanisEst/KeePassNewKeyExport/releases/latest/download/KeePassNewKeyExport.plgx",
     "website": "https://github.com/JanisEst/KeePassNewKeyExport",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassNewKeyExport/master/keepass.version",
-    "version": "1.1",
+    "released": "2017-01-09",
+    "version": "1.1.0",
     "sha256": "50141de8469cab9314989931320e6767dc365504913888e5036f88417376f25a",
-    "pluginName": "KeePassNewKeyExport"
+    "pluginName": "KeePassNewKeyExport",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpnewkeyexp.png",
+      "sha256": "8586337d693f8c4b2dcaabb5431c98c2e70a9113af66768ecfcf5040f5a9dd9f",
+      "license": "MIT",
+      "author": "Janis Estelmann"
+    }
   },
   {
     "id": "partexp",
@@ -1056,6 +1327,9 @@
     "sourceCode": null,
     "download": "https://github.com/heinrich-ulbricht/partial-keepass-database-export/releases/latest/download/PartialKeePassDatabaseExport-v{major}.{minor}.{patch}_v2.39.1.zip",
     "website": "https://github.com/heinrich-ulbricht/partial-keepass-database-export",
+    "license": "GPL-3.0",
+    "discontinued": true,
+    "released": "2017-12-10",
     "version": "1.1.1",
     "sha256": "361a73e43e937ec5e3b5bb78aeee52aa4a334b30dc62d9c346f6c08f43431b1a",
     "pluginName": "Partial KeePass Database Export"
@@ -1078,10 +1352,19 @@
     "sourceCode": null,
     "download": "https://github.com/lukeIam/KeePassSubsetExport/releases/latest/download/KeePassSubsetExport.plgx",
     "website": "https://github.com/lukeIam/KeePassSubsetExport",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/lukeIam/KeePassSubsetExport/master/keepass.version",
+    "released": "2023-03-12",
     "version": "0.7.0",
     "sha256": "797ccaa354439221f406678f0e0f9277d2a1e9abac52b877bb7c3ded97b40818",
-    "pluginName": "KeePassSubsetExport"
+    "pluginName": "KeePassSubsetExport",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/subsetexp.png",
+      "sha256": "946edc6d5e7188a9fb53bd93018497d18c827dbeb701ee448d8271d915fe98b0",
+      "license": "MIT",
+      "author": "lukeIam"
+    }
   },
   {
     "id": "pwcounter",
@@ -1099,9 +1382,11 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/keepasspasswordcounter/files/v{major}.{minor}/KPPasswordCounter.plgx/download",
     "website": "https://sourceforge.net/projects/keepasspasswordcounter/",
-    "version": "0.1",
+    "license": "GPL-2.0",
+    "released": "2014-10-11",
     "sha256": "2974a8605a74f0c4904625ead21f86096ccf532c042cb308a7241c0f918103fc",
-    "pluginName": "Password Counter"
+    "pluginName": "Password Counter",
+    "version": "0.1"
   },
   {
     "id": "ppgenreadablepassphrasegenerator",
@@ -1115,9 +1400,12 @@
     "website": "https://github.com/ligos/readablepassphrasegenerator",
     "description": "The Readable Passphrase Generator plugin generates passphrases, which are (mostly) grammatically correct, but nonsensical. These are easy to remember (for humans), but difficult to guess (for humans and computers).",
     "group": "Utilities",
+    "license": "Apache-2.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/ligos/readablepassphrasegenerator/master/trunk/readable_passphrase.version",
-    "download": "https://github.com/ligos/readablepassphrasegenerator/releases/latest/download/ReadablePassphrase.{major}.{minor}.{patch}.plgx",
-    "version": "1.5.1",
+    "download": "https://github.com/ligos/readablepassphrasegenerator/releases/latest/download/ReadablePassphrase.1.5.1.plgx",
+    "released": "2025-12-04",
+    "version": "1.5.0",
     "sha256": "97ef3af8c6da04ae285bc5133bc423496d9764aeb4b1cc3b2554c0808ef5d230",
     "pluginName": "Readable Passphrase Plugin"
   },
@@ -1133,7 +1421,10 @@
     "website": "https://github.com/heinrich-ulbricht/wuerfelware-passphrases-for-keepass",
     "description": "Generates passphrases within KeePass.",
     "group": "Utilities",
+    "license": "GPL-3.0",
+    "discontinued": true,
     "download": "https://github.com/heinrich-ulbricht/wuerfelware-passphrases-for-keepass/releases/latest/download/wuerfelware-v{major}.{minor}.{patch}_v2.39.1.zip",
+    "released": "2018-04-30",
     "version": "1.0.1",
     "sha256": "7ca4c8d00ba9fb7365ab295ed65e11f10d5e5f85b3c7eaee97881dc29d428886",
     "pluginName": "Würfelware"
@@ -1150,8 +1441,11 @@
     "website": "https://github.com/cmdwtf/KeePassDiceware",
     "description": "A plugin that provides a custom, configurable password generator implementation that generates diceware-style passwords.",
     "group": "Utilities",
+    "license": "AGPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/cmdwtf/KeePassDiceware/main/.meta/version.info",
     "download": "https://github.com/cmdwtf/KeePassDiceware/releases/latest/download/KeePassDiceware.dll",
+    "released": "2025-07-07",
     "version": "2.1.0",
     "sha256": "279e37243a03320b6dc653d32b8d8a9fe51968b19d2969b626f2241b2139e7f8",
     "pluginName": "KeePassDiceware"
@@ -1168,11 +1462,20 @@
     "website": "https://github.com/quinterojose/KeePassDPG",
     "description": "A plugin that allows creating easy to remember passwords based on a word dictionary (with support for custom character substitutions, specific letter capitalization, ...).",
     "group": "Utilities",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/quinterojose/KeePassDPG/main/plugin-version.txt",
     "download": "https://github.com/quinterojose/KeePassDPG/releases/latest/download/KeePassDPG.plgx",
-    "version": "1.3.0",
+    "released": "2023-12-31",
+    "version": "1.3",
     "sha256": "41024f23902c76d1ae97ff636202861432d0fd6d7730025a338e7c211203cbef",
-    "pluginName": "KeePassDPG"
+    "pluginName": "KeePassDPG",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/ppgenkeepassdpg.png",
+      "sha256": "3025e9fe13a048c60c4e6ea1e37bdaa78c2b1fc4f57ed1ebcd98de379b65a66a",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "ppgenmarktwain",
@@ -1186,10 +1489,13 @@
     "website": "https://github.com/tdriver/MarkTwain",
     "description": "Generates passwords as described by XKCD (consisting of words, digits and symbols).",
     "group": "Utilities",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "download": "https://raw.githubusercontent.com/tdriver/MarkTwain/main/output/MarkTwain.dll",
     "sha256": "95b04062ab4c2d57468ce50a04dcb2dbf516c489fdd4fae7704c72e15fc9fec5",
-    "version": "2.60.1",
-    "pluginName": "MarkTwain"
+    "released": null,
+    "pluginName": "MarkTwain",
+    "version": "2.60.1"
   },
   {
     "id": "pwchrem",
@@ -1209,10 +1515,19 @@
     "sourceCode": null,
     "download": "https://github.com/tiuub/PasswordChangeReminder/releases/latest/download/PasswordChangeReminder.plgx",
     "website": "https://github.com/tiuub/PasswordChangeReminder",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/tiuub/PasswordChangeReminder/master/VERSION",
-    "version": "1.2.0",
+    "released": "2021-07-21",
+    "version": "1.2.0.0",
     "sha256": "ce38479712510243b052aecfdf3f387dde0670bc9b5c862d953fe3d7d25f9cbe",
-    "pluginName": "PasswordChangeReminder"
+    "pluginName": "PasswordChangeReminder",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/pwchrem.png",
+      "sha256": "9f97c3a4dca29f7694d5bcd720788237b3b34bf0a5fb0c27eb981ec52fb6167a",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "patpass",
@@ -1230,9 +1545,18 @@
     "sourceCode": null,
     "download": "https://github.com/zedseven/PatternPass/releases/latest/download/PatternPass.plgx",
     "website": "https://github.com/zedseven/PatternPass",
+    "license": "MIT",
+    "discontinued": false,
+    "released": "2019-12-18",
     "version": "1.0",
     "sha256": "3c605d569493b1277ef2caf70a9181a5fc574c12ef2ef62936a0d61ad5b7649d",
-    "pluginName": "PatternPass"
+    "pluginName": "PatternPass",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/patpass.png",
+      "sha256": "e4c84c39da7346990ad41ae9ed50d29bda5af315e487dbe3e1e9dd49b8e086bb",
+      "license": "MIT",
+      "author": "Zacchary Dempsey-Plante"
+    }
   },
   {
     "id": "pedcalc",
@@ -1252,10 +1576,19 @@
     "sourceCode": null,
     "download": "https://github.com/Rookiestyle/PEDCalc/releases/latest/download/PEDCalc.plgx",
     "website": "https://github.com/Rookiestyle/PEDCalc",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/PEDCalc/master/version.info",
+    "released": "2024-05-11",
     "version": "1.14.2",
     "sha256": "f96cae661055cda64dee91e45006e1d25258425b93b5fcd72e85ce43b0218ce0",
-    "pluginName": "PEDCalc - Password Expiry Calculator"
+    "pluginName": "PEDCalc - Password Expiry Calculator",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/pedcalc.png",
+      "sha256": "e12218542c10be1509ebde7ec98507674d3b98eee574ef0d80edfe98d794b06f",
+      "license": "GPL-3.0",
+      "author": "Rookiestyle"
+    }
   },
   {
     "id": "pickcharsdef",
@@ -1273,9 +1606,18 @@
     "sourceCode": null,
     "download": "https://github.com/xatupal/PickCharsDeferred/releases/latest/download/PickCharsDeferred.plgx",
     "website": "https://github.com/xatupal/PickCharsDeferred",
+    "license": "MIT",
+    "discontinued": false,
+    "released": "2019-04-10",
     "version": "1.2",
     "sha256": "944c4d7919988ea45f20952853f24068e0deea0de5df1988f56cdd6e73fe8183",
-    "pluginName": "PickCharsDeferred"
+    "pluginName": "PickCharsDeferred",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/pickcharsdef.png",
+      "sha256": "2799774d7a4e900da1e8cddd4c4c81573c3cc9814a59a95a71258c6419dff3c1",
+      "license": "MIT",
+      "author": "Krzysztof Łaputa"
+    }
   },
   {
     "id": "propwgen",
@@ -1293,9 +1635,17 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/pronouncepwgen/files/pronouncepwgen/{major}.{minor}.{patch}b/PronouncePwGen-{major}.{minor}.{patch}b.zip/download",
     "website": "https://sourceforge.net/projects/pronouncepwgen/",
-    "version": "1.0.4",
+    "license": "GPL-2.0",
+    "released": "2011-08-15",
     "sha256": "0eb5bf12b65cc60610cb72b391d14ddb6b4c9bd1931441a921e245efebe69aa1",
-    "pluginName": "KeePass Pronounceable Password Generator"
+    "pluginName": "KeePass Pronounceable Password Generator",
+    "version": "1.0.4",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/propwgen.png",
+      "sha256": "3025e9fe13a048c60c4e6ea1e37bdaa78c2b1fc4f57ed1ebcd98de379b65a66a",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "advconn",
@@ -1313,10 +1663,19 @@
     "sourceCode": null,
     "download": "https://github.com/aalbng/AdvancedConnectPlugin/releases/latest/download/AdvancedConnectPlugin.plgx",
     "website": "https://github.com/aalbng/AdvancedConnectPlugin",
+    "license": "Apache-2.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/aalbng/AdvancedConnectPlugin/master/version.txt",
+    "released": "2026-08-14",
     "version": "1.0.11",
     "sha256": "a73713b0951abbfb0a434b0733a37cb48828be36bae23793dcca4239cb537234",
-    "pluginName": "Advanced Connect Plugin"
+    "pluginName": "Advanced Connect Plugin",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/advconn.png",
+      "sha256": "5cbf0bcf1341b872a0f29554e21bdf8e52d868c855fdd7f23c80475d4d1295f0",
+      "license": "NOASSERTION",
+      "author": "Andreas Albang"
+    }
   },
   {
     "id": "quickconnect",
@@ -1334,7 +1693,10 @@
     "sourceCode": null,
     "download": "https://github.com/cristianst85/QuickConnectPlugin/releases/latest/download/QuickConnectPlugin-{major}.{minor}.{patch}.zip",
     "website": "https://github.com/cristianst85/QuickConnectPlugin",
+    "license": "GPL-2.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/cristianst85/QuickConnectPlugin/master/VERSION",
+    "released": "2025-03-26",
     "version": "0.6.1",
     "sha256": "647d3accf303a794be077d0710775e60c2dfc164a1a193b00ac1d79bd6f5e645",
     "pluginName": "QuickConnectPlugin"
@@ -1358,10 +1720,19 @@
     "sourceCode": null,
     "download": "https://github.com/CennoxX/KeePass-QuickSearch/releases/latest/download/QuickSearch.plgx",
     "website": "https://github.com/CennoxX/KeePass-QuickSearch/",
+    "license": "NOASSERTION",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/CennoxX/KeePass-QuickSearch/master/QuickSearchVersion.txt",
+    "released": "2026-08-17",
     "version": "2.45",
     "sha256": "cc4dc9cb161f6d8de61aac3c7f63f82c74330c5ed35f0047b74cd5974d41835c",
-    "pluginName": "QuickSearch"
+    "pluginName": "QuickSearch",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/quicksearch.png",
+      "sha256": "56a5b4d731ec18f1ec2882c717b26d1d0a35eca9932955fc0decd542ad6021e0",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "qcol",
@@ -1380,9 +1751,11 @@
     "sourceCode": "https://keepass.info/extensions/v2/qualitycolumn/QualityColumn-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/qualitycolumn/QualityColumn-{major}.{minor}.zip",
     "website": null,
-    "version": "1.3",
     "sha256": "02c5ae800575c6b71648ca1037b608154d681489574a360587f9a7f48aca0df1",
-    "pluginName": "QualityColumn"
+    "released": "2021-05-07",
+    "license": "GPL-2.0",
+    "pluginName": "QualityColumn",
+    "version": "1.3"
   },
   {
     "id": "qhl",
@@ -1401,7 +1774,10 @@
     "sourceCode": null,
     "download": "https://github.com/sdrichter/QualityHighlighter/releases/latest/download/QualityHighlighter.plgx",
     "website": "https://github.com/sdrichter/QualityHighlighter",
+    "license": "GPL-2.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/sdrichter/QualityHighlighter/master/VERSION",
+    "released": "2017-01-14",
     "version": "1.3.0.1",
     "sha256": "ba35239c6674a3aa27c0b7a0873176625320485bf63dd8434eb28bec206edd9a",
     "pluginName": "QualityHighlighter"
@@ -1422,10 +1798,19 @@
     "sourceCode": null,
     "download": "https://github.com/ihanson/KeePass-Rule-Builder/releases/latest/download/RuleBuilder.dll",
     "website": "https://github.com/ihanson/KeePass-Rule-Builder",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/ihanson/KeePass-Rule-Builder/main/RuleBuilder/version.txt",
+    "released": "2026-04-07",
     "version": "3.5",
     "sha256": "9703ccbe25adfaa2e59a85f7a2555d5b21d6fc75c24c83ba912111c287c64a0c",
-    "pluginName": "Rule Builder"
+    "pluginName": "Rule Builder",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/rulebuilder.png",
+      "sha256": "b347517f37b9de479eeb8d2067a677d3dd7ae7e2912af347e1aac3e19dbda336",
+      "license": "MIT",
+      "author": "Ira Hanson"
+    }
   },
   {
     "id": "snttopw",
@@ -1443,7 +1828,10 @@
     "sourceCode": null,
     "download": "https://github.com/topaz1008/SentenceToPassword/releases/latest/download/SentenceToPassword.plgx",
     "website": "https://github.com/topaz1008/SentenceToPassword",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/topaz1008/SentenceToPassword/master/plugin.version",
+    "released": "2026-05-23",
     "version": "1.0.0",
     "sha256": "219b5c2153c8ea3a6f123d246e48535f1fe31756c678120ad35fb6f79734ad27",
     "pluginName": "SentenceToPassword"
@@ -1483,9 +1871,17 @@
     "sourceCode": null,
     "download": "http://niki.hammler.net/wiki/Special:FilePath/TAN_Placeholder-v{major}.{minor}.zip",
     "website": "http://niki.hammler.net/wiki/KeePass#TAN_Placeholder",
-    "version": "1.1",
     "sha256": "056b18d609c0c49f74df47e5fc28323795d5ef2e267ae84ec74982cb12a4024c",
-    "pluginName": "TAN Placeholder"
+    "released": "2015-04-18",
+    "license": "GPL-2.0",
+    "pluginName": "TAN Placeholder",
+    "version": "1.1",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/tanplh.png",
+      "sha256": "8adb68a341caf8a8d2d48d137f4bce460f4face97badfbedae2d9342e35785b7",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni, Dominik Reichl"
+    }
   },
   {
     "id": "teamvwammyy",
@@ -1503,6 +1899,9 @@
     "sourceCode": null,
     "download": "https://github.com/EmilKmetski/KeePassTeamViewerAndAmmy/releases/latest/download/TeamViewerAndAmmyy{major}.{minor}.zip",
     "website": "https://github.com/EmilKmetski/KeePassTeamViewerAndAmmy",
+    "license": "GPL-2.0",
+    "discontinued": false,
+    "released": "2019-05-27",
     "version": "1.0",
     "sha256": "8c7c3f93191ac261c276198a338ba0828a3a74e50054bb35e9e9c0d4cb01a2c6",
     "pluginName": "TeamViewerAndAmmyy"
@@ -1523,9 +1922,17 @@
     "sourceCode": null,
     "download": "http://gogogadgetscott.info/keepass/titledisplay/TitleDisplay-{major}.{minor}.zip",
     "website": "http://gogogadgetscott.info/keepass/titledisplay/",
-    "version": "1.4",
     "sha256": "61cdcebe0992b8d7426880ddb8ad96a5b22f19d9ed5c8a99f13d89c1db918b06",
-    "pluginName": "Title Display"
+    "released": "2019-07-05",
+    "license": "GPL-3.0",
+    "pluginName": "Title Display",
+    "version": "1.4",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/titledisplay.png",
+      "sha256": "7ff90ceb6cf0b1cdd44515316e94443622bc247b3373854a74c3a75121d368ba",
+      "license": "GPL-3.0",
+      "author": "GoGoGadgetScott"
+    }
   },
   {
     "id": "trayrecent",
@@ -1543,7 +1950,10 @@
     "sourceCode": null,
     "download": "https://github.com/fdbeirao/KeePassTrayRecentFiles/releases/latest/download/TrayRecentFiles.plgx",
     "website": "https://github.com/fdbeirao/KeePassTrayRecentFiles",
+    "license": null,
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/fdbeirao/KeePassTrayRecentFiles/master/pluginVersion",
+    "released": "2015-04-23",
     "version": "0.0.2",
     "sha256": "f4de7389aadcd2322dbf137887dd3753d80c530071197d5707c851bdb29542bb",
     "pluginName": "TrayRecentFiles"
@@ -1597,10 +2007,19 @@
     "sourceCode": null,
     "download": "https://github.com/TheFreeman193/KeePassVeraCryptMount/releases/latest/download/KeePassVeraCryptMount.plgx",
     "website": "https://github.com/TheFreeman193/KeePassVeraCryptMount",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/TheFreeman193/KeePassVeraCryptMount/main/version_manifest.txt",
+    "released": "2026-11-16",
     "version": "1.1.0",
     "sha256": "6beff0fea245dd913b66a748b6ffe5a00319b70d04eadf961a6cb5a507bef2b8",
-    "pluginName": "KeePassVeraCryptMount"
+    "pluginName": "KeePassVeraCryptMount",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/tcmount_veracrypt_fork_nicholasbissell.png",
+      "sha256": "195e3f82c22b5e46e2b1ff79b90a9f54cac65e3d04e0ba2cf549fe0a21af16a8",
+      "license": "NOASSERTION",
+      "author": "IDRIX"
+    }
   },
   {
     "id": "tcmount_veracrypt_fork_f2na50oc1",
@@ -1617,7 +2036,10 @@
     "sourceCode": null,
     "download": "https://github.com/F2NA50OC1/KeePassVeraCryptMount/releases/latest/download/KeePassVeraCryptMount.plgx",
     "website": "https://github.com/F2NA50OC1/KeePassVeraCryptMount",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/F2NA50OC1/KeePassVeraCryptMount/main/version-info.txt",
+    "released": "2026-12-14",
     "version": "2.0.1",
     "sha256": "58fc2c64b70af9c03a882bbb917a1833456e33965d495a7ea319db45033e0543",
     "pluginName": "KeePassVeraCryptMount"
@@ -1638,9 +2060,17 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/tcad-kp2/files/TrueCrypt%20AutoDismount%20v.%20{major}.{minor}.{patch}.{revision}/TrueCryptAutoDismount.plgx/download",
     "website": "https://sourceforge.net/projects/tcad-kp2/",
-    "version": "1.0.0.1",
+    "license": null,
+    "released": "2013-06-10",
     "sha256": "0fa6651eb82c1efaabe496f505e4cecc00fa7be219d6dee9db1eca28c0b3c5ff",
-    "pluginName": "TrueCrypt AutoDismount"
+    "pluginName": "TrueCrypt AutoDismount",
+    "version": "1.0.0.1",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/tcauto.png",
+      "sha256": "fa6af903c2c8b4cc278a1dcc9b9d97e191c1aaf1d095050274b2bc29aeaf015e",
+      "license": "NOASSERTION",
+      "author": "TrueCrypt Foundation"
+    }
   },
   {
     "id": "tcauto_veracrypt",
@@ -1675,6 +2105,9 @@
     "sourceCode": null,
     "download": "https://github.com/markbott/CertKeyProvider/releases/latest/download/CertKeyProviderPlugin.plgx",
     "website": "https://github.com/markbott/CertKeyProvider",
+    "license": "GPL-2.0",
+    "discontinued": false,
+    "released": "2017-06-21",
     "version": "1.0.0",
     "sha256": "241d2642f29774b582afded020ba02cc63adc14dec277040412acd93992b6d7b",
     "pluginName": "CertKeyProviderPlugin"
@@ -1696,8 +2129,10 @@
     "download": "https://creativeit.eu/download/keepass-plugins/MultiCertKeyProvider/MultiCertKeyProvider-3-20-25-11.plgx",
     "website": "https://creativeit.eu/en/our-software/keepass-plugins/multi-cert-keyprovider-plugin/",
     "sha256": "9eac506caa0b2796e3e9b29a62379201d66130cc65d3f1eeeba16cf11d1df88d",
-    "version": "3.20.25.11",
-    "pluginName": "MultiCertKeyProvider"
+    "released": "2025-11-05",
+    "license": "GPL-2.0",
+    "pluginName": "MultiCertKeyProvider",
+    "version": "3.20.25.11"
   },
   {
     "id": "rsacertkeyprov",
@@ -1716,8 +2151,9 @@
     "download": "https://creativeit.eu/download/keepass-plugins/RSACertKeyProvider/RSACertKeyProvider-3-20-25-11.plgx",
     "website": "https://creativeit.eu/en/our-software/keepass-plugins/rsa-cert-keyprovider-plugin/",
     "sha256": "e186e69f99404b221c5de7bbfe297fc31cc90349d5f75423928ce8055c12a4e2",
-    "version": "3.20.25.11",
-    "pluginName": "RSACertKeyProvider"
+    "released": "2025-11-05",
+    "pluginName": "RSACertKeyProvider",
+    "version": "3.20.25.11"
   },
   {
     "id": "keymgr",
@@ -1735,6 +2171,9 @@
     "sourceCode": null,
     "download": "https://github.com/sbidy/KeePass-KeyManager/releases/latest/download/KeyManagerUI.plgx",
     "website": "https://github.com/sbidy/KeePass-KeyManager",
+    "license": "GPL-3.0",
+    "discontinued": false,
+    "released": "2018-01-15",
     "version": "1.3",
     "sha256": "b1dd9e61153288c683499e6898e74cd610aaf247b7222a9fe14377a4335d9113",
     "pluginName": "KeyManagerUI"
@@ -1755,7 +2194,10 @@
     "sourceCode": null,
     "download": "https://github.com/BodnarSoft/KeePass-Smart-Certificate-Key-Provider/releases/latest/download/SmartCertificateKeyProviderPlugin.dll",
     "website": "https://github.com/BodnarSoft/KeePass-Smart-Certificate-Key-Provider",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/BodnarSoft/KeePass-Smart-Certificate-Key-Provider/master/PluginVersion.txt",
+    "released": "2018-03-28",
     "version": "2.0.1",
     "sha256": "8523b19f3e0940b3180fb70b873f98db324483321aed1eb6338e8912ae3401c9",
     "pluginName": "SmartCertificateKeyProviderPlugin"
@@ -1777,9 +2219,17 @@
     "sourceCode": "https://keepass.info/extensions/v2/otpkeyprov/OtpKeyProv-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/otpkeyprov/OtpKeyProv-{major}.{minor}.zip",
     "website": null,
-    "version": "2.7",
     "sha256": "a3e36538b2ee7eb521c903270f436921f177a5f11c5dbe22d185bcecce761481",
-    "pluginName": "OtpKeyProv"
+    "released": "2023-06-19",
+    "license": "GPL-2.0",
+    "pluginName": "OtpKeyProv",
+    "version": "2.7",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/otpkeyprov.png",
+      "sha256": "82b06cfb2bc88af71e46cc97da94b7f676b663a430129cb76d401c6b55451113",
+      "license": "GPL-2.0",
+      "author": "Dominik Reichl"
+    }
   },
   {
     "id": "keechl",
@@ -1800,10 +2250,19 @@
     "sourceCode": null,
     "download": "https://github.com/tdhayer/KeeChallenge-Modern/releases/latest/download/KeeChallenge-Modern-v{major}.{minor}.{patch}.zip",
     "website": "https://github.com/tdhayer/KeeChallenge-Modern",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/tdhayer/KeeChallenge-Modern/master/VERSION",
+    "released": "2026-11-04",
     "version": "2.0.9",
     "sha256": "1ed9f7ddca41fcf7346594932d90d9e232407194308ba8eb47c69566d6c34e17",
-    "pluginName": "KeeChallenge"
+    "pluginName": "KeeChallenge",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keechl.png",
+      "sha256": "7f5ee4fdc0baa9f0a990963109c1193d3421f2a5db48484ce7d8dbf75abea202",
+      "license": "NOASSERTION",
+      "author": "Yubico"
+    }
   },
   {
     "id": "kpotp",
@@ -1826,10 +2285,19 @@
     "sourceCode": null,
     "download": "https://github.com/Rookiestyle/KeePassOTP/releases/latest/download/KeePassOTP.plgx",
     "website": "https://github.com/Rookiestyle/KeePassOTP",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/KeePassOTP/master/version.info",
+    "released": "2026-10-24",
     "version": "1.13",
     "sha256": "4118760f3807e834c0816257810d021f15fc43145aeb8b98af1e188dc0e44198",
-    "pluginName": "KeePassOTP"
+    "pluginName": "KeePassOTP",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpotp.png",
+      "sha256": "6eccafff83ccdb9ea0fd11b8880e3671bd6bad55da85aad08e90dfb520415458",
+      "license": "GPL-3.0",
+      "author": "Rookiestyle"
+    }
   },
   {
     "id": "keeotp",
@@ -1852,10 +2320,19 @@
     "sourceCode": null,
     "download": "https://github.com/tiuub/KeeOtp2/releases/latest/download/KeeOtp2.plgx",
     "website": "https://github.com/tiuub/KeeOtp2",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/tiuub/KeeOtp2/master/VERSION",
-    "version": "1.6.0",
+    "released": "2025-03-21",
+    "version": "1.6.0.0",
     "sha256": "4dd190334bfab1b6c0baed898e3f500479768820082a4559151c9a8143cc6b7e",
-    "pluginName": "KeeOtp2"
+    "pluginName": "KeeOtp2",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keeotp.png",
+      "sha256": "0bcbbb8a6dc212a248585d707359c48259db4f36c1693204eb63192b4a896c6c",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "keetraytotp",
@@ -1879,10 +2356,19 @@
     "sourceCode": null,
     "download": "https://github.com/KeeTrayTOTP/KeeTrayTOTP/releases/latest/download/KeeTrayTOTP.plgx",
     "website": "https://github.com/KeeTrayTOTP/KeeTrayTOTP",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/KeeTrayTOTP/KeeTrayTOTP/master/version_manifest.txt",
-    "version": "0.108.0",
+    "released": "2020-09-12",
+    "version": "0.108.0.0",
     "sha256": "4f7251a9bbb79cad04aee96d1809c6b36d43285a9f3834fef5330fc97ae8bc09",
-    "pluginName": "KeeTrayTOTP"
+    "pluginName": "KeeTrayTOTP",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keetraytotp.png",
+      "sha256": "281aef6b423271cd5e1a9affc126a1e226237963473c6cc92ad3f392f422acc4",
+      "license": "CC-BY-2.5",
+      "author": "Mark James"
+    }
   },
   {
     "id": "tfqrcr",
@@ -1904,9 +2390,17 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/twofactorqrcodereader/files/v{major}.{minor}/TwoFactorQRCodeReader-v{major}.{minor}.zip/download",
     "website": "https://sourceforge.net/projects/twofactorqrcodereader/",
-    "version": "0.3",
+    "license": "GPL-3.0",
+    "released": "2021-03-27",
     "sha256": "c1c4cc0ba98f794259601af48f78f5702b90d53ced636a7b6ba5b944036a6b7a",
-    "pluginName": "TwoFactorQRCodeReader"
+    "pluginName": "TwoFactorQRCodeReader",
+    "version": "0.3",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/tfqrcr.png",
+      "sha256": "0a8d2cb45cd2dc8378c30731f0cd74980bb5dbab904bacf85a23de630c84fbee",
+      "license": "GPL-3.0",
+      "author": "Alex Vallat"
+    }
   },
   {
     "id": "keyxchanger",
@@ -1922,11 +2416,13 @@
     "similar": [],
     "group": "Cryptography & Key Providers",
     "sourceCode": null,
-    "download": "https://sourceforge.net/projects/kxch/files/v{major}.{minor}.{patch}b/kxch%20v{major}.{minor}.{patch}b%20portable%20KeePass.zip/download",
+    "download": "https://sourceforge.net/projects/kxch/files/v0.3.3b/kxch%20v0.3.3b%20portable%20KeePass.zip/download",
     "website": "https://sourceforge.net/projects/kxch/",
-    "version": "0.3.3",
+    "license": null,
+    "released": "2009-09-12",
     "sha256": "589070764f3d5b05d257e1b89f9194500756c5b16913f366c53cc3ceb2f3a3f2",
-    "pluginName": "Key Xchanger plugin"
+    "pluginName": "Key Xchanger plugin",
+    "version": "0.1.1.0"
   },
   {
     "id": "kprfid",
@@ -1944,10 +2440,19 @@
     "sourceCode": null,
     "download": "https://github.com/leosac/keepassrfid/releases/latest/download/keepassrfid.plgx",
     "website": "https://github.com/leosac/keepassrfid",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/leosac/keepassrfid/master/latest-version.txt",
-    "version": "2.2.0",
+    "released": "2022-10-24",
+    "version": "2.2",
     "sha256": "5e4b83608ee148940fbc5d4b8ee8368efb489f5a1855b706a70bfc4daf514d35",
-    "pluginName": "KeePassRFID"
+    "pluginName": "KeePassRFID",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kprfid.png",
+      "sha256": "4e74d8966f18219b5b5376926282347179a26054fabd1dc2698395f16e851717",
+      "license": "GPL-3.0",
+      "author": "Leosac"
+    }
   },
   {
     "id": "keeperso",
@@ -1982,10 +2487,19 @@
     "sourceCode": null,
     "download": "https://github.com/elebree/KeePass2Trezor/releases/latest/download/KeePass2Trezor.zip",
     "website": "https://github.com/elebree/KeePass2Trezor",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/elebree/KeePass2Trezor/master/keepass.version",
+    "released": "2026-12-13",
     "version": "1.1.1",
     "sha256": "e4e761854b8e5851b9581c4bd6ef052e6233d1c6e1c176ee0883ca8823dbff45",
-    "pluginName": "Trezor Key Provider Plugin"
+    "pluginName": "Trezor Key Provider Plugin",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kptrezor.png",
+      "sha256": "13dd5fb0af1079fade5847b60b00772da91f402eb070b6954681f3394a728676",
+      "license": "NOASSERTION",
+      "author": "SatoshiLabs"
+    }
   },
   {
     "id": "logincard",
@@ -2003,8 +2517,8 @@
     "sourceCode": null,
     "download": "https://web.archive.org/web/20141019215608/http://www.dk2.de/dl/KeePassLoginCard.plgx",
     "website": "https://web.archive.org/web/20141019215608/http://dk2.de/logincard-key-provider",
-    "sha256": "4e6f5be3da192d0f479d62b8ced25552d2727bc2945dee58d2673e6aba85a226",
     "version": "0.1.0.0",
+    "sha256": "4e6f5be3da192d0f479d62b8ced25552d2727bc2945dee58d2673e6aba85a226",
     "pluginName": "LoginCard KeyProvider"
   },
   {
@@ -2022,7 +2536,15 @@
     "similar": [],
     "group": "Cryptography & Key Providers",
     "sourceCode": "https://github.com/digitronicnet/keepass-tokenengine-plugin",
-    "website": "https://www.digitronic.net/keepass-plugin-fuer-smartlogon/"
+    "website": "https://www.digitronic.net/keepass-plugin-fuer-smartlogon/",
+    "license": "GPL-3.0",
+    "discontinued": false,
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/tokenengine.png",
+      "sha256": "01979da14432fe9d5b90b43dc8c9f710e632f23614bce61852fd87062370205a",
+      "license": "GPL-3.0",
+      "author": "digitronic"
+    }
   },
   {
     "id": "keysrv",
@@ -2038,7 +2560,9 @@
     "similar": [],
     "group": "Cryptography & Key Providers",
     "sourceCode": null,
-    "website": "https://github.com/pletexier/KeePassKeyServer"
+    "website": "https://github.com/pletexier/KeePassKeyServer",
+    "license": null,
+    "discontinued": false
   },
   {
     "id": "twofishcipher",
@@ -2056,9 +2580,11 @@
     "sourceCode": null,
     "download": "http://gogogadgetscott.info/keepass/twofishcipher/TwofishCipher-{major}.{minor}.zip",
     "website": "http://gogogadgetscott.info/keepass/twofishcipher/",
-    "version": "1.4",
     "sha256": "a1549af5c3db5d22aaef01539b8851ac5e11ca909bb609f0dcdeebf6dbd9f0b4",
-    "pluginName": "Twofish Cipher"
+    "released": "2019-06-24",
+    "license": "GPL-3.0",
+    "pluginName": "Twofish Cipher",
+    "version": "1.4"
   },
   {
     "id": "serpentcipher",
@@ -2076,6 +2602,9 @@
     "sourceCode": null,
     "download": "https://github.com/drizzt/KeePass-SerpentCipher/releases/latest/download/SerpentCipher-{major}.{minor}.zip",
     "website": "https://github.com/drizzt/KeePass-SerpentCipher",
+    "license": "GPL-3.0",
+    "discontinued": false,
+    "released": "2015-08-10",
     "version": "1.0",
     "sha256": "5e52d648845bc955ad18609313e8ce415a7d5cb5ddc342845656cc131518c8b3",
     "pluginName": "Serpent Cipher"
@@ -2096,9 +2625,12 @@
     "sourceCode": null,
     "download": "https://raw.githubusercontent.com/sbennett1990/KeePass-SalsaCipher/master/Salsa20Cipher.plgx",
     "website": "https://github.com/sbennett1990/KeePass-SalsaCipher",
+    "license": "BSD-2-Clause",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/sbennett1990/KeePass-SalsaCipher/master/version-information.txt",
     "version": "0.6.0",
     "sha256": "28fb4224e4b579fd9f3587ab7455696454fa2cf80b474fb2c9b6fc99d6376fd7",
+    "released": "2015-08-19",
     "pluginName": "Salsa20 Cipher"
   },
   {
@@ -2135,9 +2667,11 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/multicipher-plugin-for-keepass/files/{major}.{minor}/MultiCipher.zip/download",
     "website": "https://titasraha.com/multicipher/",
-    "version": "2.2",
     "sha256": "46ac3bb48f2339d5fc3ccf612fb54f20de48c1471372d065c00881ff426b87da",
-    "pluginName": "Multi Cipher"
+    "released": "2020-04-21",
+    "license": "GPL-3.0",
+    "pluginName": "Multi Cipher",
+    "version": "2.2"
   },
   {
     "id": "quickunlock",
@@ -2157,10 +2691,19 @@
     "sourceCode": null,
     "download": "https://github.com/JanisEst/KeePassQuickUnlock/releases/latest/download/KeePassQuickUnlock.plgx",
     "website": "https://github.com/JanisEst/KeePassQuickUnlock",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassQuickUnlock/master/keepass.version",
-    "version": "2.4",
+    "released": "2018-04-10",
+    "version": "2.4.0",
     "sha256": "feaf3323f30def99448f170e5c39db1f58fc9008fe8d3686fa99c98b9039cd50",
-    "pluginName": "KeePassQuickUnlock"
+    "pluginName": "KeePassQuickUnlock",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/quickunlock.png",
+      "sha256": "671352628af754900a5eed2e7a6abad2dcf7faddd8df47ecf55d8414f2ee3ffb",
+      "license": "MIT",
+      "author": "Janis Estelmann"
+    }
   },
   {
     "id": "lockassist",
@@ -2180,10 +2723,19 @@
     "sourceCode": null,
     "download": "https://github.com/Rookiestyle/LockAssist/releases/latest/download/LockAssist.plgx",
     "website": "https://github.com/Rookiestyle/LockAssist",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/LockAssist/master/version.info",
+    "released": "2026-08-29",
     "version": "3.10",
     "sha256": "90d2173bb00be070325d2f2dd96a9af90fb40f562cefc4af1ad5ac25d1640690",
-    "pluginName": "LockAssist"
+    "pluginName": "LockAssist",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/lockassist.png",
+      "sha256": "ca4135f26d09ebaa45b86d66b2430904f2d577f94195b6cf2d23b8a1fafa7664",
+      "license": "GPL-2.0",
+      "author": "Dominik Reichl"
+    }
   },
   {
     "id": "winhello",
@@ -2205,10 +2757,19 @@
     "sourceCode": null,
     "download": "https://github.com/sirAndros/KeePassWinHello/releases/latest/download/KeePassWinHelloPlugin.plgx",
     "website": "https://github.com/sirAndros/KeePassWinHello",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/sirAndros/KeePassWinHello/master/keepass.version",
+    "released": "2024-04-07",
     "version": "3.3.1",
     "sha256": "cc3decd67857d11031690f06a35c3cd555eed70f77806d909ae8e5e9a66f5e64",
-    "pluginName": "KeePassWinHello"
+    "pluginName": "KeePassWinHello",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/winhello.png",
+      "sha256": "e29d3ca79d2e87c4308f139e41d76454d8c0a69cc695a5bc58092f5632c58808",
+      "license": "MIT",
+      "author": "Sasha Sitnikov, Andrey Osipkov"
+    }
   },
   {
     "id": "winhellou",
@@ -2229,10 +2790,19 @@
     "sourceCode": null,
     "download": "https://github.com/Angelelz/WinHelloUnlock/releases/latest/download/WinHelloUnlock.dll",
     "website": "https://github.com/Angelelz/WinHelloUnlock",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Angelelz/WinHelloUnlock/master/WinHelloUnlock/keepass.version",
+    "released": "2022-02-05",
     "version": "1.6.1",
     "sha256": "cfd33b58f496aebd6d812f194d08e42fa5429539801af27aa013fdb2ad8f4bb9",
-    "pluginName": "WinHelloUnlock"
+    "pluginName": "WinHelloUnlock",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/winhellou.png",
+      "sha256": "b440195f1f79e4f14ab4a8707fffa8ec88559619dd9e141175133934af757191",
+      "license": "NOASSERTION",
+      "author": "Microsoft"
+    }
   },
   {
     "id": "kppasskeykp",
@@ -2250,10 +2820,19 @@
     "sourceCode": null,
     "download": "https://github.com/brlumen/KeePassPasskeyKeyProvider/releases/latest/download/KeePassPasskeyKeyProvider.dll",
     "website": "https://github.com/brlumen/KeePassPasskeyKeyProvider",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/brlumen/KeePassPasskeyKeyProvider/master/keepass.version",
+    "released": "2026-09-30",
     "version": "1.0.1",
     "sha256": "f6939e6e8e516b542802c85d6be7834eb4250efb64f21d47a62d8845823ce343",
-    "pluginName": "KeePassPasskeyKeyProvider"
+    "pluginName": "KeePassPasskeyKeyProvider",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kppasskeykp.png",
+      "sha256": "32b50c39e7b4170e2a1f5a1d5922d6cc487a932c2c964e1049fab66445e0c90e",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "kpprotkeystore",
@@ -2276,8 +2855,11 @@
     "sourceCode": null,
     "download": "https://github.com/CSquared167/KeePassProtectedKeyStore/releases/latest/download/KeePassProtectedKeyStore.zip",
     "website": "https://github.com/CSquared167/KeePassProtectedKeyStore",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/CSquared167/KeePassProtectedKeyStore/master/VersionInfo.txt",
-    "version": "1.5.0",
+    "released": "2026-06-20",
+    "version": "1.5.0.0",
     "sha256": "35dbc7dd16a3db9714e8a072eb03731f24e3376b4ab01fc5daec61919003b7f6",
     "pluginName": "KeePassProtectedKeyStore"
   },
@@ -2300,9 +2882,17 @@
     "sourceCode": "https://keepass.info/extensions/v2/winkee/WinKee-{major}.{minor}.{patch}-Source.zip",
     "download": "https://keepass.info/extensions/v2/winkee/WinKee-{major}.{minor}.{patch}.zip",
     "website": null,
-    "version": "2.39.1",
     "sha256": "15f1f7a562f0d26e72bb8513dfef99f04b1f95983216b4f2b355591556af1143",
-    "pluginName": "WinKee"
+    "released": "2018-06-10",
+    "license": "GPL-2.0",
+    "pluginName": "WinKee",
+    "version": "2.39.1",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/winkee.png",
+      "sha256": "a21b5c59ce9e08e73a7c7db87a588e75173bc05d772db64b1f30c94944f031cd",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "kpautounlock",
@@ -2323,10 +2913,19 @@
     "sourceCode": null,
     "download": "https://github.com/jeremy-bourgin/KeePassAutoUnlock/releases/latest/download/KeePassAutoUnlock.plgx",
     "website": "https://github.com/jeremy-bourgin/KeePassAutoUnlock",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/jeremy-bourgin/KeePassAutoUnlock/master/versionInfo.txt",
+    "released": "2020-10-07",
     "version": "1.0.0.0",
     "sha256": "d1ac832e854a5aa7aac1c6bb473c5292127252f18bdb1c4a1790184d0f2252a1",
-    "pluginName": "KeePassAutoUnlock"
+    "pluginName": "KeePassAutoUnlock",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpautounlock.png",
+      "sha256": "a21b5c59ce9e08e73a7c7db87a588e75173bc05d772db64b1f30c94944f031cd",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "kpcpeo",
@@ -2344,10 +2943,19 @@
     "sourceCode": null,
     "download": "https://github.com/quinterojose/KeePassCPEO/releases/latest/download/KeePassCPEO.plgx",
     "website": "https://github.com/quinterojose/KeePassCPEO",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/quinterojose/KeePassCPEO/main/plugin-version.txt",
+    "released": "2023-12-31",
     "version": "1.5.0",
     "sha256": "679ee928c6f3a123d2959a29919faee498f1437d20aa8e2742618871d18324b9",
-    "pluginName": "KeePassCPEO"
+    "pluginName": "KeePassCPEO",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpcpeo.png",
+      "sha256": "d18a97cd98a289ed6b24ebdcddbdf54f8b8fe6bace48ce4ef81b1d56aa534d80",
+      "license": "MIT",
+      "author": "Jose Quintero"
+    }
   },
   {
     "id": "keemodifiedby",
@@ -2367,9 +2975,11 @@
     "sourceCode": "https://keepass.info/extensions/v2/keemodifiedby/KeeModifiedBy-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/keemodifiedby/KeeModifiedBy-{major}.{minor}.zip",
     "website": null,
-    "version": "1.0",
     "sha256": "8082ae8befa2b81aab66c1bc65d74943da747c2e31f866597aab6c200abb2fea",
-    "pluginName": "KeeModifiedBy"
+    "released": "2023-11-16",
+    "license": "GPL-2.0",
+    "pluginName": "KeeModifiedBy",
+    "version": "1.0"
   },
   {
     "id": "kpopenid",
@@ -2387,10 +2997,19 @@
     "sourceCode": null,
     "download": "https://github.com/khelmar/KeePassOpenId/releases/latest/download/KeePassOpenId.zip",
     "website": "https://github.com/khelmar/KeePassOpenId",
+    "license": null,
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/khelmar/KeePassOpenId/master/KeePassOpenId.version",
+    "released": "2019-05-12",
     "version": "1.0.1.0",
     "sha256": "f8518bfaff44606b4b97f38e9c4545c02a0964178e70e85f4e57aeade383cf10",
-    "pluginName": "KeePassOpenId"
+    "pluginName": "KeePassOpenId",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpopenid.png",
+      "sha256": "16b64c51c5f8f57d8ece7fb86f9364486f5bcb9e476436380745d88951cff674",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "kprdp",
@@ -2408,10 +3027,19 @@
     "sourceCode": null,
     "download": "https://github.com/iSnackyCracky/KeePassRDP/releases/latest/download/KeePassRDP_v{major}.{minor}.zip",
     "website": "https://github.com/iSnackyCracky/KeePassRDP",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/iSnackyCracky/KeePassRDP/master/KeePassRDP.ver",
+    "released": "2025-03-28",
     "version": "2.3",
     "sha256": "7470703de2ad5e7fc53ac56cc0283478254f96d9bdffaa402b3b2ef0855d5785",
-    "pluginName": "KeePassRDP"
+    "pluginName": "KeePassRDP",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kprdp.png",
+      "sha256": "a31c81cb68496ec54ff8a25321fb202f02eb1e80a86f2f262be433aba3de8bde",
+      "license": "NOASSERTION",
+      "author": "Microsoft"
+    }
   },
   {
     "id": "editentrygroup",
@@ -2429,9 +3057,11 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/editentrygroup/files/v{major}.{minor}/EditEntryGroup-v{major}.{minor}.zip/download",
     "website": "https://sourceforge.net/projects/editentrygroup/",
-    "version": "0.3",
+    "license": "GPL-3.0",
+    "released": "2023-07-07",
     "sha256": "9abe4dd8523dff5a8c9ead9f51eef8212fd9475fe86f7396820053be4c40a4c5",
-    "pluginName": "EditEntryGroup"
+    "pluginName": "EditEntryGroup",
+    "version": "0.3"
   },
   {
     "id": "extendsel",
@@ -2449,7 +3079,10 @@
     "sourceCode": null,
     "download": "https://github.com/georgoswonkos/ExtendSelectionPlugin/releases/latest/download/ExtendSelectionPlugin-{major}.{minor}.{patch}.{revision}.zip",
     "website": "https://github.com/georgoswonkos/ExtendSelectionPlugin",
+    "license": null,
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/georgoswonkos/ExtendSelectionPlugin/main/version.txt",
+    "released": "2025-06-11",
     "version": "1.0.2.0",
     "sha256": "2e13112b8591ff41e5e79f44944d96dfe333b3df4ad896738c3f2f1224b625dd",
     "pluginName": "Extend Selection Plugin"
@@ -2471,9 +3104,18 @@
     "sourceCode": null,
     "download": "https://github.com/YoungSx/fluentpass/releases/latest/download/FluentPass.dll",
     "website": "https://github.com/YoungSx/fluentpass",
+    "license": null,
+    "discontinued": false,
+    "released": "2026-11-13",
     "version": "1.8.1",
     "sha256": "16715c99d7f72d2a79bf34d304d3ac7369919cec3647d1d61b500aa293bdd429",
-    "pluginName": "FluentPass"
+    "pluginName": "FluentPass",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/fluentpass.png",
+      "sha256": "1568a55038043ceb808ea0db0d02c7107201c8bf753de89508d1b71a8106532d",
+      "license": "MIT",
+      "author": "Shangxin Yang"
+    }
   },
   {
     "id": "fluenttheme",
@@ -2495,10 +3137,19 @@
     "sourceCode": null,
     "download": "https://github.com/WestMc002/KeePass-Fluent-Theme/releases/latest/download/FluentTheme.dll",
     "website": "https://github.com/WestMc002/KeePass-Fluent-Theme",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/WestMc002/KeePass-Fluent-Theme/main/keepass.version",
+    "released": "2026-12-21",
     "version": "1.82",
     "sha256": "6e15f3f8555edef739a7c1ae9ea5771843217a89fbeb4d5afc01012522d589c8",
-    "pluginName": "Fluent Theme"
+    "pluginName": "Fluent Theme",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/fluenttheme.png",
+      "sha256": "960ec80618f6d369e3dc77b764493f1638d39db1bc2175a282d41a9496ab9e0d",
+      "license": "GPL-3.0",
+      "author": "Günther Schoder"
+    }
   },
   {
     "id": "globalsearch",
@@ -2517,10 +3168,19 @@
     "sourceCode": null,
     "download": "https://github.com/Rookiestyle/GlobalSearch/releases/latest/download/GlobalSearch.plgx",
     "website": "https://github.com/Rookiestyle/GlobalSearch",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/GlobalSearch/master/version.info",
+    "released": "2026-01-29",
     "version": "1.4",
     "sha256": "87c29c85bbfb025607dc1973bff30084cc69a4aaea060d801cf05512bc4f7a0c",
-    "pluginName": "GlobalSearch"
+    "pluginName": "GlobalSearch",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/globalsearch.png",
+      "sha256": "56a5b4d731ec18f1ec2882c717b26d1d0a35eca9932955fc0decd542ad6021e0",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "groupcolumn",
@@ -2538,9 +3198,12 @@
     "sourceCode": null,
     "download": "https://raw.githubusercontent.com/jnash67/KeePassGroupColumn/master/GroupColumn.dll",
     "website": "https://github.com/jnash67/KeePassGroupColumn",
+    "license": null,
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/jnash67/KeePassGroupColumn/master/version.txt",
     "version": "1.0.0.0",
     "sha256": "487e46014b9e434453a1087be591f1e1f1620721820c0c66dcef1ff095e72b3a",
+    "released": null,
     "pluginName": "GroupColumn"
   },
   {
@@ -2559,9 +3222,17 @@
     "sourceCode": "https://keepass.info/extensions/v2/itanmaster/iTanMaster-{major}.{minor}.{patch}.{revision}-Source.zip",
     "download": "https://keepass.info/extensions/v2/itanmaster/iTanMaster-{major}.{minor}.{patch}.{revision}.zip",
     "website": null,
-    "version": "2.28.0.2",
     "sha256": "55baea920092028f80087d4e79e5c099c144dc532d08d5978ab8730a6865dfdc",
-    "pluginName": "ITanMaster"
+    "released": "2014-12-07",
+    "license": "GPL-2.0",
+    "pluginName": "ITanMaster",
+    "version": "2.28.0.2",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/itanmaster.png",
+      "sha256": "933052eae48af8a5649f0485f630f62eaab00759c6b95e87d66ae1b08fe87ff6",
+      "license": "GPL-2.0",
+      "author": "Theo Beisch"
+    }
   },
   {
     "id": "rdpplugin",
@@ -2576,12 +3247,13 @@
     "description": "This plugin allows to conveniently connect to a server via RDP.",
     "similar": [],
     "group": "Utilities",
-    "sourceCode": "https://keepass.info/extensions/v2/rdpplugin/RDPPlugin-{major}.{minor}-Source.zip",
-    "download": "https://keepass.info/extensions/v2/rdpplugin/RDPPlugin-{major}.{minor}.zip",
+    "sourceCode": "https://keepass.info/extensions/v2/rdpplugin/RDPPlugin-7.0-Source.zip",
+    "download": "https://keepass.info/extensions/v2/rdpplugin/RDPPlugin-7.0.zip",
     "website": null,
-    "version": "7.0",
     "sha256": "52fe911f3caaf2b18ad31f115d4872c173a3deefd56c1cafdbbea3d66ba28647",
-    "pluginName": "RDP7Plugin"
+    "released": "2019-04-02",
+    "pluginName": "RDP7Plugin",
+    "version": "2.41.0.7"
   },
   {
     "id": "refcheck",
@@ -2600,10 +3272,19 @@
     "sourceCode": null,
     "download": "https://github.com/Rookiestyle/ReferenceCheck/releases/latest/download/ReferenceCheck.plgx",
     "website": "https://github.com/Rookiestyle/ReferenceCheck",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/ReferenceCheck/main/version.info",
+    "released": "2025-09-14",
     "version": "1.7",
     "sha256": "a7997d905bd3aa2bb98768cc817fb0fc0ed25612939ebc775261af9023dab1fa",
-    "pluginName": "Reference Check"
+    "pluginName": "Reference Check",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/refcheck.png",
+      "sha256": "f87aad3216a21a8eaef7deec6bbfef3134ec8993bec0906f8d1596cbdbd0b5d8",
+      "license": "GPL-3.0",
+      "author": "Rookiestyle"
+    }
   },
   {
     "id": "tcatoplh",
@@ -2623,9 +3304,17 @@
     "sourceCode": null,
     "download": "http://niki.hammler.net/wiki/Special:FilePath/TCATO_Placeholder_v{major}.{minor}.zip",
     "website": "http://niki.hammler.net/wiki/KeePass#TCATO_Placeholder",
-    "version": "1.2",
     "sha256": "2761344b9905b4d00415bf446fff40f1267bf52b6c15c714140ba8589f957032",
-    "pluginName": "TCATO Placeholder"
+    "released": "2015-04-18",
+    "license": "GPL-2.0",
+    "pluginName": "TCATO Placeholder",
+    "version": "1.2",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/tcatoplh.png",
+      "sha256": "e49711894a1629819e3cff8b30cb703ae5a0ab19e0f174424570bd0251a1b3ee",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "tgltcato",
@@ -2645,6 +3334,9 @@
     "sourceCode": null,
     "download": "https://github.com/CarrieForle/ToggleableTCATOKeePass/releases/latest/download/ToggleableTCATO.plgx",
     "website": "https://github.com/CarrieForle/ToggleableTCATOKeePass",
+    "license": "GPL-3.0",
+    "discontinued": false,
+    "released": "2026-04-18",
     "version": "0.1.0",
     "sha256": "e90c888cb1762bdf73baa2d36d3d004e4c42d59d4702e611361f52c025ded92a",
     "pluginName": "ToggleableTCATO"
@@ -2665,10 +3357,19 @@
     "sourceCode": null,
     "download": "https://github.com/Rookiestyle/AdvancedAutoType/releases/latest/download/AdvancedAutoType.plgx",
     "website": "https://github.com/Rookiestyle/AdvancedAutoType",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/AdvancedAutoType/master/version.info",
+    "released": "2026-02-28",
     "version": "2.3.1",
     "sha256": "503a40dbf5de2abfc3f32befe34a1412b1127518a63a5b0a9f356a19fe3b9e8c",
-    "pluginName": "Advanced Auto-Type"
+    "pluginName": "Advanced Auto-Type",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/advautotype.png",
+      "sha256": "63e01f572e26eedb5969b4067232e7c9c58a4d92fb93f17b5be5dc1426b10341",
+      "license": "GPL-3.0",
+      "author": "Rookiestyle"
+    }
   },
   {
     "id": "atfldpick",
@@ -2687,9 +3388,12 @@
     "sourceCode": null,
     "download": "https://raw.githubusercontent.com/berrnd/KeePassAutoTypeCustomFieldPicker/master/AutoTypeCustomFieldPicker.plgx",
     "website": "https://github.com/berrnd/KeePassAutoTypeCustomFieldPicker",
+    "license": "GPL-3.0",
+    "discontinued": true,
     "sha256": "ad6da9f74907d12b44ce05a9732e753e959337e156d541e114af7821b5bc4da4",
-    "version": "1.0.0.0",
-    "pluginName": "AutoTypeCustomFieldPicker"
+    "released": "2013-06-07",
+    "pluginName": "AutoTypeCustomFieldPicker",
+    "version": "1.0.0.0"
   },
   {
     "id": "atexclude",
@@ -2707,10 +3411,19 @@
     "sourceCode": null,
     "download": "https://github.com/michue/AutoTypeExclude/releases/latest/download/AutoTypeExclude-{major}.{minor}.{patch}.zip",
     "website": "https://github.com/michue/AutoTypeExclude",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/michue/AutoTypeExclude/main/version.info",
+    "released": "2026-11-22",
     "version": "0.2.2",
     "sha256": "4106dcc62528f17cd7d526a5272698c10ab135c0e07ddb7ffe59a3c487ec2651",
-    "pluginName": "Auto-Type Exclude"
+    "pluginName": "Auto-Type Exclude",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/atexclude.png",
+      "sha256": "c0c4981bcd335d937510c1571d8964f2dbd0c8ee8e456aab9aeab13d0c30aec2",
+      "license": "GPL-3.0",
+      "author": "Michael Hüpkes"
+    }
   },
   {
     "id": "atsearch",
@@ -2728,9 +3441,11 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/autotypesearch/files/v{major}.{minor}/AutoTypeSearch-v{major}.{minor}.zip/download",
     "website": "https://sourceforge.net/projects/autotypesearch/",
-    "version": "1.8",
+    "license": null,
+    "released": "2026-12-12",
     "sha256": "dd21ec7184418ea4f43361a7ca886e67440987d8da9888f5189caf9e5aa780fa",
-    "pluginName": "AutoTypeSearch"
+    "pluginName": "AutoTypeSearch",
+    "version": "1.8"
   },
   {
     "id": "atshow",
@@ -2748,9 +3463,11 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/autotypeshow/files/v{major}.{minor}/AutoTypeShow-v{major}.{minor}.zip/download",
     "website": "https://sourceforge.net/projects/autotypeshow/",
-    "version": "1.1",
+    "license": null,
+    "released": "2026-04-04",
     "sha256": "f2170fa56ae2a2440a12005d0d208f4692337aad8c8eeee05b3317ae04f3a89c",
-    "pluginName": "AutoTypeShow"
+    "pluginName": "AutoTypeShow",
+    "version": "1.1"
   },
   {
     "id": "atsplit",
@@ -2768,9 +3485,18 @@
     "sourceCode": null,
     "download": "https://github.com/xatupal/AutoTypeSplitter/releases/latest/download/AutoTypeSplitter.plgx",
     "website": "https://github.com/xatupal/AutoTypeSplitter",
+    "license": "MIT",
+    "discontinued": false,
+    "released": "2019-02-22",
     "version": "1.2",
     "sha256": "b50520078e1a206202003d8d3e69dba85c60c73312c5fc1800d4239c6c188c20",
-    "pluginName": "AutoTypeSplitter"
+    "pluginName": "AutoTypeSplitter",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/atsplit.png",
+      "sha256": "2799774d7a4e900da1e8cddd4c4c81573c3cc9814a59a95a71258c6419dff3c1",
+      "license": "MIT",
+      "author": "Krzysztof Łaputa"
+    }
   },
   {
     "id": "breachchkhaveibeenpwned",
@@ -2784,11 +3510,20 @@
     "website": "https://github.com/andrew-schofield/keepass2-haveibeenpwned",
     "description": "This plugin checks entries against breach lists.",
     "group": "Utilities",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/andrew-schofield/keepass2-haveibeenpwned/master/VERSION",
     "download": "https://github.com/andrew-schofield/keepass2-haveibeenpwned/releases/latest/download/HaveIBeenPwned.plgx",
+    "released": "2019-11-03",
     "version": "1.3.6",
     "sha256": "e55dfced7ab365d90de30ec93d682897078b112a704e730c1173530c5acf7c0a",
-    "pluginName": "HaveIBeenPwned checker"
+    "pluginName": "HaveIBeenPwned checker",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/breachchkhaveibeenpwned.png",
+      "sha256": "267b74137b65b793fc887afc6b0ce26f8e2f3e5053e082ec5ee0de98cf765c86",
+      "license": "NOASSERTION",
+      "author": "Troy Hunt"
+    }
   },
   {
     "id": "breachchkhibpofflinecheck",
@@ -2802,9 +3537,12 @@
     "website": "https://github.com/mihaifm/HIBPOfflineCheck",
     "description": "This plugin performs offline checks against the 'Have I Been Pwned' passwords file.",
     "group": "Utilities",
+    "license": "NOASSERTION",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/mihaifm/HIBPOfflineCheck/master/version.txt",
     "download": "https://github.com/mihaifm/HIBPOfflineCheck/releases/latest/download/HIBPOfflineCheck.plgx",
-    "version": "1.7.11",
+    "released": "2025-01-04",
+    "version": "1.7.11.0",
     "sha256": "a6947762289c6275ba4c9f3c4822f2909becaa4923040ac4b00ce4270eff3b73",
     "pluginName": "HIBPOfflineCheck"
   },
@@ -2820,11 +3558,20 @@
     "website": "https://github.com/JanisEst/KeePassHIBP",
     "description": "KeePassHIBP tests your passwords against the 'Have I Been Pwned' database.\nThe plugin hooks into two windows in KeePass (the 'Create Master Key' form and the 'Edit Entry' form). When you type into the password field, your input gets checked whether it has previously appeared in a data breach.",
     "group": "Utilities",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassHIBP/master/keepass.version",
     "download": "https://github.com/JanisEst/KeePassHIBP/releases/latest/download/KeePassHIBP.plgx",
-    "version": "1.0",
+    "released": "2018-02-24",
+    "version": "1.0.0",
     "sha256": "388f09966a0951e41bf63cd077080c3bf46abdf65fcf38d6b37423863a59d6d8",
-    "pluginName": "KeePassHIBP"
+    "pluginName": "KeePassHIBP",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/breachchkkeepasshibp.png",
+      "sha256": "529bdefa0a1717dd3ae5d41ab069f4eeb418c094e463b9b697b87edc682abb1a",
+      "license": "NOASSERTION",
+      "author": "Troy Hunt"
+    }
   },
   {
     "id": "breachchkhaveibeenpwnedkeepassplugin",
@@ -2838,9 +3585,12 @@
     "website": "https://github.com/kapsiR/HaveIBeenPwnedKeePassPlugin",
     "description": "This plugin integrates the k-anonymity pwned password search from 'Have I Been Pwned'.",
     "group": "Utilities",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/kapsiR/HaveIBeenPwnedKeePassPlugin/main/KeePass.version",
     "download": "https://github.com/kapsiR/HaveIBeenPwnedKeePassPlugin/releases/latest/download/HaveIBeenPwnedPlugin.dll",
-    "version": "0.10.0",
+    "released": "2025-11-19",
+    "version": "0.10.0.1",
     "sha256": "fb2231a2bd89ecebdbd71cee95184cd8f146d2277820af9f3659bf79dc249b10",
     "pluginName": "Have I Been Pwned Plugin"
   },
@@ -2860,9 +3610,11 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/checkpasswordbox/files/v{major}.{minor}/CheckPasswordBox-v{major}.{minor}.zip/download",
     "website": "https://sourceforge.net/projects/checkpasswordbox/",
-    "version": "0.2",
+    "license": null,
+    "released": "2018-05-31",
     "sha256": "c979faf0babdc2f258686e9b421e4d189047482d13b4862163143c1af9884901",
-    "pluginName": "CheckPasswordBox"
+    "pluginName": "CheckPasswordBox",
+    "version": "0.2"
   },
   {
     "id": "cycleifp",
@@ -2898,8 +3650,11 @@
     "sourceCode": null,
     "download": "https://github.com/drventure/Disambiguator/releases/latest/download/Disambiguator-v{major}.{minor}.{patch}.{revision}.zip",
     "website": "https://github.com/drventure/Disambiguator",
+    "license": null,
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/drventure/Disambiguator/master/VERSION",
-    "version": "1.0.10.0",
+    "released": "2025-12-23",
+    "version": "1.0.10",
     "sha256": "133c1771c98e4ff07b09e9554dacb9720145e9d4640957822dc345e65f334945",
     "pluginName": "The Disambiguator"
   },
@@ -2919,10 +3674,19 @@
     "sourceCode": null,
     "download": "https://github.com/Rookiestyle/ColoredPassword/releases/latest/download/ColoredPassword.plgx",
     "website": "https://github.com/Rookiestyle/ColoredPassword",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/ColoredPassword/master/version.info",
+    "released": "2026-05-07",
     "version": "1.1.2",
     "sha256": "4196b56f0eb130d9d60d1ab65ecacc6b166667218f6550cd76a3b08f8ed624a7",
-    "pluginName": "ColoredPassword"
+    "pluginName": "ColoredPassword",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/coloredpw.png",
+      "sha256": "383e680353e3d5fec333c769a29e4551659b55b2242db763454b9f4b59cc46d0",
+      "license": "GPL-3.0",
+      "author": "Rookiestyle"
+    }
   },
   {
     "id": "hke",
@@ -2940,9 +3704,17 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/hotkeyenabler/files/HotKeyEnabler/v{major}.{minor}/HotKeyEnabler_v22.plgx/download",
     "website": "https://sourceforge.net/projects/hotkeyenabler/",
-    "version": "2.2",
+    "license": "LGPL-3.0",
+    "released": "2014-10-19",
     "sha256": "21b14b8177bf7886209d8dc23d776a84b268da905920a06e8db265013cd9695a",
-    "pluginName": "HotKeyEnabler"
+    "pluginName": "HotKeyEnabler",
+    "version": "2.2",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/hke.png",
+      "sha256": "e858d89886e8287c28c9159dacd6faba7db9303a577187682d5f55c69b011a8a",
+      "license": "LGPL-3.0",
+      "author": "Jarosław Oparka"
+    }
   },
   {
     "id": "charcopy",
@@ -2963,6 +3735,9 @@
     "sourceCode": null,
     "download": "https://github.com/SketchingDev/Character-Copy/releases/latest/download/CharacterCopy.plgx",
     "website": "https://github.com/SketchingDev/Character-Copy",
+    "license": "GPL-2.0",
+    "discontinued": false,
+    "released": "2014-05-14",
     "version": "1.0.0",
     "sha256": "f8a81a60cd1aacc04c92a242479a8e4210452add019c52ebfbb1810b58d8800a",
     "pluginName": "Character Copy"
@@ -2986,6 +3761,9 @@
     "sourceCode": null,
     "download": "https://github.com/mar7t1n/KeePassPickCharsPlus/releases/latest/download/PickCharsPlus.dll",
     "website": "https://github.com/mar7t1n/KeePassPickCharsPlus",
+    "license": "MIT",
+    "discontinued": false,
+    "released": "2026-08-18",
     "version": "1.2.2",
     "sha256": "09eba2522ac4ee27279c643a8f908645cc9ae540ac545e55864fa458ccbf90b0",
     "pluginName": "Character Picker Plus"
@@ -3006,10 +3784,19 @@
     "sourceCode": null,
     "download": "https://github.com/Rookiestyle/PasswordChangeAssistant/releases/latest/download/PasswordChangeAssistant.plgx",
     "website": "https://github.com/Rookiestyle/PasswordChangeAssistant",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/PasswordChangeAssistant/master/version.info",
+    "released": "2024-07-17",
     "version": "2.17.1",
     "sha256": "38ffbc6f9f54fe57ae2743fa8bdef73301fc43c617ae3fa6aa9f5b3f9b535dca",
-    "pluginName": "PasswordChangeAssistant"
+    "pluginName": "PasswordChangeAssistant",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/pwchange.png",
+      "sha256": "d52a20b31a0ffe69a058fccdde1d39a1b1f1b2b2490ca39adad999afd0305be5",
+      "license": "GPL-3.0",
+      "author": "Rookiestyle"
+    }
   },
   {
     "id": "keepasshttp",
@@ -3028,10 +3815,19 @@
     "sourceCode": null,
     "download": "https://github.com/alan-null/keepasshttp/releases/latest/download/KeePassHttp.plgx",
     "website": "https://github.com/alan-null/keepasshttp",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/alan-null/keepasshttp/master/latest-version.txt",
+    "released": "2026-03-04",
     "version": "2.3.1.0",
     "sha256": "9da7a130f31bfb61e08f4df2beec65a6af55a4e30c8d94514e7665bf1af36136",
-    "pluginName": "KeePassHttp"
+    "pluginName": "KeePassHttp",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keepasshttp.png",
+      "sha256": "267aa332c74cad52131c1a60a1bb23c16c128561f41977e7e29984294ef84d05",
+      "license": "GPL-3.0",
+      "author": "Alan Płócieniak, Perry Nguyen"
+    }
   },
   {
     "id": "keepassrest",
@@ -3066,10 +3862,19 @@
     "sourceCode": null,
     "download": "https://github.com/kee-org/keepassrpc/releases/latest/download/KeePassRPC.plgx",
     "website": "https://github.com/kee-org/keepassrpc/wiki",
+    "license": "GPL-2.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/kee-org/keepassrpc/master/versionInfo.txt",
+    "released": "2026-12-16",
     "version": "2.1.0",
     "sha256": "3839ba1e93c03f42e894a69be95512b969ff3de3e1f549839cacc4ede4b2992f",
-    "pluginName": "KeePassRPC"
+    "pluginName": "KeePassRPC",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keepassrpc.png",
+      "sha256": "0f17cac991c2cbfc90c93ac72a0445037dbfb7c517b0a1082aceb3d5f98ae977",
+      "license": "GPL-2.0",
+      "author": "Chris Tomlinson"
+    }
   },
   {
     "id": "keepasscmdr",
@@ -3087,7 +3892,10 @@
     "sourceCode": null,
     "download": "https://github.com/MircoBabin/KeePassCommander/releases/latest/download/KeePassCommander-{major}.{minor}.zip",
     "website": "https://github.com/MircoBabin/KeePassCommander",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/MircoBabin/KeePassCommander/master/assets/Release/keepass.plugin.version.txt",
+    "released": "2026-08-05",
     "version": "4.7",
     "sha256": "1c7df20b047d04d8b365bc0344b6059a117b2d5d8bab9132cf96debdf9d222b2",
     "pluginName": "KeePassCommander"
@@ -3108,9 +3916,18 @@
     "sourceCode": null,
     "download": "https://github.com/smorks/keepassnatmsg/releases/latest/download/KeePassNatMsg.plgx",
     "website": "https://github.com/smorks/keepassnatmsg",
+    "license": "GPL-3.0",
+    "discontinued": false,
+    "released": "2024-01-09",
     "version": "2.0.17",
     "sha256": "921e4fa9864e4ecdfb28ff6e9a84c9af78c8df8ef42a5bb373bffe55304f2e65",
-    "pluginName": "KeePassNatMsg"
+    "pluginName": "KeePassNatMsg",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keepassnatmsg.png",
+      "sha256": "267aa332c74cad52131c1a60a1bb23c16c128561f41977e7e29984294ef84d05",
+      "license": "GPL-3.0",
+      "author": "Andy Brandt"
+    }
   },
   {
     "id": "rdm",
@@ -3148,9 +3965,17 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/keesaplogon/files/v_1_1_0_0/KeeSAPLogon.plgx/download",
     "website": "https://sourceforge.net/projects/keesaplogon/",
+    "license": "GPL-3.0",
+    "released": "2016-05-19",
     "sha256": "17f4703019ff647b93078b7383b7e280b02088397487ae9ccfc7f4c3b12f6edf",
+    "pluginName": "KeeSAPLogon",
     "version": "1.1.0.0",
-    "pluginName": "KeeSAPLogon"
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keesaplogon.png",
+      "sha256": "e6eca47eabb29ebf7e1dbcb43212dd2c930e060cc1d6b61ef5c2b66e49e81df0",
+      "license": "NOASSERTION",
+      "author": "SAP SE"
+    }
   },
   {
     "id": "kpsaplaunch",
@@ -3170,10 +3995,19 @@
     "sourceCode": null,
     "download": "https://github.com/arteeecz/KeePass-plugins/releases/latest/download/KPSAPLunch.plgx",
     "website": "https://github.com/arteeecz/KeePass-plugins",
+    "license": "AGPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/arteeecz/KeePass-plugins/main/KPSAPLunch/Info/keepass_plugin.ver",
-    "version": "1.0.0.8",
+    "released": "2023-07-11",
+    "version": "1.1.0.8",
     "sha256": "b25dc16a3add58436a55de92db5091b730ce64d40c6df3ad30731cb0007c03f7",
-    "pluginName": "KPSAPLunch"
+    "pluginName": "KPSAPLunch",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpsaplaunch.png",
+      "sha256": "6c71609e484215133cd7bfa43378006505baa134dadbc83f8917f4c32a760ef7",
+      "license": "NOASSERTION",
+      "author": "SAP SE"
+    }
   },
   {
     "id": "kpsaplaunch_fork",
@@ -3192,10 +4026,19 @@
     "sourceCode": null,
     "download": "https://github.com/abgunes/SAPAutoLogon/releases/latest/download/SAPAutoLogon.plgx",
     "website": "https://abgunes.github.io/SAPAutoLogon/",
+    "license": "AGPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/abgunes/SAPAutoLogon/main/SAPAutoLogon/Info/keepass_plugin.ver",
-    "version": "1.0.1",
+    "released": "2026-10-26",
+    "version": "1.0.1.0",
     "sha256": "466108ed3df488a7a845f1a4f14409cd1544dab3f82adbde2779089e71297111",
-    "pluginName": "SAPAutoLogon"
+    "pluginName": "SAPAutoLogon",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpsaplaunch_fork.png",
+      "sha256": "6c71609e484215133cd7bfa43378006505baa134dadbc83f8917f4c32a760ef7",
+      "license": "NOASSERTION",
+      "author": "SAP SE"
+    }
   },
   {
     "id": "salesforce",
@@ -3211,11 +4054,19 @@
     "similar": [],
     "group": "Integration & Transfer",
     "sourceCode": null,
-    "download": "https://sourceforge.net/projects/salesforce-keepass/files/Salesforce-KeePass/{major}.{minor}/KeePass-SalesforcePlugin.v{major}.{minor}.zip/download",
+    "download": "https://sourceforge.net/projects/salesforce-keepass/files/Salesforce-KeePass/1.0/KeePass-SalesforcePlugin.v1.0.zip/download",
     "website": "https://sourceforge.net/projects/salesforce-keepass/",
-    "version": "1.0",
+    "license": "CC-BY-NC-2.0",
+    "released": "2016-04-11",
     "sha256": "87ab9a7b32dd1cd454a003f951089597c9daf488614f16ab1e471e4d7865267a",
-    "pluginName": "SalesforcePlugin"
+    "pluginName": "SalesforcePlugin",
+    "version": "1.0.1.1",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/salesforce.png",
+      "sha256": "2e371e15879b783afade254848d57976206e2e662c3eda2aa6c3fb48ca6d4722",
+      "license": "NOASSERTION",
+      "author": "Salesforce"
+    }
   },
   {
     "id": "otsecshare",
@@ -3233,7 +4084,10 @@
     "sourceCode": null,
     "download": "https://github.com/davidsiv/KeePass-OneTimeSecretShare/releases/latest/download/OneTimeSecretShare.plgx",
     "website": "https://github.com/davidsiv/KeePass-OneTimeSecretShare",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/davidsiv/KeePass-OneTimeSecretShare/main/version.txt",
+    "released": "2026-09-20",
     "version": "2.14.26.09",
     "sha256": "cfc35924484636901452d26fc5a2953d93f847f99c946ae50a3fd3db460a4980",
     "pluginName": "OneTimeSecret Share"
@@ -3252,7 +4106,9 @@
     "similar": [],
     "group": "Integration & Transfer",
     "sourceCode": null,
-    "website": "https://github.com/dlech/Keebuntu#keebuntu"
+    "website": "https://github.com/dlech/Keebuntu#keebuntu",
+    "license": null,
+    "discontinued": false
   },
   {
     "id": "icondashb",
@@ -3274,7 +4130,10 @@
     "sourceCode": null,
     "download": "https://github.com/incognito1234/KeePass-Custom-Icon-Dashboarder/releases/latest/download/CustomIconDashboarder.plgx",
     "website": "https://github.com/incognito1234/KeePass-Custom-Icon-Dashboarder",
+    "license": "GPL-2.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/incognito1234/KeePass-Custom-Icon-Dashboarder/master/versionInfo.txt",
+    "released": "2023-04-16",
     "version": "1.3.0",
     "sha256": "3794a8e6179426e5474e52f923c889f948f1883d967102d3f1f881a5450597aa",
     "pluginName": "Custom Icon Dashboarder"
@@ -3299,9 +4158,11 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/keepass-favicon/files/{major}.{minor}.{patch}/KeePassFaviconDownloader.plgx/download",
     "website": "https://sourceforge.net/projects/keepass-favicon/",
-    "version": "1.9.0",
+    "license": "GPL-2.0",
+    "released": "2014-10-06",
     "sha256": "4d735e514e6c19d00947fc289fc2ee1288bd31541861c504837d089b6258723c",
-    "pluginName": "Favicon Downloader"
+    "pluginName": "Favicon Downloader",
+    "version": "1.9.0"
   },
   {
     "id": "yafd",
@@ -3323,10 +4184,19 @@
     "sourceCode": null,
     "download": "https://github.com/navossoc/KeePass-Yet-Another-Favicon-Downloader/releases/latest/download/YetAnotherFaviconDownloader.plgx",
     "website": "https://github.com/navossoc/KeePass-Yet-Another-Favicon-Downloader/",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/navossoc/KeePass-Yet-Another-Favicon-Downloader/master/VERSION",
+    "released": "2021-11-13",
     "version": "1.2.5.0",
     "sha256": "79a0fac0569aa2ec3d40e5678d8e6c6f17a5b98b481f9c8545216599921f55ee",
-    "pluginName": "Yet Another Favicon Downloader"
+    "pluginName": "Yet Another Favicon Downloader",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/yafd.png",
+      "sha256": "3c3fced7c6b83750e7e0819da1ffe5f74fe7df7c035cceeb62479e818a9a590c",
+      "license": "MIT",
+      "author": "Rafael Cossovan"
+    }
   },
   {
     "id": "kpfaviconex",
@@ -3348,9 +4218,18 @@
     "sourceCode": null,
     "download": "https://github.com/zeynelozturk/KeepassFaviconExtractor/releases/latest/download/KeepassFaviconExtractor-{major}.{minor}.{patch}.{revision}.zip",
     "website": "https://github.com/zeynelozturk/KeepassFaviconExtractor",
+    "license": "GPL-3.0",
+    "discontinued": false,
+    "released": "2026-12-21",
     "version": "1.2.4.0",
     "sha256": "441d8132007a4ae54c917f37d7b92bfefd5ae30f2526347dcef9463a539a1286",
-    "pluginName": "Favicon Extractor"
+    "pluginName": "Favicon Extractor",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpfaviconex.png",
+      "sha256": "00b95afc7a6c24e492a9013e8def70a3befc7948e14993a8eabdefcd2a3e6381",
+      "license": "GPL-3.0",
+      "author": "Zeynel Öztürk"
+    }
   },
   {
     "id": "exeiconpicker",
@@ -3368,10 +4247,19 @@
     "sourceCode": null,
     "download": "https://github.com/Eveldee/KeePass-ExeIconPicker/releases/latest/download/ExeIconPicker.plgx",
     "website": "https://github.com/Eveldee/KeePass-ExeIconPicker",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Eveldee/KeePass-ExeIconPicker/master/Version.txt",
+    "released": "2021-05-10",
     "version": "1.2.0.0",
     "sha256": "1c0d7980cc5baf04fbf520e7e3265064da3b1ed228ab9f2848279420dfc48f60",
-    "pluginName": "ExeIconPicker"
+    "pluginName": "ExeIconPicker",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/exeiconpicker.png",
+      "sha256": "79f0deff45469be81f13da7b9b60c8f18d48f2498b39474d49f418d644c63146",
+      "license": "MIT",
+      "author": "Eveldee"
+    }
   },
   {
     "id": "keeoldfmt",
@@ -3390,9 +4278,17 @@
     "sourceCode": "https://keepass.info/extensions/v2/keeoldfmt/KeeOldFormatExport-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/keeoldfmt/KeeOldFormatExport-{major}.{minor}.zip",
     "website": null,
-    "version": "1.2",
     "sha256": "b6a9732f86ee10481a60bfb12522434170f4722d4bd6b615b9c1dbc73ed3a0ef",
-    "pluginName": "KeeOldFormatExport"
+    "released": "2019-05-07",
+    "license": "GPL-2.0",
+    "pluginName": "KeeOldFormatExport",
+    "version": "1.2",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keeoldfmt.png",
+      "sha256": "a40e662bba4064635075afbf2be84d95565dd6f27dff290297f4d7ceb4058d5d",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "kdbxlite",
@@ -3410,9 +4306,11 @@
     "sourceCode": "https://keepass.info/extensions/v2/kdbxlite/KdbxLite-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/kdbxlite/KdbxLite-{major}.{minor}.zip",
     "website": null,
-    "version": "1.2",
     "sha256": "bedb50950c0126bfa6e697e44313f4a38a6c0ec54cb005014619e3f6321e9d76",
-    "pluginName": "KdbxLite"
+    "released": "2023-08-09",
+    "license": "GPL-2.0",
+    "pluginName": "KdbxLite",
+    "version": "1.2"
   },
   {
     "id": "secexch",
@@ -3430,9 +4328,10 @@
     "sourceCode": null,
     "download": "https://www.secure-exchanges.com/plugin/keepass/Keepass.{major}.{minor}.{patch}.{revision}.zip",
     "website": "https://www.secure-exchanges.com/downloads",
-    "version": "1.2.0.0",
     "sha256": "12e9a08eb177aa285159abc94983b8eab380d9d8e10a2775a39eb50c19c80eb5",
-    "pluginName": "Secure Exchanges Plugin"
+    "released": "2021-08-25",
+    "pluginName": "Secure Exchanges Plugin",
+    "version": "1.2.0.0"
   },
   {
     "id": "seclave",
@@ -3450,10 +4349,19 @@
     "sourceCode": "https://github.com/seclave/seclave_keepassplugin",
     "download": "https://github.com/seclave/seclave_keepassplugin/releases/latest/download/SeclavePlugin.plgx",
     "website": "https://www.seclave.se/",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/seclave/seclave_keepassplugin/main/version.txt",
+    "released": "2026-11-22",
     "version": "3.0.1",
     "sha256": "1b98341753fd059ec5422a115257da6012c7df11a8fe5abc30bd620ae7d61c0b",
-    "pluginName": "SeclavePlugin"
+    "pluginName": "SeclavePlugin",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/seclave.png",
+      "sha256": "5ab9de4e718bd354993f4a0e2ee4324c630e3cf210b65399e184584db342493b",
+      "license": "MIT",
+      "author": "Seclave AB"
+    }
   },
   {
     "id": "simpleselexp",
@@ -3472,6 +4380,9 @@
     "sourceCode": null,
     "download": "https://github.com/markjszy/SimpleSelectionExport/releases/latest/download/SimpleSelectionExport.zip",
     "website": "https://github.com/markjszy/SimpleSelectionExport",
+    "license": "GPL-3.0",
+    "discontinued": false,
+    "released": "2020-10-04",
     "version": "0.1",
     "sha256": "095892ce17f26583da435ae3ded85c1858ab128946a321c963894b0411f0facd",
     "pluginName": "SimpleSelectionExport"
@@ -3492,9 +4403,16 @@
     "sourceCode": "https://keepass.info/extensions/v2/thevault/TheVaultExport-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/thevault/TheVaultExport-{major}.{minor}.zip",
     "website": null,
-    "version": "2.7",
     "sha256": "d07d4d2e107fdfa28305e9306d08187f4fd940222545ba097951a92a16ae4e95",
-    "pluginName": "theVaultcsvFormat"
+    "released": "2026-11-13",
+    "pluginName": "theVaultcsvFormat",
+    "version": "2.7",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/thevault.png",
+      "sha256": "a40e662bba4064635075afbf2be84d95565dd6f27dff290297f4d7ceb4058d5d",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "mswifi",
@@ -3512,10 +4430,19 @@
     "sourceCode": null,
     "download": "https://raw.githubusercontent.com/elgesl/keepass-mswifiimport/master/MSWifiImportPlugin.dll",
     "website": "https://elgesl.github.io/keepass-mswifiimport/",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/elgesl/keepass-mswifiimport/master/VersionsInfo.txt",
     "version": "0.2.0.2",
     "sha256": "5092fd43b3ee61b21bc0963bea324b80b36b85f9c0bddcc3950d1e64158ba23c",
-    "pluginName": "MSWifiImportPlugin"
+    "released": null,
+    "pluginName": "MSWifiImportPlugin",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/mswifi.png",
+      "sha256": "28b2ce0953bde39110442166ada9d2d0310bd9ffdcd9be24056802a7c266727c",
+      "license": "GPL-3.0",
+      "author": "Christopher R. Nerz"
+    }
   },
   {
     "id": "keeautoexec",
@@ -3533,9 +4460,11 @@
     "sourceCode": "https://keepass.info/extensions/v2/keeautoexec/KeeAutoExec-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/keeautoexec/KeeAutoExec-{major}.{minor}.zip",
     "website": null,
-    "version": "2.6",
     "sha256": "65b998deadeb954233f9a4f195906840bd7620a02e559a6dfb7ffb6732c5d87b",
-    "pluginName": "KeeAutoExec"
+    "released": "2022-12-20",
+    "license": "GPL-2.0",
+    "pluginName": "KeeAutoExec",
+    "version": "2.6"
   },
   {
     "id": "keelocker",
@@ -3553,7 +4482,10 @@
     "sourceCode": null,
     "download": "https://github.com/Gugli/KeeLocker/releases/latest/download/KeeLocker.plgx",
     "website": "https://github.com/Gugli/KeeLocker",
+    "license": "WTFPL",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Gugli/KeeLocker/main/VersionInfo.txt",
+    "released": "2024-11-30",
     "version": "1.6",
     "sha256": "bc03ed488e118bbe2f3f2c0d89bfd19842a3e7d9059c16292ec6729f510e095c",
     "pluginName": "KeeLocker"
@@ -3575,10 +4507,19 @@
     "sourceCode": null,
     "download": "https://github.com/JanisEst/KeePassTimestampChanger/releases/latest/download/KeePassTimestampChanger.plgx",
     "website": "https://github.com/JanisEst/KeePassTimestampChanger",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassTimestampChanger/master/keepass.version",
+    "released": "2020-02-08",
     "version": "1.0.2",
     "sha256": "ec1d408ae7532dbc8b91f684f0b20e2e02d16f6ff18c0a7158512a7a9b309f2c",
-    "pluginName": "KeePassTimestampChanger"
+    "pluginName": "KeePassTimestampChanger",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/timech.png",
+      "sha256": "43a69d8867748c0f380713dba0aea925277220f10a130c363d0d1fcb47e37d9e",
+      "license": "MIT",
+      "author": "Janis Estelmann"
+    }
   },
   {
     "id": "keeplastentry",
@@ -3596,7 +4537,10 @@
     "sourceCode": null,
     "download": "https://github.com/ArtyoZ/KeepLastEntry/releases/latest/download/KeepLastEntry.plgx",
     "website": "https://github.com/ArtyoZ/KeepLastEntry",
+    "license": null,
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/ArtyoZ/KeepLastEntry/main/KeepLastEntry-version.txt",
+    "released": "2026-09-12",
     "version": "1.0.0",
     "sha256": "d2ddba4993a99a5525a2bcc7e0b1144c3c99bf3d0ae712057da6955339e07ab0",
     "pluginName": "KeepLastEntry"
@@ -3617,9 +4561,11 @@
     "sourceCode": "https://keepass.info/extensions/v2/ioprotocolext/IOProtocolExt-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/ioprotocolext/IOProtocolExt-{major}.{minor}.zip",
     "website": null,
-    "version": "1.17",
     "sha256": "c82aee795b99a5e899162536a73bda1f065ec20ef886b02d2fc5b28038fd309a",
-    "pluginName": "IOProtocolExt"
+    "released": "2023-09-13",
+    "license": "GPL-3.0",
+    "pluginName": "IOProtocolExt",
+    "version": "1.17"
   },
   {
     "id": "sftpsync",
@@ -3638,9 +4584,11 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/keepass-sftp-sync/files/{major}.{minor}/SftpSync.plgx/download",
     "website": "https://sourceforge.net/projects/keepass-sftp-sync/",
-    "version": "1.1",
+    "license": null,
+    "released": "2016-12-27",
     "sha256": "5d92b4c06950fa1c2e8b22109b43ee194baab85ca39caf8a3bcf0ee5501a31ac",
-    "pluginName": "SftpSync"
+    "pluginName": "SftpSync",
+    "version": "1.1"
   },
   {
     "id": "sftpsync_fork",
@@ -3658,7 +4606,10 @@
     "sourceCode": null,
     "download": "https://github.com/shellster/keepass-sftp-sync/releases/latest/download/SftpSync.plgx",
     "website": "https://github.com/shellster/keepass-sftp-sync",
+    "license": null,
+    "discontinued": true,
     "updateUrl": "https://raw.githubusercontent.com/shellster/keepass-sftp-sync/master/version.txt",
+    "released": "2020-10-27",
     "version": "2.4.1",
     "sha256": "3b109a5199f1088a1d0e28b73d31186b5ad4053a8ff21104ea457e817301d2b4",
     "pluginName": "SftpSync"
@@ -3679,10 +4630,19 @@
     "sourceCode": null,
     "download": "https://github.com/tiuub/KP2faChecker/releases/latest/download/KP2faChecker.plgx",
     "website": "https://github.com/tiuub/KP2faChecker",
+    "license": "Apache-2.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/tiuub/KP2faChecker/master/VERSION",
-    "version": "1.1.1",
+    "released": "2021-02-22",
+    "version": "1.1.1.0",
     "sha256": "ff82471636f6a23da9aa1c4178ec5eb82aec672c9a128918feff7175a294b5c9",
-    "pluginName": "KP2faChecker"
+    "pluginName": "KP2faChecker",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kp2fachecker.png",
+      "sha256": "a7f69ef1c8ff83b681e8c27b0f490811fba5a35c6b2100f963f5900c896937a0",
+      "license": "Apache-2.0",
+      "author": "tiuub"
+    }
   },
   {
     "id": "kpentrytemplates",
@@ -3700,9 +4660,18 @@
     "sourceCode": null,
     "download": "https://github.com/mitchcapper/KPEntryTemplates/releases/latest/download/KPEntryTemplates.plgx",
     "website": "https://github.com/mitchcapper/KPEntryTemplates",
+    "license": "GPL-3.0",
+    "discontinued": false,
+    "released": "2019-06-08",
     "version": "8.0",
     "sha256": "9fd0e73fa2d3eab0931bddb1494ec32fd61d614dc874b83251cf9eab73440932",
-    "pluginName": "Entry Templates for KeePass"
+    "pluginName": "Entry Templates for KeePass",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpentrytemplates.png",
+      "sha256": "c63ff7bc3ad692e03e932454486d81c49532c71a68f4feaca5c8d460acb864c2",
+      "license": "GPL-3.0",
+      "author": "Mitch Capper"
+    }
   },
   {
     "id": "kpenhlistview",
@@ -3720,10 +4689,19 @@
     "sourceCode": null,
     "download": "https://raw.githubusercontent.com/betonme/kpenhancedlistview/master/KPEnhancedListview/Build/Release/KPEnhancedListview.plgx",
     "website": "https://github.com/betonme/kpenhancedlistview",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/betonme/kpenhancedlistview/master/KPEnhancedListview/VersionInformation.txt",
     "version": "1.0.0.0",
     "sha256": "64201e0ed0c7384b67becceb87f2fc437b1d402ec80df27116a3a8d98c86caa9",
-    "pluginName": "KPEnhancedListview"
+    "released": "2023-01-11",
+    "pluginName": "KPEnhancedListview",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpenhlistview.png",
+      "sha256": "cf1f7b87bf683104382060e2d8305185e6d4282a60785749f11cbaeb08b180c5",
+      "license": "LGPL-2.1",
+      "author": "David Vignoni"
+    }
   },
   {
     "id": "kpenhentryview",
@@ -3741,9 +4719,17 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/kpenhentryview/files/v{major}.{minor}.{patch}/KPEnhancedEntryView-v{major}.{minor}.{patch}.zip/download",
     "website": "https://sourceforge.net/projects/kpenhentryview/",
-    "version": "2.7.1",
+    "license": "GPL-3.0",
+    "released": "2025-12-26",
     "sha256": "aff3e565fdbd48991f81d4fd1bb35465949d096b9c7f647bbbd7229b5801fa62",
-    "pluginName": "KPEnhancedEntryView"
+    "pluginName": "KPEnhancedEntryView",
+    "version": "2.7.1",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kpenhentryview.png",
+      "sha256": "dde0cdd8c81ca97d4b6940414975cbcfc15603444facfff8d0f3d79c400278b6",
+      "license": "GPL-3.0",
+      "author": "Alex Vallat"
+    }
   },
   {
     "id": "kpfieldsadmin",
@@ -3761,9 +4747,11 @@
     "sourceCode": null,
     "download": "https://sourceforge.net/projects/kpfieldsadminconsole/files/v{major}.{minor}.{patch}/FieldsAdminConsole.plgx/download",
     "website": "https://sourceforge.net/projects/kpfieldsadminconsole/",
-    "version": "0.2.0",
+    "license": "GPL-3.0",
+    "released": "2014-10-15",
     "sha256": "4ba7daa94627a2368096e70a2d79904b273767f3dec79b9d646bdf05af18421e",
-    "pluginName": "Fields Admin Console"
+    "pluginName": "Fields Admin Console",
+    "version": "0.2.0"
   },
   {
     "id": "kplauncher",
@@ -3781,8 +4769,10 @@
     "sourceCode": "https://keepass.info/extensions/v2/kplauncher/KPLauncher-{major}.{minor}-Source.zip",
     "download": "https://keepass.info/extensions/v2/kplauncher/KPLauncher-{major}.{minor}.zip",
     "website": null,
-    "version": "1.2",
-    "sha256": "e079c79b4cf9f0af79e1af916e002b9ceb2969b3546e3e17789e6a123d28fa58"
+    "sha256": "e079c79b4cf9f0af79e1af916e002b9ceb2969b3546e3e17789e6a123d28fa58",
+    "released": "2026-11-05",
+    "license": "GPL-2.0",
+    "version": "1.2"
   },
   {
     "id": "minlock",
@@ -3818,7 +4808,10 @@
     "sourceCode": null,
     "download": "https://github.com/Rookiestyle/NotesFontSelector/releases/latest/download/NotesFontSelector.plgx",
     "website": "https://github.com/Rookiestyle/NotesFontSelector",
+    "license": "GPL-3.0",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Rookiestyle/NotesFontSelector/master/version.info",
+    "released": "2026-02-06",
     "version": "1.1",
     "sha256": "86fd736c85ac90d8cb345f4ba93948c400e60233cd34a7c01f6b16cf8a5e0c4d",
     "pluginName": "Notes Font Selector"
@@ -3856,9 +4849,17 @@
     "sourceCode": "https://keepass.info/extensions/v2/qrcodegen/QrCodeGenerator-{major}.{minor}.{patch}-Source.rar",
     "download": "https://keepass.info/extensions/v2/qrcodegen/QrCodeGenerator-{major}.{minor}.{patch}.zip",
     "website": null,
-    "version": "2.0.12",
     "sha256": "72f8fc4c85f0db438549b7b830e133b27857c60aecd53eca8476937bfb4bfc51",
-    "pluginName": "QR Code Generator"
+    "released": "2012-09-27",
+    "license": "GPL-2.0",
+    "pluginName": "QR Code Generator",
+    "version": "2.0.12",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/qrcodegen.png",
+      "sha256": "0a77e9c08f1d3307f6c0f6150146c079e1f067fe85b1ca079d7e885539f98ac0",
+      "license": "GPL-2.0",
+      "author": "Oliver Salzburg"
+    }
   },
   {
     "id": "qrcodeview",
@@ -3876,10 +4877,19 @@
     "sourceCode": null,
     "download": "https://github.com/JanisEst/KeePassQRCodeView/releases/latest/download/KeePassQRCodeView.plgx",
     "website": "https://github.com/JanisEst/KeePassQRCodeView",
+    "license": "MIT",
+    "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/JanisEst/KeePassQRCodeView/master/keepass.version",
+    "released": "2022-09-11",
     "version": "1.1.0",
     "sha256": "5589badfb30281e3bbe6a0046c95f0d6fd2efe6c2a4d0e117d78985bca12b651",
-    "pluginName": "KeePassQRCodeView"
+    "pluginName": "KeePassQRCodeView",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/qrcodeview.png",
+      "sha256": "ee44e40562b3d8965469a8230aeec98c2f78024ade31170376d5c10ff99c1bfd",
+      "license": "MIT",
+      "author": "Janis Estelmann"
+    }
   },
   {
     "id": "kppinentry",
@@ -3897,9 +4907,18 @@
     "sourceCode": null,
     "download": "https://github.com/djherbis/keepass-pinentry/releases/latest/download/KeepassPinentry.dll",
     "website": "https://github.com/djherbis/keepass-pinentry",
+    "license": "MIT",
+    "discontinued": false,
+    "released": "2020-05-22",
     "version": "1.0.1",
     "sha256": "fa951d7dbcb214d62dd927aa615038074eb7201ab308f037da21726e8b9fdc84",
-    "pluginName": "KeepassPinentry"
+    "pluginName": "KeepassPinentry",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/kppinentry.png",
+      "sha256": "3fca89d02df78b4842554bfe9432af526f9cc59da9cd3a5a23934a956c868798",
+      "license": "NOASSERTION",
+      "author": "Alle meine Passworte"
+    }
   },
   {
     "id": "keeagent",
@@ -3917,8 +4936,16 @@
     "sourceCode": null,
     "download": "https://lechnology.com/wp-content/uploads/2024/05/KeeAgent_v{major}.{minor}.{patch}.zip",
     "website": "https://lechnology.com/software/keeagent/",
-    "version": "0.13.8",
     "sha256": "68d46dd6537d3d1aaaee20e99c76c8ab772ca6b2b10b90981f31f7e8c292a376",
-    "pluginName": "KeeAgent"
+    "released": "2024-05-26",
+    "license": "GPL-2.0",
+    "pluginName": "KeeAgent",
+    "version": "0.13.8",
+    "icon": {
+      "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/keeagent.png",
+      "sha256": "d6abc4694cb9e8427e2b5f1f4ef245be98d25e6b06314e107f3af1e1e3416463",
+      "license": "GPL-2.0",
+      "author": "David Lechner"
+    }
   }
 ]
