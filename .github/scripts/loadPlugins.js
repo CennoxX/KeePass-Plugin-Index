@@ -229,7 +229,8 @@ function getVariants(cell, plugin) {
 /**
  * A website that is temporarily unreachable (timeout, connection error, 5xx)
  * must not drop a plugin's download: then the previous entry's download data
- * is kept. A website that answers (even with 404) is trusted.
+ * is kept, also if a request during the search for the download failed
+ * (lookupFailed). A website that answers (even with 404) is trusted.
  * If the GitHub API gave no data (noData, e.g. rate limit), all previous
  * values are kept that are missing now.
  */
@@ -241,8 +242,12 @@ async function keepUnreachable(plugins, previousFile) {
     previous = [];
   }
   var byId = new Map(previous.map(p => [p.id, p]));
+  // An unreachable website could not be upgraded to https in this run
+  var sameSite = (a, b) => a?.replace(/^http:/, "https:") == b?.replace(/^http:/, "https:");
   return await Promise.all(plugins.map(async plugin => {
     var old = byId.get(plugin.id);
+    var lookupFailed = plugin.lookupFailed;
+    delete plugin.lookupFailed;
     if (plugin.noData) {
       delete plugin.noData;
       // the file data only belongs to the previous download
@@ -256,10 +261,11 @@ async function keepUnreachable(plugins, previousFile) {
         console.warn(`no GitHub data for ${plugin.id}: keeping previous values`);
       return plugin;
     }
-    if (plugin.download || !old?.download || old.website != plugin.website || await isReachable(plugin.website ?? old.download))
+    if (plugin.download || !old?.download || !sameSite(old.website, plugin.website) || !lookupFailed && await isReachable(plugin.website ?? old.download))
       return plugin;
-    console.warn(`unreachable ${plugin.id}: keeping ${old.download}`);
-    for (var key of ["download", "version", "sha256", "pluginName", "updateUrl", "released"])
+    console.warn(`${lookupFailed ? "lookup failed" : "unreachable"} ${plugin.id}: keeping ${old.download}`);
+    plugin.website = old.website;
+    for (var key of ["download", "version", "sha256", "pluginName", "updateUrl", "released", "sourceCode", "license", "discontinued"])
       if (old[key] != null && plugin[key] == null)
         plugin[key] = old[key];
     return plugin;
@@ -305,9 +311,28 @@ async function isReachable(url) {
   }
 }
 
+/**
+ * Replaces http:// addresses that the server itself redirects to the same
+ * address with https://. Others stay as they are (e.g. invalid certificate).
+ */
+async function upgradeToHttps(plugin, keys) {
+  await Promise.all(keys.filter(key => plugin[key]?.startsWith("http://")).map(async key => {
+    var secure = new URL(plugin[key].replace(/^http:/, "https:"));
+    try {
+      var resp = await fetch(plugin[key], { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(20000) });
+      await resp.body?.cancel();
+      if (resp.ok && resp.url.split("#")[0] == secure.href.split("#")[0])
+        plugin[key] = secure.href;
+    } catch {
+      // not available via https
+    }
+  }));
+}
+
 async function enrichPluginData(plugins) {
   await prefetchGitHubRepos(plugins);
   return await Promise.all(plugins.map(async (plugin) => {
+    await upgradeToHttps(plugin, ["website", "sourceCode", "download"]);
     if (plugin.website?.includes("github") || plugin.sourceCode?.includes("github")) {
       try {
         plugin = await enrichGitHubData(plugin);
@@ -320,17 +345,30 @@ async function enrichPluginData(plugins) {
       }
     }
     else if (plugin.website?.includes("sourceforge.net/projects")) {
-      plugin = await enrichSourceForgeData(plugin);
+      try {
+        plugin = await enrichSourceForgeData(plugin);
+      } catch (e) {
+        console.warn(`sourceforge ${plugin.id}: ${e.message}`);
+        plugin.download = null;
+        plugin.lookupFailed = true;
+      }
     }
     else if (/bitbucket\.org|codeberg\.org/.test(plugin.website ?? "")) {
-      plugin.download ??= await getRepoDownload(plugin.website);
+      try {
+        plugin.download ??= await getRepoDownload(plugin.website);
+      } catch (e) {
+        console.warn(`repository ${plugin.id}: ${e.message}`);
+        plugin.lookupFailed = true;
+      }
     }
     if (!plugin.download) {
       try {
         plugin = await enrichFromOtherSources(plugin);
       } catch (e) {
         console.warn(`fallback ${plugin.id}: ${e.message}`);
+        plugin.lookupFailed = true;
       }
+      await upgradeToHttps(plugin, ["sourceCode", "download", "updateUrl"]);
     }
     plugin = await enrichVersionData(plugin);
     plugin = await enrichPluginName(plugin);
@@ -347,6 +385,7 @@ async function enrichPluginData(plugins) {
 
 const REPO_URL = /^https?:\/\/(?:www\.)?(github\.com|bitbucket\.org|codeberg\.org)\/([^/#?]+)\/([^/#?]+)|^https?:\/\/sourceforge\.net\/projects\/([^/#?]+)/i;
 
+/** Throws if nothing was found and a request failed: a download may exist then. */
 async function enrichFromOtherSources(plugin) {
   if (!plugin.website || /github\.com|sourceforge\.net/.test(plugin.website))
     return plugin;
@@ -355,11 +394,14 @@ async function enrichFromOtherSources(plugin) {
   var keys = [norm(plugin.title.replace(/\(fork\)/i, "")), norm(plugin.id.replace(/_fork$/, ""))].filter(k => k.length >= 3);
   var related = u => keys.some(k => norm(decodeURIComponent(u)).includes(k));
 
+  var error = null;
+  var attempt = lookup => lookup.catch(e => { error ??= e; return null; });
+
   // Direct plugin files: those that look related to the plugin, or the only one
   var files = [...new Set(candidates.filter(u => isPluginFileUrl(u) && !/[-_ ]?(source|src)\b/i.test(u.split("/").pop())))];
   var preferred = files.filter(related);
   for (var url of (preferred.length ? preferred : files.length == 1 ? files : [])) {
-    if (await isPluginDownload(url)) {
+    if (await attempt(isPluginDownload(url))) {
       plugin.download = url;
       return plugin;
     }
@@ -369,31 +411,31 @@ async function enrichFromOtherSources(plugin) {
   var repos = [...new Set(candidates.map(u => u.match(REPO_URL)?.[0]).filter(Boolean))];
   var preferredRepos = repos.filter(related);
   for (var repo of (preferredRepos.length ? preferredRepos : repos.length == 1 ? repos : [])) {
-    var found = await getRepoDownload(repo, true);
-    if (found?.download && await isPluginDownload(found.download)) {
+    var found = await attempt(getRepoDownload(repo, true));
+    if (found?.download && await attempt(isPluginDownload(found.download))) {
       plugin.download = found.download;
       plugin.updateUrl ??= found.updateUrl;
       plugin.sourceCode ??= repo.includes("sourceforge.net") ? null : repo;
       return plugin;
     }
   }
+  if (error)
+    throw error;
   return plugin;
 }
 
 async function getLinksFromWebsite(website) {
-  try {
-    var resp = await fetch(website, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(20000) });
-    if (!resp.ok || !/html/i.test(resp.headers.get("content-type") ?? ""))
-      return [];
-    var doc = new DOMParser().parseFromString(await resp.text(), "text/html");
-    return [...doc.querySelectorAll("a[href]")].map(a => {
-      try { return new URL(a.getAttribute("href"), resp.url).href; } catch { return null; }
-    }).filter(u => u && /^https?:/.test(u))
-      // MediaWiki links to the file description page; Special:FilePath serves the file
-      .map(u => u.replace(/\/wiki\/(?:Datei|File|Bild|Image|Fichier|Archivo):([^/?#]+\.(?:zip|plgx|dll))$/i, "/wiki/Special:FilePath/$1"));
-  } catch {
+  var resp = await fetchAnswer(website, 20000);
+  if (!resp.ok || !/html/i.test(resp.headers.get("content-type") ?? "")) {
+    await resp.body?.cancel();
     return [];
   }
+  var doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+  return [...doc.querySelectorAll("a[href]")].map(a => {
+    try { return new URL(a.getAttribute("href"), resp.url).href; } catch { return null; }
+  }).filter(u => u && /^https?:/.test(u))
+    // MediaWiki links to the file description page; Special:FilePath serves the file
+    .map(u => u.replace(/\/wiki\/(?:Datei|File|Bild|Image|Fichier|Archivo):([^/?#]+\.(?:zip|plgx|dll))$/i, "/wiki/Special:FilePath/$1"));
 }
 
 /**
@@ -413,28 +455,34 @@ async function getRepoDownloadPriv(repoUrl) {
     urls = urls.filter(u => !/[-_ .]?(source|src)\b/i.test(decodeURIComponent(u.split("/").pop())));
     return urls.find(u => /\.plgx$/i.test(u)) ?? urls.find(u => /\.dll$/i.test(u)) ?? urls.find(u => /\.zip$/i.test(u)) ?? null;
   };
-  try {
-    if (m[4]) {
-      var sf = await enrichSourceForgeData({ website: `https://sourceforge.net/projects/${m[4]}/` });
-      return sf.download && !sf.download.endsWith("/latest/download") ? { download: sf.download } : null;
-    }
-    var [, host, owner, repo] = m;
-    repo = repo.replace(/\.git$/, "");
-    if (/github/i.test(host)) {
-      var gh = await enrichGitHubData({ website: `https://github.com/${owner}/${repo}` });
-      return gh.download ? { download: gh.download, updateUrl: gh.updateUrl } : null;
-    }
-    if (/codeberg/i.test(host)) {
-      var rel = await fetch(`https://codeberg.org/api/v1/repos/${owner}/${repo}/releases/latest`).then(r => r.ok ? r.json() : null);
-      var c = pick(rel?.assets?.map(a => a.browser_download_url) ?? []);
-      return c ? { download: c } : null;
-    }
-    var dls = await fetch(`https://api.bitbucket.org/2.0/repositories/${owner}/${repo}/downloads`).then(r => r.ok ? r.json() : null);
-    var b = pick(dls?.values?.map(v => v.links?.self?.href).filter(Boolean) ?? []);
-    return b ? { download: b } : null;
-  } catch {
-    return null;
+  if (m[4]) {
+    var sf = await enrichSourceForgeData({ website: `https://sourceforge.net/projects/${m[4]}/` });
+    return sf.download && !sf.download.endsWith("/latest/download") ? { download: sf.download } : null;
   }
+  var [, host, owner, repo] = m;
+  repo = repo.replace(/\.git$/, "");
+  if (/github/i.test(host)) {
+    var gh = await enrichGitHubData({ website: `https://github.com/${owner}/${repo}` });
+    return gh.download ? { download: gh.download, updateUrl: gh.updateUrl } : null;
+  }
+  if (/codeberg/i.test(host)) {
+    var rel = await fetchAnswer(`https://codeberg.org/api/v1/repos/${owner}/${repo}/releases/latest`).then(r => r.ok ? r.json() : null);
+    var c = pick(rel?.assets?.map(a => a.browser_download_url) ?? []);
+    return c ? { download: c } : null;
+  }
+  var dls = await fetchAnswer(`https://api.bitbucket.org/2.0/repositories/${owner}/${repo}/downloads`).then(r => r.ok ? r.json() : null);
+  var b = pick(dls?.values?.map(v => v.links?.self?.href).filter(Boolean) ?? []);
+  return b ? { download: b } : null;
+}
+
+/** GET that throws unless the server gives an answer (404 is one; timeout, rate limit and 5xx are not). */
+async function fetchAnswer(url, timeout = 30000) {
+  var resp = await fetch(url, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(timeout) });
+  if (resp.status >= 500 || resp.status == 408 || resp.status == 429) {
+    await resp.body?.cancel();
+    throw new Error(`HTTP ${resp.status} for ${url}`);
+  }
+  return resp;
 }
 
 /** GET with a few retries on server errors (GitHub's CDN returns sporadic 5xx). */
@@ -449,11 +497,14 @@ async function fetchWithRetry(url, attempts = 3) {
 }
 
 async function isPluginDownload(url) {
+  var resp = await fetchAnswer(url, 60000);
+  if (!resp.ok) {
+    await resp.body?.cancel();
+    return false;
+  }
+  var bytes = new Uint8Array(await resp.arrayBuffer());
   try {
-    var resp = await fetch(url, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(60000) });
-    if (!resp.ok)
-      return false;
-    return pluginsInFile(new Uint8Array(await resp.arrayBuffer()), url).some(c => c.isPlugin);
+    return pluginsInFile(bytes, url).some(c => c.isPlugin);
   } catch {
     return false;
   }
@@ -617,7 +668,7 @@ async function enrichSourceForgeData(plugin) {
   if (plugin.website?.includes("sourceforge.net/projects")) {
     plugin.download = plugin.website.replace(/\/?$/, "/") + "files/latest/download";
     plugin.license ??= await getSourceForgeLicense(plugin.website);
-    var resp = await fetch(plugin.website.replace(/\/?$/, "/") + "rss?path=/").then(response => response.text());
+    var resp = await fetchAnswer(plugin.website.replace(/\/?$/, "/") + "rss?path=/").then(response => response.text());
     var doc = new DOMParser().parseFromString(resp, "text/html");
     // Newest plugin file (feed is newest first); skip source archives, since
     // "files/latest/download" may point to a readme or the source code.
