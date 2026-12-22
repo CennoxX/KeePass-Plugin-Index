@@ -7,23 +7,26 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: write
-  id-token: write
-  attestations: write
+permissions: {}
 
 jobs:
-  update-file:
+  # Runs third-party packages on untrusted input, so it gets no write or signing permissions
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      attestations: read
 
     steps:
       - name: clone repo
-        uses: actions/checkout@v7
-        
-      - name: install deno
-        uses: denoland/setup-deno@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          deno-version: v2.x
+          persist-credentials: false
+
+      - name: install deno
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.9.9
 
       - name: verify plugins.json attestation
         run: gh attestation verify plugins.json -R ${{ github.repository }} --signer-workflow ${{ github.repository }}/.github/workflows/updatePlugins.yaml
@@ -31,15 +34,45 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: run deno script
-        run: deno run --allow-net --allow-write --allow-env --allow-read=plugins.json,icons .github/scripts/loadPlugins.js
+        run: deno run --frozen --no-prompt --allow-net --allow-env=GITHUB_PAT --allow-read=plugins.json,icons --allow-write=plugins.json .github/scripts/loadPlugins.js
         env:
           GITHUB_PAT: ${{ secrets.PAT || github.token }}
 
       - name: validate plugins.json
-        run: deno run --allow-read=plugins.json,plugins.schema.json .github/scripts/validatePlugins.js
+        run: deno run --frozen --no-prompt --allow-read=plugins.json,plugins.schema.json .github/scripts/validatePlugins.js
+
+      - name: upload plugins.json
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plugins
+          path: plugins.json
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: clone repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Outside the clone, so that the artifact can only replace plugins.json
+      - name: download plugins.json
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plugins
+          path: ${{ runner.temp }}/plugins
+
+      - name: replace plugins.json
+        run: cp "$RUNNER_TEMP/plugins/plugins.json" plugins.json
 
       - name: attest plugins.json
-        uses: actions/attest@v4
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: plugins.json
 

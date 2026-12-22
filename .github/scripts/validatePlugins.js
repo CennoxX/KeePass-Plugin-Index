@@ -1,4 +1,4 @@
-import Ajv2020 from "npm:ajv@8/dist/2020.js";
+import Ajv2020 from "npm:ajv@8.20.0/dist/2020.js";
 
 // Validates plugins.json (or the files given as arguments) against plugins.schema.json
 var schema = JSON.parse(await Deno.readTextFile("plugins.schema.json"));

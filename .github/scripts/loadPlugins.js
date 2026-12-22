@@ -1,4 +1,4 @@
-import { DOMParser } from "jsr:@b-fuze/deno-dom";
+import { DOMParser } from "jsr:@b-fuze/deno-dom@0.1.56";
 import { unzipSync, gunzipSync } from "npm:fflate@0.8.2";
 
 async function main() {
