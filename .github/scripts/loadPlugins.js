@@ -40,8 +40,8 @@ function extractPlugins(doc) {
     var similar = [...i.querySelectorAll("td")].find(i => i.innerHTML.includes("<em>Similar plugin") || i.innerHTML.includes("<em>See also"));
     similar = similar ? [...similar.querySelectorAll("a")].map(i => i.getAttribute("href").split("#").pop()) : [];
     var note = [...i.querySelectorAll("td")].find(i => i.innerHTML.includes("<em>Note") || i.innerHTML.includes(`<em><span style="color: #BB0000;">Warning:`))?.innerText.replace("Note:", "").replace(" Warning: ", "").trim();
-    var { sourceCode, download, website, hints } = classifyLinks(i.querySelector("td"));
-    var plugin = {id, title, shortdesc, authors, language, description, note, similar, group, sourceCode, download, website, hints};
+    var { sourceCode, download, website } = classifyLinks(i.querySelector("td"));
+    var plugin = {id, title, shortdesc, authors, language, description, note, similar, group, sourceCode, download, website};
     var variants = getVariants(i.querySelector("td"), plugin);
     if (variants)
       return variants;
@@ -56,18 +56,11 @@ const formatUrl = (url) => url && !url.startsWith("http") ? "https://keepass.inf
  * "Download 2.x plugin: <a>[v1.2 for KeePass 2.62 and higher]</a>".
  * A "Fork" section belongs to the fork (see getForks) and is skipped up to an
  * "Original" label, which keepass.info uses when the fork is listed first.
- * URLs in HTML comments are returned as hints (often the source repository).
  */
 function getCellLinks(cell) {
-  var links = [], comments = [], label = "", inFork = false;
+  var links = [], label = "", inFork = false;
   var walk = (node) => {
     for (var c of node.childNodes) {
-      if (c.nodeType == 8) {
-        var u = c.textContent.trim();
-        if (!inFork && /^https?:\/\/\S+$/.test(u))
-          comments.push(u);
-        continue;
-      }
       if (c.nodeType == 3) {
         if (c.textContent.trim()) {
           label = c.textContent.replace(/\s+/g, " ").trim();
@@ -101,7 +94,7 @@ function getCellLinks(cell) {
     }
   };
   walk(cell);
-  return { links, comments };
+  return links;
 }
 
 /**
@@ -117,7 +110,7 @@ function getOriginalAuthor(cell) {
 const isPluginFileUrl = (u) => /\.(zip|plgx|dll)([?#]|\/download$|$)/i.test(u);
 
 function classifyLinks(cell) {
-  var { links, comments } = getCellLinks(cell);
+  var links = getCellLinks(cell);
   var context = l => l.label + " " + l.text;
   // "Download plugin (including source code):" is still the plugin download
   var isPluginLabel = l => /download\b[^:]*plugin/i.test(l.label);
@@ -129,7 +122,7 @@ function classifyLinks(cell) {
     ?? candidates.find(l => isPluginFileUrl(l.href) && !/help\/|\.html/i.test(l.href))?.href ?? null;
   // Neither [Website] nor a download: the first link of the section
   var website = links.find(l => /\[[^\]]*website[^\]]*\]/i.test(l.text))?.href ?? (download ? null : links[0]?.href) ?? null;
-  return { sourceCode, download, website, hints: comments };
+  return { sourceCode, download, website };
 }
 
 function getPluginLists(node, id, description, group){
@@ -225,10 +218,10 @@ function getVariants(cell, plugin) {
     if (title == plugin.title)
       title += ` (${label})`;
     var description = relabel(plugin.description.split("\n").filter(l => !/^For\b[^:]*:$/.test(l.trim())).join("\n").trim());
-    var { sourceCode, download, website, hints } = classifyLinks(li);
+    var { sourceCode, download, website } = classifyLinks(li);
     var entry = {...plugin, id: idx == 0 ? plugin.id : plugin.id + "_" + label.toLowerCase().replace(/\W/g, ""),
       title, shortdesc: relabel(plugin.shortdesc), authors: authors.length ? authors : own.map(p => p.name), description,
-      sourceCode, download, website, hints};
+      sourceCode, download, website};
     return [entry, ...forkEntries(forks, entry)];
   });
 }
@@ -339,7 +332,6 @@ async function enrichPluginData(plugins) {
         console.warn(`fallback ${plugin.id}: ${e.message}`);
       }
     }
-    delete plugin.hints;
     plugin = await enrichVersionData(plugin);
     plugin = await enrichPluginName(plugin);
     plugin = finishVersionData(plugin);
@@ -349,17 +341,16 @@ async function enrichPluginData(plugins) {
 }
 
 // ---------------------------------------------------------------------------
-// Fallbacks for entries without a download: URLs in HTML comments on
-// keepass.info (often the source repository) and links on the website.
+// Fallbacks for entries without a download: links on the plugin's website.
 // Every candidate file must contain a KeePass plugin.
 // ---------------------------------------------------------------------------
 
 const REPO_URL = /^https?:\/\/(?:www\.)?(github\.com|bitbucket\.org|codeberg\.org)\/([^/#?]+)\/([^/#?]+)|^https?:\/\/sourceforge\.net\/projects\/([^/#?]+)/i;
 
 async function enrichFromOtherSources(plugin) {
-  var candidates = [...(plugin.hints ?? [])];
-  if (plugin.website && !/github\.com|sourceforge\.net/.test(plugin.website))
-    candidates.push(...await getLinksFromWebsite(plugin.website));
+  if (!plugin.website || /github\.com|sourceforge\.net/.test(plugin.website))
+    return plugin;
+  var candidates = await getLinksFromWebsite(plugin.website);
   var norm = s => (s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
   var keys = [norm(plugin.title.replace(/\(fork\)/i, "")), norm(plugin.id.replace(/_fork$/, ""))].filter(k => k.length >= 3);
   var related = u => keys.some(k => norm(decodeURIComponent(u)).includes(k));
