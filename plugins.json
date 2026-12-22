@@ -3982,7 +3982,7 @@
       "English"
     ],
     "description": "This plugin allows to conveniently logon to SAP systems.",
-    "note": "A less convenient solution without a plugin can be found here:\n\n\n\nUsing KeePass Instead of SAP Logon.",
+    "note": "A less convenient solution without a plugin can be found here:\n\nUsing KeePass Instead of SAP Logon.",
     "similar": [
       "kpsaplaunch"
     ],
