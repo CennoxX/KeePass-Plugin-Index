@@ -3165,9 +3165,9 @@
     "license": "GPL-3.0",
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/WestMc002/KeePass-Fluent-Theme/main/keepass.version",
-    "released": "2026-12-21",
-    "version": "1.82",
-    "sha256": "6e15f3f8555edef739a7c1ae9ea5771843217a89fbeb4d5afc01012522d589c8",
+    "released": "2026-12-23",
+    "version": "1.85",
+    "sha256": "7d837574dd46b73a89ab1c3f5261a8d0f99926a659cc6a2dc5b7274ff08eb10d",
     "pluginName": "Fluent Theme",
     "icon": {
       "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/fluenttheme.png",
