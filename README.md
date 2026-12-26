@@ -34,7 +34,7 @@ Each plugin in `plugins.json` looks like this:
   "download": "https://github.com/example/repo/releases/latest/download/{major}.{minor}.{patch}.plgx",
   "website": "https://example.com",
   "updateUrl": "https://example.com/version.txt",
-  "version": "1.0.0",
+  "version": "1.0.0.0",
   "pluginName": "Example Plugin",
   "sha256": "3f2a…",
   "license": "MIT",

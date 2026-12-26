@@ -10,7 +10,7 @@ async function main() {
   plugins = await addIcons(plugins, "icons");
   if (!plugins.length)
     throw new Error("No plugins found.");
-  await Deno.writeTextFile("plugins.json", JSON.stringify(plugins, null, 2));
+  await Deno.writeTextFile("plugins.json", JSON.stringify(plugins.map(formatEntry), null, 2));
 }
 
 function extractPlugins(doc) {
@@ -46,6 +46,18 @@ function extractPlugins(doc) {
     if (variants)
       return variants;
     return [plugin, ...getForks(i, id, title, language, description, note, similar, group, sourceCode, download)]}).filter(i => i.authors);
+}
+
+const KEY_ORDER = ["id", "title", "shortdesc", "authors", "language", "description", "note", "similar", "group", "sourceCode", "download", "website",
+  "license", "discontinued", "updateUrl", "released", "version", "sha256", "pluginName", "icon"];
+
+/** Entry as written to plugins.json: keys in a fixed order, version with four segments ("2.2" -> "2.2.0.0"). */
+function formatEntry(plugin) {
+  var keys = [...KEY_ORDER.filter(key => key in plugin), ...Object.keys(plugin).filter(key => !KEY_ORDER.includes(key))];
+  var entry = Object.fromEntries(keys.map(key => [key, plugin[key]]));
+  if (entry.version)
+    entry.version = [...entry.version.split("."), "0", "0", "0"].slice(0, 4).join(".");
+  return entry;
 }
 
 const formatUrl = (url) => url && !url.startsWith("http") ? "https://keepass.info/" + url : url;
@@ -231,6 +243,8 @@ function getVariants(cell, plugin) {
  * must not drop a plugin's download: then the previous entry's download data
  * is kept, also if a request during the search for the download failed
  * (lookupFailed). A website that answers (even with 404) is trusted.
+ * If the plugin file or the version file gave no answer (fileFailed,
+ * versionFailed), see keepFileData.
  * If the GitHub API gave no data (noData, e.g. rate limit), all previous
  * values are kept that are missing now.
  */
@@ -248,6 +262,7 @@ async function keepUnreachable(plugins, previousFile) {
     var old = byId.get(plugin.id);
     var lookupFailed = plugin.lookupFailed;
     delete plugin.lookupFailed;
+    keepFileData(plugin, old);
     if (plugin.noData) {
       delete plugin.noData;
       // the file data only belongs to the previous download
@@ -270,6 +285,37 @@ async function keepUnreachable(plugins, previousFile) {
         plugin[key] = old[key];
     return plugin;
   }));
+}
+
+/**
+ * Keeps previous file data if the plugin file or the version file gave no
+ * answer. Download, version, hash, name and date describe the same file, so
+ * they are never mixed: without the plugin file all of them are taken from the
+ * previous entry; without the version file its version is only kept if the
+ * file is still the same.
+ */
+function keepFileData(plugin, old) {
+  var { fileFailed, versionFailed, licenseFailed } = plugin;
+  delete plugin.fileFailed;
+  delete plugin.versionFailed;
+  delete plugin.licenseFailed;
+  if (!old)
+    return;
+  if ((fileFailed || licenseFailed) && (!plugin.license || plugin.license == "NOASSERTION"))
+    plugin.license = old.license ?? plugin.license;
+  if (fileFailed && old.download && old.sha256) {
+    console.warn(`no plugin file for ${plugin.id}: keeping ${old.download} (${old.version})`);
+    plugin.sourceCode = old.sourceCode ?? resolveUrl(plugin.sourceCode, plugin.version);
+    for (var key of ["download", "version", "sha256", "pluginName", "released"])
+      plugin[key] = old[key];
+  } else if (versionFailed && old.version && plugin.sha256 == old.sha256 && resolveDownloadUrl(plugin) == resolveDownloadUrl(old)) {
+    console.warn(`no version file for ${plugin.id}: keeping version ${old.version}`);
+    // the placeholders in the URLs belong to the version
+    plugin.sourceCode = old.sourceCode ?? resolveUrl(plugin.sourceCode, plugin.version);
+    plugin.download = old.download;
+    plugin.version = old.version;
+    plugin.pluginName ??= old.pluginName;
+  }
 }
 
 const ICON_BASE_URL = "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/";
@@ -303,9 +349,8 @@ async function addIcons(plugins, dir) {
 
 async function isReachable(url) {
   try {
-    var resp = await fetch(url, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(30000) });
-    await resp.body?.cancel();
-    return resp.status < 500;
+    await fetchAnswer(url);
+    return true;
   } catch {
     return false;
   }
@@ -426,10 +471,8 @@ async function enrichFromOtherSources(plugin) {
 
 async function getLinksFromWebsite(website) {
   var resp = await fetchAnswer(website, 20000);
-  if (!resp.ok || !/html/i.test(resp.headers.get("content-type") ?? "")) {
-    await resp.body?.cancel();
+  if (!resp.ok || !/html/i.test(resp.headers.get("content-type") ?? ""))
     return [];
-  }
   var doc = new DOMParser().parseFromString(await resp.text(), "text/html");
   return [...doc.querySelectorAll("a[href]")].map(a => {
     try { return new URL(a.getAttribute("href"), resp.url).href; } catch { return null; }
@@ -475,33 +518,44 @@ async function getRepoDownloadPriv(repoUrl) {
   return b ? { download: b } : null;
 }
 
-/** GET that throws unless the server gives an answer (404 is one; timeout, rate limit and 5xx are not). */
+/** The server gave no answer (connection error, timeout, rate limit, 5xx): says nothing about the file. */
+class NoAnswerError extends Error {}
+
+/**
+ * GET that throws NoAnswerError unless the server gives a complete answer (404
+ * is one; timeout, connection error, rate limit and 5xx are not).
+ */
 async function fetchAnswer(url, timeout = 30000) {
-  var resp = await fetch(url, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(timeout) });
-  if (resp.status >= 500 || resp.status == 408 || resp.status == 429) {
-    await resp.body?.cancel();
-    throw new Error(`HTTP ${resp.status} for ${url}`);
+  try {
+    var resp = await fetch(url, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(timeout) });
+    // read here, as the connection may also break during the body
+    var body = await resp.arrayBuffer();
+  } catch (e) {
+    throw new NoAnswerError(`${e.message} for ${url}`);
   }
-  return resp;
+  if (resp.status >= 500 || resp.status == 408 || resp.status == 429)
+    throw new NoAnswerError(`HTTP ${resp.status} for ${url}`);
+  var text = () => new TextDecoder().decode(body);
+  return { ok: resp.ok, status: resp.status, url: resp.url, headers: resp.headers, arrayBuffer: () => body, text, json: () => JSON.parse(text()) };
 }
 
-/** GET with a few retries on server errors (GitHub's CDN returns sporadic 5xx). */
+/** fetchAnswer with a few retries (GitHub's CDN returns sporadic 5xx). */
 async function fetchWithRetry(url, attempts = 3) {
   for (var i = 1; ; i++) {
-    var resp = await fetch(url, { headers: { "User-Agent": "KeePass-Plugin-Index catalog" }, signal: AbortSignal.timeout(60000) });
-    if (resp.status < 500 || i >= attempts)
-      return resp;
-    await resp.body?.cancel();
-    await new Promise(r => setTimeout(r, 2000 * i));
+    try {
+      return await fetchAnswer(url, 60000);
+    } catch (e) {
+      if (i >= attempts)
+        throw e;
+    }
+    await new Promise(r => setTimeout(r, 3000 * i * i));
   }
 }
 
 async function isPluginDownload(url) {
   var resp = await fetchAnswer(url, 60000);
-  if (!resp.ok) {
-    await resp.body?.cancel();
+  if (!resp.ok)
     return false;
-  }
   var bytes = new Uint8Array(await resp.arrayBuffer());
   try {
     return pluginsInFile(bytes, url).some(c => c.isPlugin);
@@ -755,6 +809,19 @@ const versionIn = text => text?.match(/(\d+(\.\d+){1,3})/)?.[1];
 // decoded, so "v.%201.0" does not read as "201.0"
 const versionInUrl = url => versionIn(safeDecode(url));
 
+var versionFiles = new Map();
+
+/** Text of a version file, requested once per run. */
+function fetchVersionFile(url) {
+  if (!versionFiles.has(url))
+    versionFiles.set(url, fetchWithRetry(url).then(resp => {
+      if (!resp.ok)
+        throw new Error(`HTTP ${resp.status} for ${url}`);
+      return resp.text();
+    }));
+  return versionFiles.get(url);
+}
+
 /**
  * Version of the plugin, by the first source that has one:
  *  1. the plugin's entry in its version file (what KeePass' update check reads)
@@ -775,11 +842,12 @@ async function enrichVersionData(plugin) {
   if (plugin.updateUrl) {
     try {
       // a version file may list several plugins: take the entry of this one
-      var text = await fetch(plugin.updateUrl).then(r => r.text());
+      var text = await fetchVersionFile(plugin.updateUrl);
       var entries = [...text.matchAll(/^\s*([^:\r\n]+?)\s*:\s*v?(\d+(?:\.\d+){1,3})\s*$/gm)].map(m => ({ name: m[1], isPlugin: true, version: m[2] }));
       plugin.version = pickCandidateObj(entries, plugin)?.version;
     } catch (e) {
       console.warn(`version file ${plugin.id}: ${e.message}`);
+      plugin.versionFailed = e instanceof NoAnswerError;
     }
   }
   if (plugin.download?.includes("/releases/latest/download/"))
@@ -831,21 +899,27 @@ async function enrichPluginName(plugin) {
   return plugin;
 }
 
-function resolveDownloadUrl(plugin) {
-  if (!plugin.download)
+const resolveDownloadUrl = plugin => resolveUrl(plugin.download, plugin.version);
+
+/** URL with its version placeholders filled in, or null. */
+function resolveUrl(url, version) {
+  if (!url)
     return null;
-  var hasTemplate = /\{(major|minor|patch|revision)\}/.test(plugin.download);
-  if (hasTemplate && !plugin.version)
+  var hasTemplate = /\{(major|minor|patch|revision)\}/.test(url);
+  if (hasTemplate && !version)
     return null;
-  var parts = (plugin.version ?? "").split(".");
-  return plugin.download.replace(/\{(major|minor|patch|revision)\}/g, (_, p) => parts[PLACEHOLDERS.indexOf(p)] ?? "0");
+  var parts = (version ?? "").split(".");
+  return url.replace(/\{(major|minor|patch|revision)\}/g, (_, p) => parts[PLACEHOLDERS.indexOf(p)] ?? "0");
 }
 
 async function getNameFromDownload(plugin) {
   var url = resolveDownloadUrl(plugin);
   if (!url)
     return null;
-  var resp = await fetchWithRetry(url);
+  var resp = await fetchWithRetry(url).catch(e => {
+    plugin.fileFailed = true;
+    throw e;
+  });
   if (!resp.ok)
     throw new Error(`HTTP ${resp.status} for ${url}`);
   var bytes = new Uint8Array(await resp.arrayBuffer());
@@ -1106,18 +1180,17 @@ function licenseFromFile(bytes) {
 async function enrichLicenseFromSource(plugin) {
   if ((plugin.license && plugin.license != "NOASSERTION") || !/\.zip([?#]|\/download$|$)/i.test(plugin.sourceCode ?? ""))
     return plugin;
-  var url = resolveDownloadUrl({ download: plugin.sourceCode, version: plugin.version });
+  var url = resolveUrl(plugin.sourceCode, plugin.version);
   if (!url)
     return plugin;
   try {
     var resp = await fetchWithRetry(url);
-    if (!resp.ok) {
-      await resp.body?.cancel();
+    if (!resp.ok)
       return plugin;
-    }
     plugin.license = licenseFromFile(new Uint8Array(await resp.arrayBuffer())) ?? plugin.license;
   } catch (e) {
     console.warn(`license ${plugin.id}: ${e.message}`);
+    plugin.licenseFailed = e instanceof NoAnswerError;
   }
   return plugin;
 }
@@ -1196,7 +1269,7 @@ function indexOf(haystack, needle, from) {
 async function getNameFromUpdateUrl(plugin) {
   if (!plugin.updateUrl)
     return null;
-  var text = await fetch(plugin.updateUrl).then(r => r.text());
+  var text = await fetchVersionFile(plugin.updateUrl);
   var names = [];
   for (var line of text.replace(/\r/g, "").split("\n")) {
     line = line.trim();
@@ -1207,7 +1280,7 @@ async function getNameFromUpdateUrl(plugin) {
   return pickCandidate(names.map(name => ({ name, isPlugin: true })), plugin);
 }
 
-export { addIcons, pluginsInFile, pickCandidate, resolveDownloadUrl, enrichPluginName, enrichPluginData, getForks, extractPlugins, keepUnreachable };
+export { addIcons, pluginsInFile, pickCandidate, resolveDownloadUrl, enrichPluginName, enrichPluginData, getForks, extractPlugins, keepUnreachable, formatEntry };
 
 if (import.meta.main)
   main();
