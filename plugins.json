@@ -542,7 +542,7 @@
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Angelelz/KeePassMasterSlaveSync/master/keepass.version",
     "released": "2019-08-04",
-    "version": "0.99",
+    "version": "0.99.0",
     "sha256": "387a062f601e05f550a9c813455b5d66331ee5d2cc6ec6f94f44aa28a9207804",
     "pluginName": "KeePassMasterSlaveSync",
     "icon": {
@@ -697,7 +697,7 @@
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/Alezy80/SIC2KeePass/master/version_manifest.txt",
     "released": "2022-12-19",
-    "version": "2.0.2.0",
+    "version": "2.0.2",
     "sha256": "2a092dfd67a14d47b053a9086d2f1b4ab57fb7a9bf554bd430cb9de13f419c6c",
     "pluginName": "SafeInCloud XML importer",
     "icon": {
@@ -1543,7 +1543,7 @@
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/tiuub/PasswordChangeReminder/master/VERSION",
     "released": "2021-07-21",
-    "version": "1.2.0",
+    "version": "1.2.0.0",
     "sha256": "ce38479712510243b052aecfdf3f387dde0670bc9b5c862d953fe3d7d25f9cbe",
     "pluginName": "PasswordChangeReminder",
     "icon": {
@@ -2063,9 +2063,9 @@
     "license": "GPL-3.0",
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/F2NA50OC1/KeePassVeraCryptMount/main/version-info.txt",
-    "released": "2026-12-14",
-    "version": "2.0.1",
-    "sha256": "58fc2c64b70af9c03a882bbb917a1833456e33965d495a7ea319db45033e0543",
+    "released": "2026-12-26",
+    "version": "2.0.2",
+    "sha256": "6bdddcdd6e2773806146c0fd98d7eaf41779005b7cf4fd89cdab9a555e56737f",
     "pluginName": "KeePassVeraCryptMount"
   },
   {
@@ -2384,7 +2384,7 @@
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/KeeTrayTOTP/KeeTrayTOTP/master/version_manifest.txt",
     "released": "2020-09-12",
-    "version": "0.108.0",
+    "version": "0.108.0.0",
     "sha256": "4f7251a9bbb79cad04aee96d1809c6b36d43285a9f3834fef5330fc97ae8bc09",
     "pluginName": "KeeTrayTOTP",
     "icon": {
@@ -2468,7 +2468,7 @@
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/leosac/keepassrfid/master/latest-version.txt",
     "released": "2022-10-24",
-    "version": "2.2.0",
+    "version": "2.2",
     "sha256": "5e4b83608ee148940fbc5d4b8ee8368efb489f5a1855b706a70bfc4daf514d35",
     "pluginName": "KeePassRFID",
     "icon": {
@@ -2653,7 +2653,10 @@
     "license": "BSD-2-Clause",
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/sbennett1990/KeePass-SalsaCipher/master/version-information.txt",
-    "version": "0.6.0"
+    "version": "0.6.0",
+    "sha256": "28fb4224e4b579fd9f3587ab7455696454fa2cf80b474fb2c9b6fc99d6376fd7",
+    "released": "2015-08-19",
+    "pluginName": "Salsa20 Cipher"
   },
   {
     "id": "gost",
@@ -3162,9 +3165,9 @@
     "license": "GPL-3.0",
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/WestMc002/KeePass-Fluent-Theme/main/keepass.version",
-    "released": "2026-12-24",
-    "version": "1.89",
-    "sha256": "36676f6547536f7311052560242305acd981473dbd8adadd1d4d77ff36343ab3",
+    "released": "2026-12-26",
+    "version": "1.93",
+    "sha256": "bc68f6d9e4749f1b353d49e63f6916f3af2fb3eb7d5e2c0233a9037ffa2c22f5",
     "pluginName": "Fluent Theme",
     "icon": {
       "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/fluenttheme.png",
@@ -3222,7 +3225,11 @@
     "website": "https://github.com/jnash67/KeePassGroupColumn",
     "license": null,
     "discontinued": false,
-    "updateUrl": "https://raw.githubusercontent.com/jnash67/KeePassGroupColumn/master/version.txt"
+    "updateUrl": "https://raw.githubusercontent.com/jnash67/KeePassGroupColumn/master/version.txt",
+    "version": "1.0.0.0",
+    "sha256": "487e46014b9e434453a1087be591f1e1f1620721820c0c66dcef1ff095e72b3a",
+    "released": null,
+    "pluginName": "GroupColumn"
   },
   {
     "id": "itanmaster",
@@ -4458,6 +4465,9 @@
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/elgesl/keepass-mswifiimport/master/VersionsInfo.txt",
     "version": "0.2.0.2",
+    "sha256": "5092fd43b3ee61b21bc0963bea324b80b36b85f9c0bddcc3950d1e64158ba23c",
+    "released": null,
+    "pluginName": "MSWifiImportPlugin",
     "icon": {
       "file": "https://raw.githubusercontent.com/CennoxX/KeePass-Plugin-Index/refs/heads/main/icons/mswifi.png",
       "sha256": "28b2ce0953bde39110442166ada9d2d0310bd9ffdcd9be24056802a7c266727c",
@@ -4655,7 +4665,7 @@
     "discontinued": false,
     "updateUrl": "https://raw.githubusercontent.com/tiuub/KP2faChecker/master/VERSION",
     "released": "2021-02-22",
-    "version": "1.1.1",
+    "version": "1.1.1.0",
     "sha256": "ff82471636f6a23da9aa1c4178ec5eb82aec672c9a128918feff7175a294b5c9",
     "pluginName": "KP2faChecker",
     "icon": {
